@@ -7,7 +7,7 @@ function micro(w,tipo){const h={act:null,inicios:0,n:0};w.__mic=h;const st=w.set
   w.claude={use:async n=>n==='dictation'?d:null};let seg='';
   h.di=(t,fin)=>{if(!on)return false;seg=(seg+' '+t).trim();if(++h.n%3===0||fin===true){const s=seg;seg='';F.forEach(f=>f({text:' '+s}))}else P.forEach(f=>f({text:seg}));return true};}}
 function abre(ls,au,mi){const vc=new VirtualConsole();const errs=[];vc.on('jsdomError',e=>{if(!/Not implemented/.test(e.message))errs.push(e.message+(e.detail&&e.detail.stack||''));});vc.on('error',e=>errs.push(String(e)));
- let html=fs.readFileSync(D+'index.html','utf8').replace(/<link[^>]*googleapis[^>]*>|<link[^>]*gstatic[^>]*>/g,'');
+ let html=fs.readFileSync(D+'index.html','utf8').replace(/\?v=\w+/g,'').replace(/<link[^>]*googleapis[^>]*>|<link[^>]*gstatic[^>]*>/g,'');
  html=html.replace('<script src="preguntas.js"></script>',()=>'<script>'+fs.readFileSync(D+'preguntas.js','utf8')+'</script>');for(const f of ['guion.js','sonido.js','oido.js','juego.js'])html=html.replace('<script src="'+f+'"></script>',()=>'<script>'+fs.readFileSync(D+f,'utf8')+'</script>');
  const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://x.test/',virtualConsole:vc,beforeParse(w){const t0=process.hrtime.bigint();w.performance.now=()=>Number(process.hrtime.bigint()-t0)/1e6*V;const si=w.setInterval;w.setInterval=(f,ms)=>si(f,Math.max(2,ms/V));if(au)audio(w,au);if(mi)micro(w,mi);if(ls)w.localStorage.setItem('pisofalso1',JSON.stringify(ls));w.addEventListener('unhandledrejection',e=>errs.push('UNH '+e.reason));}});
  return{w:dom.window,d:dom.window.document,errs,dom};}

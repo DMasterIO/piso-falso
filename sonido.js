@@ -14,7 +14,7 @@ function inicia(){ // llamar desde un toque
 
 /* archivos */
 const bajados=new Map();
-function baja(a){if(!bajados.has(a))bajados.set(a,fetch("voz/"+a+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(()=>{bajados.delete(a);return null;}));return bajados.get(a);}
+function baja(a){if(!bajados.has(a))bajados.set(a,fetch("voz/"+a+".mp3"+(window.VER||"")).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(()=>{bajados.delete(a);return null;}));return bajados.get(a);}
 const deco=b=>new Promise(res=>{try{const p=ac.decodeAudioData(b,res,()=>res(null));if(p&&p.catch)p.catch(()=>res(null));}catch(e){res(null);}});
 async function clip(k){const m=mapa.get(k);if(!m||!ac)return null;const b=await baja(m[0]);return b?deco(b.slice(m[1],m[1]+m[2])):null;}
 const archivos=new Map();

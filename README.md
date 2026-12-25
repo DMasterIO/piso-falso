@@ -42,6 +42,8 @@ En el inicio o en Ajustes, en «Cómo respondes», elige «Con micrófono». Usa
 2. Corre `python3 fuentes/banco/build.py`, que además avisa de repetidas y respuestas que se delatan. Si cambias palabras cortas, corre también `gemelas.py`, que busca otras palabras con las mismas letras (necesita el paquete `wspanish`).
 3. Corre `python3 fuentes/render.py` para volver a grabar la voz. Necesita `node`, `ffmpeg` y `pico2wave` (paquete `libttspico-utils`).
 
+4. Corre `python3 fuentes/version.py` antes de subir, para que nadie quede con archivos viejos guardados en el navegador.
+
 La música se genera con `python3 fuentes/musica.py` (necesita `numpy` y `ffmpeg`).
 
 ## Pruebas

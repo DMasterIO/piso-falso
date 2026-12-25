@@ -1,0 +1,209 @@
+@Lenguaje
+1;Es lo contrario de barato;Caro;Te duele en el bolsillo
+1;Mueble con cajones donde se guarda la ropa;Cómoda;También significa confortable
+1;Objeto que se abre para no mojarse con la lluvia;Paraguas;Se te queda siempre en la micro
+1;Es el hermano de mi madre;Tío;Es familia directa
+1;Persona que apaga incendios;Bombero|Bombera;En Chile son voluntarios
+1;Es lo contrario de vacío;Lleno;Como el estadio en un clásico
+1;Sirve para borrar lo escrito con lápiz grafito;Goma|Goma de borrar;Está en todos los estuches
+1;Es el lugar donde se compran los remedios;Farmacia;Tiene una cruz en la entrada
+1;Se usa en el dedo para coser sin pincharse;Dedal;Suena parecido a dedo
+1;Persona que arregla los dientes;Dentista|Odontólogo;Muchos le tienen miedo
+1;Es el que sigue inmediatamente al lunes;Martes;Ni te cases ni te embarques
+1;Abertura en la pared por donde entra la luz y el aire;Ventana;Tiene vidrio
+1;Es lo contrario de día;Noche;Sale la luna
+1;Calzado que se usa para estar en la casa;Pantuflas|Pantufla;Son blanditas y abrigadas
+1;Aparato que sirve para saber la hora;Reloj;Puede ir en la muñeca
+2;Es sinónimo de rápido y ligero;Veloz;Como una liebre
+2;Es sinónimo de cansado y agotado;Exhausto|Exhausta;Sin una gota de energía
+2;Persona que no puede dormir sufre de esto;Insomnio;Pasa la noche en vela
+2;Temor exagerado a los lugares cerrados;Claustrofobia;Se sufre en el ascensor
+2;Persona que colecciona estampillas;Filatelista;No es el numismático, es el otro
+2;Persona que estudia los astros con el método científico;Astrónomo|Astrónoma;No es el del horóscopo
+2;Es la acción de quitarle la vigencia a una ley;Derogar;Lo hace el Congreso
+2;Es sinónimo de mentiroso;Embustero|Embustera;Cuenta embustes
+2;Conjunto de estrellas que forman una figura imaginaria;Constelación;Orión es una
+2;Palabra que significa lo contrario de otra;Antónimo;No es sinónimo
+2;Palabra que se lee igual de izquierda a derecha y al revés;Palíndromo;Como reconocer
+2;Persona que habla muchos idiomas;Políglota;Empieza con poli
+2;Es quien hereda los bienes de una persona;Heredero|Heredera;Aparece en el testamento
+2;Es sinónimo de comienzo;Inicio;También es la página principal
+2;Dícese de quien gasta demasiado dinero;Derrochador|Derrochadora;No sabe ahorrar
+2;Es la persona que conduce un avión;Piloto;Va en la cabina
+2;Así se le dice a quien no tiene pelo;Calvo|Calva|Pelado|Pelada;En Chile le decimos pelado
+2;Lugar donde se guardan los aviones;Hangar;Queda en el aeropuerto
+2;Persona que no come carne;Vegetariano|Vegetariana;Prefiere las verduras
+2;Lugar donde se entierra a los muertos;Cementerio;Se llena el 1 de noviembre
+2;Conjunto de ovejas;Rebaño;Lo cuida el pastor
+2;Conjunto de peces que nadan juntos;Cardumen;Lo buscan los pescadores
+2;Conjunto de abejas;Enjambre;Vive en la colmena
+2;Conjunto de perros de caza;Jauría;También se usa para una turba furiosa
+2;Conjunto de barcos de una empresa o país;Flota;También puede ser de buses o camiones
+2;Es el ruido que hace el caballo;Relincho;No es rebuzno
+2;Es el sonido que hace la oveja;Balido;Dice beee
+2;Es sinónimo de valiente;Audaz;Se atreve a todo
+2;Es la ceremonia de graduación o de asumir un cargo;Investidura;La viven los presidentes
+2;Mueble donde se guardan los libros;Librero|Estante|Biblioteca;El nombre viene de libro
+2;Es la repetición de un sonido al chocar contra una superficie;Eco;Se escucha en los cerros
+3;Es algo que dura muy poco tiempo;Efímero|Efímera;Como una pompa de jabón
+3;Es una persona que odia a la humanidad;Misántropo;Es lo contrario de filántropo
+3;Es la persona que ayuda a los demás con su dinero;Filántropo|Filántropa;Dona grandes sumas
+3;Es la ciencia que estudia el origen de las palabras;Etimología;Mira al latín y al griego
+3;Sinónimo de testarudo y porfiado;Obstinado|Obstinada;Más llevado de sus ideas que una mula
+3;Capacidad de recuperarse ante la adversidad;Resiliencia;Palabra muy usada en psicología
+3;Es decir una cosa para dar a entender lo contrario;Ironía;Prima hermana del sarcasmo
+3;Exageración usada como figura literaria;Hipérbole;Te llamé un millón de veces
+3;Es el que está al mismo tiempo en todas partes;Omnipresente|Ubicuo;Empieza con omni
+3;Gobierno de una sola persona con poder absoluto;Autocracia;Empieza como automóvil
+3;Dícese del animal que tiene actividad de noche;Nocturno;Como la lechuza
+3;Es sinónimo de callado y poco hablador;Taciturno|Taciturna;Reservado y algo triste
+3;Persona que camina dormida;Sonámbulo|Sonámbula;No conviene despertarla de golpe
+3;Conjunto de reglas para escribir correctamente;Ortografía;Incluye las tildes
+3;Palabra que lleva el acento en la antepenúltima sílaba;Esdrújula;Siempre lleva tilde
+3;Es sinónimo de evidente y muy claro;Ostensible;Empieza con O
+1;Es quitarle la piel o la cáscara a algo;Pelar;Se hace con las papas
+3;Error que consiste en situar algo fuera de su época;Anacronismo;Un reloj digital en la Edad Media
+3;Lugar donde se fabrican o reparan barcos;Astillero;Hay uno famoso en Talcahuano
+@Dichos y refranes
+1;Más vale tarde que...;Nunca;Lo contrario de siempre
+1;A caballo regalado no se le miran los...;Dientes;Los revisa el dentista
+1;Perro que ladra no...;Muerde;Usa los colmillos
+1;Más vale pájaro en mano que cien...;Volando;Lo que hacen las aves
+2;En casa de herrero, cuchillo de...;Palo;Es un pedazo de madera
+2;Camarón que se duerme se lo lleva la...;Corriente;También se paga la cuenta de ella
+2;Al mal tiempo, buena...;Cara;La tienes sobre los hombros
+2;Ojos que no ven, corazón que no...;Siente;Viene de sentir
+2;El que ríe último ríe...;Mejor;Lo contrario de peor
+2;Dime con quién andas y te diré quién...;Eres;Del verbo ser
+2;A quien madruga Dios lo...;Ayuda;Lo que hace el animador en este juego
+2;No por mucho madrugar amanece más...;Temprano;Lo contrario de tarde
+2;Cría cuervos y te sacarán los...;Ojos;Son dos y ven
+2;Aunque la mona se vista de seda, mona se...;Queda;Del verbo quedar
+2;Agua que no has de beber, déjala...;Correr;Lo que hace un atleta
+2;El que mucho abarca poco...;Aprieta;Lo hace un zapato chico
+3;Más sabe el diablo por viejo que por...;Diablo;Tiene cola y cachos
+3;Cuando el río suena es porque piedras...;Trae;Del verbo traer
+3;No hay mal que dure cien...;Años;Tienen doce meses
+3;Donde fueres, haz lo que...;Vieres;Viene de ver, en español antiguo
+@Chilenismos
+1;Así le decimos en Chile a un bebé;Guagua;En otros países es un bus
+1;En Chile, el trabajo también se llama así;Pega;También se usa para juntar dos cosas
+1;Así le decimos en Chile al novio;Pololo;También es un insecto
+1;Mil pesos chilenos son una...;Luca;También es nombre italiano
+1;Comida chilena de la tarde, con té y pan;Once;Es también un número
+1;En Chile, algo aburrido es...;Fome;Cuatro letras, con F
+1;Así le decimos en Chile a la barriga;Guata;También sirve para rellenar chaquetas
+2;En Chile, una congestión de autos se llama así;Taco;También va en el zapato y en México se come
+2;Así le decimos en Chile a la fiesta nocturna;Carrete;Los hilos vienen en uno
+2;En Chile, cien pesos son una...;Gamba;Es también un marisco
+2;Persona a la que le gusta mucho viajar y caminar;Patiperro|Patiperra;Junta pata con un animal
+2;En Chile, un chisme o enredo es un...;Cahuín;Palabra de origen mapuche
+2;Así le decimos en Chile al malestar del día después de beber;Caña;También sirve para pescar
+2;Prenda que en otros países llaman camiseta o remera;Polera;En Chile se usa en verano
+2;Sombrero de paja típico del huaso;Chupalla;No es el sombrero de fieltro
+2;Manta de colores que usa el huaso;Chamanto;Es fino y se teje en Doñihue
+2;Bus del transporte público en Chile;Micro;También es algo muy pequeño
+2;En Chile, algo que se hace de inmediato se hace al...;Tiro;Lo hace un arma
+2;En Chile, quinientos pesos son una...;Quina;Suena a cinco
+2;Persona a la que le gusta andar contando chismes;Copuchento|Copuchenta;Le encantan las copuchas
+2;Regalo pequeño que da el vendedor por la compra;Yapa;Viene del quechua
+2;Ave carroñera que en Chile también da nombre al vino con bebida cola;Jote;Es negra y planea en círculos
+@Chile
+1;Es el baile nacional de Chile;Cueca;Se baila con pañuelo
+1;Es la capital de Chile;Santiago;Está en la Región Metropolitana
+1;Es la flor nacional de Chile;Copihue;Es roja y cuelga como campana
+1;Cordillera que recorre Chile por el este;Andes|Los Andes|Cordillera de los Andes;Ahí está el Aconcagua
+1;Estatuas gigantes de piedra de Rapa Nui;Moai|Moais;Miran la isla desde un ahu
+1;En este mes celebramos las Fiestas Patrias;Septiembre|Setiembre;Viene después de agosto
+1;Ave que aparece en el escudo de Chile;Cóndor;Vuela sobre la cordillera
+1;Mamífero que aparece en el escudo de Chile;Huemul;Es un ciervo
+1;Palacio donde trabaja el Presidente de Chile;La Moneda|Moneda|Palacio de La Moneda;También la llevas en el bolsillo
+1;Desierto más árido del mundo, en el norte de Chile;Atacama|Desierto de Atacama;Es también nombre de región
+2;Río que cruza la ciudad de Santiago;Mapocho|Río Mapocho;Pasa al lado del Costanera Center
+2;Capital de la Región de La Araucanía;Temuco;Ahí pasó su infancia Neruda
+2;Capital de la Región del Maule;Talca;Junto a París y Londres en el dicho
+2;Capital de la Región de Ñuble;Chillán;Famosa por sus longanizas
+2;Capital de la Región de O'Higgins;Rancagua;Ahí fue un Desastre en 1814
+2;Capital de la Región de Aysén;Coyhaique|Coihaique;Está en plena Patagonia
+2;Capital de la Región de Los Ríos;Valdivia;Tiene cervecerías y feria fluvial
+2;Capital de la Región de Los Lagos;Puerto Montt;Lleva el apellido de un presidente
+2;Capital de la Región de Atacama;Copiapó;Cerca quedaba la mina San José
+2;Capital de la Región de Magallanes;Punta Arenas;Está frente al estrecho
+2;Capital de la Región de Coquimbo;La Serena|Serena;Tiene un faro monumental
+2;Capital de la Región de Tarapacá;Iquique;Ahí queda la Zofri
+2;Capital de la Región del Biobío;Concepción;La llaman Conce
+2;Ciudad conocida como la Perla del Norte;Antofagasta;Cerca está La Portada
+2;Isla del sur famosa por sus palafitos y su mitología;Chiloé|Isla de Chiloé;Su capital es Castro
+2;Barco fantasma de la mitología chilota;Caleuche|El Caleuche;Navega de noche con música
+2;Personaje pequeño y feo de la mitología chilota que enamora con la mirada;Trauco|El Trauco;Vive en los bosques
+2;Mujer del mar que trae abundancia, según la mitología chilota;Pincoya|La Pincoya;Baila en la playa
+2;Ciudad del reloj de flores y del Festival de la Canción;Viña del Mar|Viña;Está al lado de Valparaíso
+2;Ave que se entrega de trofeo en el Festival de Viña;Gaviota;Vive en la costa
+2;Anfiteatro donde se hace el Festival de Viña;Quinta Vergara|La Quinta Vergara;El público es un monstruo
+2;Puerto declarado Patrimonio de la Humanidad, famoso por sus ascensores;Valparaíso;Le dicen Pancho
+2;Volcán activo que está al lado de Pucón;Villarrica|Volcán Villarrica;Se llama igual que un lago y una ciudad
+2;Mineral que es la principal exportación de Chile;Cobre;Es de color rojizo
+2;Mina de cobre a cielo abierto que está cerca de Calama;Chuquicamata;Le dicen Chuqui
+2;Mina subterránea de cobre que está cerca de Rancagua;El Teniente|Teniente;Es también un grado militar
+2;Pueblo turístico del desierto cercano al Valle de la Luna;San Pedro de Atacama|San Pedro;Lleva nombre de santo
+2;Parque nacional de Magallanes famoso por sus torres de granito;Torres del Paine;Ahí está el glaciar Grey
+2;Pueblo originario más numeroso de Chile;Mapuche|Mapuches;Significa gente de la tierra
+2;Lengua del pueblo mapuche;Mapudungun|Mapudungún|Mapuzugun;Significa hablar de la tierra
+2;Día de junio en que celebra su santo San Pedro, patrono de los pescadores;Veintinueve|29;Falta uno para fin de mes
+2;Cantidad de regiones que tiene Chile;Dieciséis|16;Ñuble fue la última en sumarse
+2;Cantidad de estrellas de la bandera chilena;Una|1|Uno;Por eso le dicen la estrella solitaria
+2;Número telefónico de Carabineros en Chile;Ciento treinta y tres|133;Termina en tres
+2;Número telefónico de Bomberos en Chile;Ciento treinta y dos|132;Está entre la ambulancia y Carabineros
+2;Número telefónico de la ambulancia del SAMU en Chile;Ciento treinta y uno|131;Es el primero de los tres
+2;Poeta que aparece en el billete de cinco mil pesos;Gabriela Mistral|Mistral;Ganó el Nobel en 1945
+2;Héroe naval que aparece en el billete de diez mil pesos;Arturo Prat|Prat;Saltó al abordaje
+3;Guerrillero que aparece en el billete de dos mil pesos;Manuel Rodríguez|Rodríguez;Se disfrazaba para burlar a los realistas
+3;Intelectual que aparece en el billete de veinte mil pesos;Andrés Bello|Bello;Fue rector y nació en Caracas
+3;Militar que aparece en el billete de mil pesos;Ignacio Carrera Pinto|Carrera Pinto;Murió en La Concepción
+3;Volcán más alto del mundo, en la frontera de Chile y Argentina;Ojos del Salado;Tiene ojos en el nombre
+3;Río más largo de Chile;Loa|Río Loa;Cruza el desierto de Atacama
+3;Lago más grande de Chile, compartido con Argentina;General Carrera|Lago General Carrera;Ahí están las capillas de mármol
+3;Campamento minero abandonado de la Región de O'Higgins, Patrimonio de la Humanidad;Sewell;Es la ciudad de las escaleras
+3;Salitrera cercana a Iquique que es Patrimonio de la Humanidad;Humberstone;Tiene apellido inglés
+3;Momias más antiguas del mundo, encontradas en el norte de Chile;Chinchorro|Momias Chinchorro|Momias de Chinchorro;También es una playa de Arica
+3;Isla donde estuvo Alejandro Selkirk, llamada como un náufrago de novela;Robinson Crusoe|Isla Robinson Crusoe;Su compañero era Viernes
+3;Fiesta religiosa del norte que se celebra cada 16 de julio;La Tirana|Fiesta de La Tirana|Tirana;Se baila la diablada
+3;Escultura de una mano gigante cerca de Antofagasta;Mano del Desierto|La Mano del Desierto;Sale de la arena
+3;Observatorio de antenas ubicado en el llano de Chajnantor;ALMA;También significa espíritu
+3;Fenómeno en que el desierto se llena de flores;Desierto florido;Ocurre en Atacama tras lluvias
+3;Cataratas de la Región del Biobío formadas por un río del mismo nombre;Saltos del Laja|Salto del Laja|Laja;Están cerca de Los Ángeles
+3;Peñón de Arica tomado por Chile en 1880;Morro|El Morro|Morro de Arica;Se ve desde toda la ciudad
+3;Ruta que une Puerto Montt con Villa O'Higgins;Carretera Austral|La Carretera Austral;Cruza la Patagonia
+3;Cabo famoso del extremo sur de Chile, temido por los marinos;Cabo de Hornos|Hornos;Tiene un nombre muy de cocina
+@Cocina
+1;Fruta verde que se le pone al completo;Palta;En otros países es aguacate
+1;Masa frita de zapallo que se come cuando llueve;Sopaipilla|Sopaipillas;Con mostaza o pasada
+1;Relleno de carne y cebolla de la empanada chilena;Pino;También es un árbol
+1;Bebida chilena con trigo y durazno deshidratado;Mote con huesillo|Mote con huesillos;Empieza con mote
+1;En México le dicen elote;Choclo|Maíz;Es amarillo y tiene granos
+1;Se hace con huevo batido en la sartén y se dobla;Omelette|Omelet|Tortilla;Tiene nombre francés
+2;Pan chileno que se parte en cuatro;Marraqueta|Pan batido|Pan francés;En Valparaíso le dicen pan batido
+2;Pan chileno redondo y plano;Hallulla;Tiene doble ele dos veces
+2;Sándwich chileno de carne con queso derretido;Barros Luco;Lleva el apellido de un presidente
+2;Plato de Chiloé que se cocina en un hoyo con piedras calientes;Curanto;Lleva mariscos, carne y papas
+2;Plato de papas fritas con carne, cebolla y huevo, típico de Valparaíso;Chorrillana;Es para compartir
+2;Guiso chileno de papas y zapallo que antes llevaba charqui;Charquicán;El nombre viene de charqui
+2;Salsa chilena de tomate, cebolla, cilantro y ají;Pebre;Va con el pan antes del asado
+2;Trago chileno de pipeño con helado de piña;Terremoto;También mueve el suelo
+2;Trago navideño chileno con leche, café y aguardiente;Cola de mono;Lleva un animal en el nombre
+2;Pan dulce con frutas confitadas que se come en Navidad en Chile;Pan de Pascua;No es panettone
+2;Pasta de choclo envuelta en hojas;Humita|Humitas;También es una corbata chica
+2;Porotos con tallarines se llaman porotos con...;Riendas;Las usa el jinete
+2;Dulces fritos chilenos con nombre de ropa interior;Calzones rotos|Calzón roto;Llevan azúcar flor
+2;Ingrediente que hace crecer el pan;Levadura;Es un hongo
+2;Especia más cara del mundo;Azafrán;Le da el amarillo a la paella
+2;Fruto seco con el que se hace el mazapán;Almendra|Almendras;No es la nuez
+2;Salsa italiana de albahaca, piñones y queso;Pesto;Es verde
+2;Pasta de garbanzos típica del Medio Oriente;Hummus|Humus;Se come con pan pita
+2;Plato japonés de arroz con pescado crudo;Sushi;Se come con palitos
+2;Plato peruano de pescado marinado en limón;Ceviche|Cebiche|Seviche;Lleva leche de tigre
+3;Bebida alcohólica japonesa hecha de arroz;Sake;Se sirve tibia o fría
+3;Queso italiano con el que se hace el tiramisú;Mascarpone;Es muy cremoso
+3;Plato chilote de papa rallada y cocida con chicharrones;Milcao;Primo del chapalele
+3;Sopa de pescado a la que Neruda le escribió una oda;Caldillo de congrio;El pescado es largo como anguila
+3;Cepa de vino redescubierta en Chile en 1994;Carménère|Carmenere;Es tinta y se confundía con merlot

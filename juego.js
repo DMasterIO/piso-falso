@@ -1,0 +1,552 @@
+{
+"use strict";
+const $=id=>document.getElementById(id);
+const B=window.BANCO;
+B.E.forEach((e,i)=>{e.id=i;});B.A.forEach((a,i)=>{a.id=i;});
+const P=B.P.map((x,i)=>({id:i,q:x[0],a:x[1],v:x[2],t:x[3],d:x[4],h:x[5]}));
+
+/* ---------- guardado ---------- */
+const CLAVE="pisofalso1";
+const base={aj:{nivel:"1",letras:"0.33",lectura:"2",extra:"4",final:"120",pista:true,sobres:true,retiro:false,sonido:true,narra:"auto",musica:"1",tele:false,respondo:"escribir"},
+ n:P.length,vistos:{p:[],d:[],e:[],a:[]},malas:[],part:0,finales:0,ganadas:0,mejor:0,duelos:0};
+let M=JSON.parse(JSON.stringify(base));
+try{const g=JSON.parse(localStorage.getItem(CLAVE)||"null");
+ if(g){M=Object.assign(M,g,{aj:Object.assign({},base.aj,g.aj)});if(g.n!==P.length){M.vistos={p:[],d:[],e:[],a:[]};M.n=P.length;}}}catch(e){}
+const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(M));}catch(e){}};
+
+/* ---------- utiles ---------- */
+const az=n=>Math.floor(Math.random()*n);
+const uno=a=>a[az(a.length)];
+const mezcla=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=az(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const plata=n=>"$"+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plano=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const norma=s=>plano(s).replace(/[^a-z0-9]+/g," ").trim().replace(/^(el|la|los|las|lo|un|una|unos|unas|es|son|al|a)\s+(?=\S)/,"").replace(/\s+/g,"");
+const dist1=(a,b)=>{ // a lo mas un error de tipeo
+ if(Math.abs(a.length-b.length)>1)return false;
+ let i=0,j=0,e=0;
+ while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}
+  if(++e>1)return false;
+  if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}
+ return e+(a.length-i)+(b.length-j)<=1;};
+function acierta(txt,lista,flexible){
+ const t=norma(txt);if(!t)return false;
+ for(const r of lista){const n=norma(r),ns=plano(r).replace(/[^a-z0-9]+/g,"");
+  if(t===n||plano(txt).replace(/[^a-z0-9]+/g,"")===ns)return true;
+  if(flexible&&n.length>3&&(t+"s"===n||t===n+"s"||t+"es"===n||t===n+"es"))return true;
+  if(flexible&&n.length>=7&&!/\d/.test(n)&&dist1(t,n))return true;}
+ return false;}
+
+/* ---------- sonido ---------- */
+const SON=window.crearSonido(()=>M.aj,b=>$("cond").classList.toggle("habla",b));
+const tono=SON.tono,callar=SON.callar,fr=SON.frase;
+const son={tic:()=>tono(880,.05,"square",.03),bien:()=>{tono(523,.12);setTimeout(()=>tono(784,.2),90);},mal:()=>tono(180,.22,"sawtooth",.06),
+ cae:()=>tono(620,.8,"sawtooth",.1,60),plata:()=>{tono(660,.1);setTimeout(()=>tono(990,.18),80);}};
+const alta=()=>M.aj.respondo==="voz"; // responde en voz alta y se corrige solo
+
+/* ---------- pantallas ---------- */
+const PANT=["inicio","juego","fin","reglas","ajustes"];
+function ver(id){for(const p of PANT)$(p).hidden=p!==id;try{window.scrollTo(0,0);}catch(e){}
+ if(id==="inicio"){SON.musica(null);pintaInicio();}}
+function pintaInicio(){
+ $("marcador").innerHTML=M.part?`<span><b>${M.part}</b>${M.part===1?"programa jugado":"programas jugados"}</span><span><b>${M.duelos}</b>${M.duelos===1?"duelo ganado":"duelos ganados"}</span><span><b>${M.finales}</b>${M.finales===1?"final":"finales"}</span><span><b>${plata(M.mejor)}</b>mejor premio</span>`:"";
+ $("pMsg").textContent="";
+}
+
+/* ---------- sesion cancelable y pausa ---------- */
+const FUERA=Symbol("fuera");
+let S=null,pausado=false;
+function nueva(){if(S)cortar();S={viva:true,rech:new Set(),malas:[],resp:0,buenas:0};pausado=false;return S;}
+function cortar(){const s=S;S=null;if(!s)return;s.viva=false;callar();for(const r of [...s.rech])r(FUERA);s.rech.clear();}
+function espera(monta){ // monta(resolver) devuelve limpieza
+ const s=S;return new Promise((res,rej)=>{if(!s||!s.viva)return rej(FUERA);
+  let limpia=null,listo=false;
+  const fin=f=>v=>{if(listo)return;listo=true;s.rech.delete(r);if(limpia)limpia();f(v);};
+  const r=fin(rej);s.rech.add(r);
+  limpia=monta(fin(res));if(listo&&limpia)limpia();});}
+function reloj(seg,cada){ // descuenta solo si se ve la pagina y no hay pausa
+ let queda=seg*1000,ult=performance.now();
+ const id=setInterval(()=>{const a=performance.now(),d=Math.min(a-ult,400);ult=a;
+  if(pausado||document.hidden)return;
+  queda=Math.max(0,queda-d);cada(queda/1000);},50);
+ return()=>clearInterval(id);}
+// el conductor habla; sigue cuando termina y pasaron al menos ms
+async function dice(segs,ms){const p=SON.narra(segs);await Promise.all([pausa(ms||0),espera(ok=>{p.then(ok);return()=>{};})]);}
+const pausa=ms=>espera(ok=>reloj(ms/1000,q=>{if(q<=0)ok();}));
+
+/* ---------- eleccion de preguntas ---------- */
+function saca(k,lista,filtro){ // evita repetir hasta agotar
+ const v=M.vistos[k];let c=lista.filter(i=>!v.includes(i)&&(!filtro||filtro(i)));
+ if(!c.length){const f=lista.filter(i=>!filtro||filtro(i));M.vistos[k]=v.filter(i=>!f.includes(i));c=f;}
+ const i=uno(c);M.vistos[k].push(i);guardar();return i;}
+const TODAS=P.map(p=>p.id);
+function pregNormal(n,tema){
+ const d=n<2?1:n<5?2:3;
+ let l=TODAS;if(tema)l=l.filter(i=>P[i].t===tema);
+ const f=tema?null:i=>P[i].d===d||(d===3&&P[i].d===2&&Math.random()<.3);
+ const p=P[saca("p",l,f)];
+ return deP(p);}
+const deP=p=>({tipo:"normal",q:p.q,a:p.a,ok:[p.a,...p.v],h:p.h,d:p.d,p,kq:{k:"q"+p.id,t:p.q},kh:{k:"h"+p.id,t:p.h},ka:{k:"a"+p.id,t:p.a+"."}});
+const DES=B.D.map((x,i)=>({a:x[0],h:x[1],ka:"da"+i,kh:"dh"+i}));
+{const ya=new Set(DES.map(x=>norma(x.a)));const firma=s=>[...norma(s)].sort().join("");const fs=new Set(DES.map(x=>firma(x.a)));
+ for(const p of P){if(/^[a-záéíóúüñ]{5,9}$/i.test(p.a)&&["Lenguaje","Naturaleza","Cocina","Chilenismos","Ciencia"].includes(p.t)&&!ya.has(norma(p.a))&&!fs.has(firma(p.a))&&!/s$/.test(p.a)){ya.add(norma(p.a));fs.add(firma(p.a));DES.push({a:p.a,h:p.q,ka:"a"+p.id,kh:"q"+p.id});}}}
+// palabras que tambien salen con las mismas letras: valen igual
+const GEMELAS={pelar:["perla"],plata:["palta"],palta:["plata"],marte:["terma"],castor:["costra","costar","cortas"],planeta:["plantea"],mentira:["termina"],sarten:["restan","entras"],roncar:["corran"],flota:["falto","flato"],rebano:["bañero"],balido:["diablo"],calvo:["vocal","clavo"],pesto:["topes","potes"],tierra:["retira"],llama:["malla"],alerce:["cereal"],opera:["pareo"],cinta:["tinca"],craneo:["carneo"]};
+const juego_letras=s=>[...plano(s).replace(/[^a-z0-9]/g,"")].sort().join("");
+function pregDes(n){
+ const x=DES[saca("d",DES.map((_,i)=>i),i=>n<3?DES[i].a.length<=7:DES[i].a.length>=6)];
+ const L=[...x.a.toUpperCase().replace(/[ÁÉÍÓÚ]/g,c=>({"Á":"A","É":"E","Í":"I","Ó":"O","Ú":"U"}[c]))];let m;do m=mezcla(L);while(m.join("")===L.join(""));
+ return{tipo:"desord",q:"Ordena las letras",a:x.a,ok:[x.a,...(GEMELAS[norma(x.a)]||[])],h:x.h,d:n<3?1:2,letras:m,kq:fr("ordena"),kh:{k:x.kh,t:x.h},ka:{k:x.ka,t:x.a+"."}};}
+function patron(a){ // que letras quedan a la vista
+ const pr=+M.aj.letras,out=[];
+ for(const w of a.split(" ")){const cs=[...w],idx=cs.map((c,i)=>i).filter(i=>/[\p{L}\d]/u.test(cs[i]));
+  const cand=mezcla(idx.slice(1));let k=Math.round(idx.length*pr);if(idx.length<=3)k=idx.length===3?1:0;
+  const fij=new Set(cand.slice(0,k));
+  out.push(cs.map((c,i)=>({c,fija:fij.has(i)||!/[\p{L}\d]/u.test(c)})));}
+ return out;}
+
+/* ---------- pinta pregunta ---------- */
+let L=null; // letras activas
+function pintaLetras(q){
+ const z=$("letras");z.innerHTML="";L=null;
+ if(q.tipo==="desord"){z.style.setProperty("--n",q.letras.length);
+  z.innerHTML='<div class="pal">'+q.letras.map(c=>`<span class="l fija">${c}</span>`).join("")+"</div>";
+  L={des:true,c:q.letras,el:[...z.querySelectorAll(".l")]};}
+ else if(q.tipo==="normal"){q.pat=q.pat||patron(q.a);z.style.setProperty("--n",Math.max(...q.pat.map(w=>w.length)));
+  z.innerHTML=q.pat.map(w=>'<div class="pal">'+w.map(x=>`<span class="l${x.fija?" fija":""}">${x.fija?esc(x.c):""}</span>`).join("")+"</div>").join("");
+  const f=q.pat.flat();L={f,el:[...z.querySelectorAll(".l")]};}}
+function eco(txt){ // muestra lo escrito en los cuadros
+ if(!L)return;const t=[...plano(txt).replace(/[^a-z0-9]/g,"")];
+ if(L.des){const r=t.slice();L.c.forEach((c,i)=>{const k=r.indexOf(plano(c));if(k>=0)r.splice(k,1);L.el[i].classList.toggle("usada",k>=0);});return;}
+ let i=0;L.f.forEach((x,j)=>{if(!/[\p{L}\d]/u.test(x.c))return;const c=t[i++];if(!x.fija)L.el[j].textContent=c||"";});}
+function revela(q,bien){
+ if(!L)return;
+ if(L.des)$("letras").innerHTML='<div class="pal">'+[...q.a].map(c=>`<span class="l ${bien?"bien":"mal"}">${esc(c)}</span>`).join("")+"</div>";
+ else L.f.forEach((x,j)=>{L.el[j].textContent=x.c;if(!x.fija)L.el[j].classList.add(bien?"bien":"mal");});}
+function pintaTiempo(q,tot){
+ const f=Math.max(0,Math.min(1,q/tot));$("tiempo").style.setProperty("--q",f);
+ $("seg").textContent=q>=60?Math.floor(q/60)+":"+String(Math.floor(q%60)).padStart(2,"0"):q>=10?Math.ceil(q):q.toFixed(1).replace(".",",");
+ $("tiempo").classList.toggle("poco",f<.34);
+ const t=document.querySelector(".puesto.turno .piso");if(t)t.style.setProperty("--ab",1-f);}
+function voz(t,c){const v=$("voz");v.textContent=t||"";v.className=c||"";}
+function modo(m){$("pregunta").hidden=m!=="p";$("panel").hidden=m!=="x";}
+const inp=$("inp");
+function campo(activo,ph){const v=alta();inp.readOnly=!activo;inp.placeholder=ph||"";inp.value="";inp.hidden=v;$("bOk").disabled=!activo;$("bOk").hidden=v||!activo;$("bTengo").hidden=!(v&&activo);$("bSi").hidden=$("bNo").hidden=true;}
+const enfoca=()=>{const e=alta()?$("bTengo"):inp;if(!e.hidden)e.focus({preventScroll:true});};
+/* en voz alta: se muestra la respuesta y la persona dice si acerto */
+async function juzga(ka){
+ $("bTengo").hidden=$("bPaso").hidden=true;$("bSi").hidden=$("bNo").hidden=false;$("bSi").focus({preventScroll:true});
+ voz("Era "+ka.t+" ¿La dijiste?");SON.narra([fr("es"),ka]);
+ const b=await espera(ok=>{const s=()=>ok(true),n=()=>ok(false);$("bSi").addEventListener("click",s);$("bNo").addEventListener("click",n);return()=>{$("bSi").removeEventListener("click",s);$("bNo").removeEventListener("click",n);};});
+ callar();$("bSi").hidden=$("bNo").hidden=true;return b;}
+
+const NTIPO={normal:"Completar la palabra",desord:"Letras desordenadas",entre3:"Entre tres",adivina:"Adivina",sinayuda:"Sin ayuda",final:"Juego final"};
+const COMO={normal:"Escribe la palabra completa. Puedes intentarlo las veces que quieras mientras haya tiempo.",
+ desord:"Ordena las letras y escribe la palabra. Puedes intentarlo las veces que quieras.",
+ entre3:"Las tres opciones son las mismas todo el duelo. Hay 5 segundos por respuesta y un solo intento.",
+ adivina:"Se turnan las pistas. Tienes un solo intento por pista. Gana quien descubra la respuesta.",
+ sinayuda:"Es igual que completar la palabra, pero el animador no da pistas."};
+const COMOV={normal:"Di la palabra en voz alta, toca «¡La tengo!» y marca si acertaste.",desord:"Ordena las letras, di la palabra en voz alta, toca «¡La tengo!» y marca si acertaste.",
+ adivina:"Se turnan las pistas. Si la sabes, dila, toca «¡La tengo!» y marca si acertaste. Si no era, gana tu rival."};
+const como=t=>alta()&&COMOV[t==="sinayuda"?"normal":t]?COMOV[t==="sinayuda"?"normal":t]+(t==="sinayuda"?" El conductor no da pistas.":""):COMO[t];
+
+/* Una pregunta de texto. Devuelve {r:"ok"|"paso"|"tiempo"|"mal",dijo,seg}; "mal" solo en voz alta */
+async function preguntar(j,q,seg,o){
+ o=o||{};modo("p");
+ $("diez").hidden=$("pistas").hidden=$("opc").hidden=true;$("form").hidden=false;$("preg").hidden=false;$("preg").className="";
+ $("qTurno").textContent=j.human?(o.rebote?"Rebote para ti":"Tu turno"):"Responde "+j.nom;$("qTipo").textContent=o.rotulo||"";
+ $("preg").textContent=q.q;pintaLetras(q);voz(o.dice||"");pintaTiempo(seg,seg);turno(j);
+ $("bPaso").hidden=!(j.human&&o.paso);$("bAde").hidden=!!j.human;SON.tension(false);
+ const narra=SON.modo()!=="no"&&!o.rebote;let leido=o.rebote||!narra;
+ if(narra){$("seg").textContent="Escucha";SON.narra([o.solo?null:o.primera?fr(j.human?"primera_tu":"primera",j.nom):fr(j.human?"turno_tu":"turno",j.nom),q.kq]).then(()=>{leido=true;});}
+ if(j.human){
+  campo(true,"Escribe tu respuesta");enfoca();
+  let ultimo="",t0=0;const lec=narra||o.rebote?0:+M.aj.lectura;
+  const r=await espera(ok=>{
+   let stop=null,pi=false,ant=99,arr=null;
+   const arranca=()=>{arr=null;stop=reloj(seg,x=>{t0=seg-x;pintaTiempo(x,seg);
+     if(x<=10&&Math.ceil(x)<ant&&x>0){if(ant===99)SON.tension(true);ant=Math.ceil(x);son.tic();}
+     if(!pi&&o.pista&&x<=15&&M.aj.pista){pi=true;voz("Pista: "+q.h);SON.narra([fr("pista"),q.kh]);}
+     if(x<=0)ok({r:"tiempo"});});};
+   if(lec||!leido){if(lec)$("seg").textContent="Lee";arr=reloj(lec,x=>{if(x<=0&&leido){arr();arranca();}});}else arranca();
+   const prueba=enter=>{const t=inp.value;if(t.trim())ultimo=t.trim();
+     if(acierta(t,q.ok,enter))ok({r:"ok"});
+     else if(enter&&t.trim()){voz(q.tipo==="desord"&&juego_letras(t)===juego_letras(q.a)?"«"+t.trim()+"» usa las mismas letras, pero buscamos otra.":"«"+t.trim()+"» no es. Sigue intentando.","no");son.mal();sacude();if(!SON.habla())SON.narra([fr("noes")]);inp.value="";eco("");}};
+   const e1=()=>{eco(inp.value);prueba(false);},e2=e=>{e.preventDefault();prueba(true);inp.focus({preventScroll:true});},e3=()=>ok({r:"paso"}),e4=()=>ok({r:"tengo"});
+   inp.addEventListener("input",e1);$("form").addEventListener("submit",e2);$("bPaso").addEventListener("click",e3);$("bTengo").addEventListener("click",e4);
+   return()=>{if(arr)arr();if(stop)stop();inp.removeEventListener("input",e1);$("form").removeEventListener("submit",e2);$("bPaso").removeEventListener("click",e3);$("bTengo").removeEventListener("click",e4);};});
+  r.dijo=ultimo;r.seg=t0;callar();SON.tension(false);
+  if(r.r==="tengo"){revela(q,true);r.r=await juzga(q.ka)?"ok":"mal";}
+  campo(false);$("bPaso").hidden=true;
+  S.resp++;if(r.r==="ok"){S.buenas++;S.tsum=(S.tsum||0)+t0;}else anota(q,r);
+  return r;}
+ // rival simulado
+ campo(false,"Responde "+j.nom);
+ const p=Math.max(.15,[.72,.84,.93][+M.aj.nivel]-(q.d-1)*.09-(o.n||0)*.012-(o.rebote?.25:0));
+ const sabe=Math.random()<p,cuando=sabe?2+Math.random()*Math.min(9,seg-4):seg;
+ const r=await espera(ok=>{const fin=()=>ok({r:sabe?"ok":"tiempo"});let stop=null,arr=null;
+  const arranca=()=>{arr=null;stop=reloj(seg,x=>{pintaTiempo(x,seg);if(seg-x>=cuando||x<=0)fin();});};
+  if(leido)arranca();else arr=reloj(0,()=>{if(leido){arr();arranca();}});
+  $("bAde").addEventListener("click",fin);return()=>{if(arr)arr();if(stop)stop();$("bAde").removeEventListener("click",fin);};});
+ $("bAde").hidden=true;callar();return r;}
+function sacude(){const c=$("form");c.classList.remove("tiembla");void c.offsetWidth;c.classList.add("tiembla");}
+function anota(q,r){S.malas.push({q:q.tipo==="desord"?"Letras desordenadas: "+q.letras.join(" "):q.q,a:q.a,dijo:r.dijo||"",r:r.r});
+ if(q.p){M.malas=M.malas.filter(x=>x!==q.q);M.malas.push(q.q);if(M.malas.length>150)M.malas.shift();guardar();}}
+
+/* Entre tres: opciones tocables */
+async function tres(j,set,it,seg,o){
+ modo("p");$("diez").hidden=$("pistas").hidden=true;$("form").hidden=!!j.human;inp.hidden=true;$("bOk").hidden=$("bTengo").hidden=$("bSi").hidden=$("bNo").hidden=true;$("opc").hidden=false;$("letras").innerHTML="";L=null;
+ $("preg").hidden=false;$("preg").className="";
+ $("qTurno").textContent=j.human?(o.rebote?"Rebote para ti":"Tu turno"):"Responde "+j.nom;$("qTipo").textContent=set.t;
+ $("preg").textContent=it[0];voz(o.dice||"");turno(j);$("bPaso").hidden=true;$("bAde").hidden=!!j.human;
+ $("opc").innerHTML=set.o.map((x,i)=>`<button type="button" data-i="${i}" ${j.human?"":"disabled"}>${esc(x)}</button>`).join("");
+ const bs=[...$("opc").children];let t0=0,leido=!!o.rebote||SON.modo()==="no";pintaTiempo(seg,seg);
+ if(!leido){$("seg").textContent="Escucha";SON.narra([o.solo?null:fr(j.human?"turno_tu":"turno",j.nom),{k:"e"+set.id+"."+set.i.indexOf(it),t:it[0]+"."}]).then(()=>{leido=true;});}
+ const p=[.8,.89,.95][+M.aj.nivel],sabe=Math.random()<p,cuando=1.2+Math.random()*2.4;
+ const r=await espera(ok=>{
+  let stop=null,arr=null;const arranca=()=>{arr=null;stop=reloj(seg,x=>{t0=seg-x;pintaTiempo(x,seg);if(!j.human&&t0>=cuando)ia();else if(x<=0)ok({r:"tiempo",i:-1});});};
+  if(leido)arranca();else arr=reloj(0,()=>{if(leido){arr();arranca();}});
+  const ia=()=>ok(sabe?{r:"ok",i:it[1]}:{r:"mal",i:(it[1]+1+az(2))%3});
+  const cl=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const i=+b.dataset.i;ok({r:i===it[1]?"ok":"mal",i});};
+  $("opc").addEventListener("click",cl);if(!j.human)$("bAde").addEventListener("click",ia);
+  return()=>{if(arr)arr();if(stop)stop();$("opc").removeEventListener("click",cl);$("bAde").removeEventListener("click",ia);};});
+ $("bAde").hidden=true;callar();bs.forEach((b,i)=>{b.disabled=true;if(i===r.i&&r.r!=="ok")b.classList.add("mal");});
+ if(r.r==="ok"||!o.oculta)bs[it[1]].classList.add("bien");
+ if(j.human){S.resp++;if(r.r==="ok"){S.buenas++;S.tsum=(S.tsum||0)+t0;}else S.malas.push({q:set.t+" "+it[0],a:set.o[it[1]],dijo:r.i>=0?set.o[r.i]:"",r:r.r});}
+ return r;}
+
+/* Adivina: una pista. "quema": en voz alta, pidio la respuesta y no era */
+async function unaPista(j,A,k,seg){
+ modo("p");$("diez").hidden=$("opc").hidden=true;$("preg").hidden=true;$("pistas").hidden=false;$("form").hidden=false;$("letras").innerHTML="";L=null;
+ $("qTurno").textContent=j.human?"Tu turno, pista "+(k+1)+" de "+A.p.length:"Responde "+j.nom;$("qTipo").textContent="Categoría: "+A.c.toLowerCase();
+ $("pistas").innerHTML=A.p.slice(Math.max(0,k-(M.aj.tele?2:4)),k+1).map(x=>`<li>${esc(x)}</li>`).join("");
+ turno(j);$("bPaso").hidden=true;$("bAde").hidden=!!j.human;const lista=[A.a,...A.v];let leido=SON.modo()==="no";
+ const s=j.human&&!alta()?seg+ +M.aj.extra:seg;pintaTiempo(s,s);
+ if(!leido){$("seg").textContent="Escucha";SON.narra([{k:"ap"+A.id+"."+k,t:A.p[k]+"."}]).then(()=>{leido=true;});}
+ const conReloj=cada=>{let stop=null,arr=null;const va=()=>{arr=null;stop=reloj(s,cada);};if(leido)va();else arr=reloj(0,()=>{if(leido){arr();va();}});return()=>{if(arr)arr();if(stop)stop();};};
+ if(j.human){campo(true,"Un solo intento");enfoca();voz("");
+  const r=await espera(ok=>{let ant=99;
+   const stop=conReloj(x=>{pintaTiempo(x,s);if(x<=3&&Math.ceil(x)<ant&&x>0){ant=Math.ceil(x);son.tic();}if(x<=0)ok({r:acierta(inp.value,lista,true)?"ok":"tiempo",dijo:inp.value.trim()});});
+   const e1=()=>{if(acierta(inp.value,lista,false))ok({r:"ok",dijo:inp.value});};
+   const e2=e=>{e.preventDefault();const t=inp.value.trim();if(t)ok({r:acierta(t,lista,true)?"ok":"mal",dijo:t});};
+   const e4=()=>ok({r:"tengo",dijo:""});
+   inp.addEventListener("input",e1);$("form").addEventListener("submit",e2);$("bTengo").addEventListener("click",e4);
+   return()=>{stop();inp.removeEventListener("input",e1);$("form").removeEventListener("submit",e2);$("bTengo").removeEventListener("click",e4);};});
+  callar();if(r.r==="tengo")r.r=await juzga({k:"ar"+A.id,t:A.a+"."})?"ok":"quema";
+  campo(false);return r;}
+ campo(false,"Responde "+j.nom);
+ const f=(k+1)/A.p.length,p=[.42,.6,.78][+M.aj.nivel]*f*f,sabe=Math.random()<p,cuando=1.5+Math.random()*2.5;
+ const r=await espera(ok=>{const fin=()=>ok({r:sabe?"ok":"mal"});const stop=conReloj(x=>{pintaTiempo(x,seg);if(seg-x>=cuando)fin();});
+  $("bAde").addEventListener("click",fin);return()=>{stop();$("bAde").removeEventListener("click",fin);};});
+ $("bAde").hidden=true;callar();return r;}
+
+/* ---------- personas ---------- */
+const GENTE=[["Rosa","Curicó"],["Marcelo","Quilpué"],["Yasna","La Florida"],["Eduardo","Osorno"],["Javiera","Maipú"],["Lorenzo","Iquique"],["Ximena","Talca"],["Bastián","Puente Alto"],["Gladys","San Fernando"],["Ignacio","Ñuñoa"],["Carolina","Coquimbo"],["Hernán","Temuco"],["Paola","Los Ángeles"],["Matías","Antofagasta"],["Elena","Valdivia"],["Sergio","Melipilla"]];
+const PIEL=["#F1C9A5","#D9A27A","#B97A56","#8D5638","#F6D7BD"],PELO=["#2A1B16","#5B3A22","#8A8F92","#C98B3C","#111","#7A2E1D"],ROPA=["#FF4B3E","#FFD23F","#fff","#7A3E9D","#F58A07","#1F4E9E","#D6336C","#9BD770"];
+function dibujo(p){
+ const {pi,pe,ro,es}=p.f,cab=[
+  `<path d="M22 30q0-22 18-22t18 22q-5-9-18-9t-18 9z" fill="${pe}"/>`,
+  `<path d="M20 52V28q0-21 20-21t20 21v24q-6 2-8-2V30q-12-1-16-8-4 7-8 9v19q-2 4-8 2z" fill="${pe}"/>`,
+  `<circle cx="40" cy="6" r="7" fill="${pe}"/><path d="M23 30q0-20 17-20t17 20q-8-10-17-10t-17 10z" fill="${pe}"/>`,
+  `<path d="M21 32q-6-24 18-25 24 0 20 25-3-10-9-12-14 2-22-2-6 5-7 14z" fill="${pe}"/>`,
+  `<path d="M22 34v-6m36 6v-6" stroke="${pe}" stroke-width="5" stroke-linecap="round"/>`][es];
+ const extra=p.f.le?`<path d="M28 33h9v6h-9zM43 33h9v6h-9zM37 35h6" fill="none" stroke="#052B2E" stroke-width="2"/>`:p.f.ba?`<path d="M28 42q12 5 24 0-2 13-12 13t-12-13z" fill="${pe}"/>`:"";
+ return `<svg viewBox="0 0 80 108" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M28 82h10v26H27zM42 82h10l1 26H42z" fill="#052B2E"/><path d="M18 62q2-8 14-9h16q12 1 14 9l4 26-9 1-2-10v7H25v-7l-2 10-9-1z" fill="${ro}"/><path d="M35 46h10v9q-5 5-10 0z" fill="${pi}"/><ellipse cx="40" cy="34" rx="17" ry="19" fill="${pi}"/>${cab}${extra}<circle cx="33" cy="36" r="2" fill="#052B2E"/><circle cx="47" cy="36" r="2" fill="#052B2E"/><path d="M35 45q5 4 10 0" fill="none" stroke="#052B2E" stroke-width="2" stroke-linecap="round"/></svg>`;}
+const facha=i=>({pi:PIEL[(i*3+1)%5],pe:PELO[(i*5+2)%6],ro:ROPA[(i*3)%8],es:i%5,le:i%4===2,ba:i%7===3});
+const PISO='<span class="piso"><i></i><i></i></span>';
+const puntos=n=>`<span class="vidas" role="img" aria-label="${n} ${n===1?"vida":"vidas"}">${"<i></i>".repeat(n)}</span>`;
+
+/* ---------- escena ---------- */
+let D=null; // duelo en pantalla
+function escenaDuelo(l,r){D=[l,r];const c=(p,rol)=>`<div class="puesto" data-id="${p.id}"><div class="nom">${esc(p.human?"Tú":p.nom)}<br><span class="nota">${rol}</span></div><div class="vd">${puntos(p.vidas)}</div>${dibujo(p)}${PISO}</div>`;
+ $("escena").innerHTML=`<div class="duelo">${c(l,"líder")}${c(r,"rival")}</div>`;}
+function escenaSolo(p){D=null;$("escena").innerHTML=`<div class="duelo" style="grid-template-columns:1fr"><div class="puesto turno" data-id="${p.id}"><div class="nom">Tú</div><div class="vd">${puntos(p.vidas||0)}</div>${dibujo(p)}${PISO}</div></div>`;}
+const puesto=p=>document.querySelector(`.puesto[data-id="${p.id}"]`);
+function turno(p){document.querySelectorAll(".puesto").forEach(e=>{e.classList.toggle("turno",e.dataset.id===String(p.id));e.querySelector(".piso").style.setProperty("--ab",0);});}
+function refrescaVidas(){if(D)D.forEach(p=>{const e=puesto(p);if(e)e.querySelector(".vd").innerHTML=puntos(p.vidas);});}
+async function caer(p){inp.blur();refrescaVidas();const e=puesto(p);if(e){e.classList.add("turno","cae");try{e.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(x){}}son.cae();await dice([fr(p.human?"cae_tu":"cae",p.nom)],1100);}
+function escenaRonda(G,elegibles,alTocar){
+ $("escena").innerHTML='<div class="ronda">'+G.puestos.map(p=>{
+  const el=elegibles&&elegibles.includes(p),l=p===G.lider,et=p.cayo?"cayó":l?"líder":p.inmune?"inmune":p.vidas?"con vida":p.lugar;
+  return `<${elegibles?"button type=\"button\"":"div"} class="riv${p.human?" yo":""}${p.cayo?" caido":""}" data-id="${p.id}" ${elegibles&&!el?"disabled":""}>${esc(p.human?"Tú":p.nom)}<em${et===p.lugar?' class="lug"':""}>${esc(et)}</em>${dibujo(p)}${PISO}</${elegibles?"button":"div"}>`;}).join("")+"</div>";
+ if(alTocar)$("escena").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>alTocar(G.puestos.find(p=>String(p.id)===b.dataset.id))));}
+
+/* ---------- panel ---------- */
+function panel(html){modo("x");$("panel").innerHTML=html;}
+function aviso(tit,txt,bot,extra,segs){
+ if(segs)SON.narra(segs);
+ panel(`<h2>${esc(tit)}</h2><div class="cuerpo"><p>${txt}</p>${extra||""}<div class="fila">${[].concat(bot||"Seguir").map((b,i)=>`<button type="button" class="bt" ${i?'style="background:#fff;color:var(--hondo);box-shadow:inset 0 0 0 2px var(--hondo)"':""} data-b="${i}">${esc(b)}</button>`).join("")}</div></div>`);
+ return espera(ok=>{const h=e=>{const b=e.target.closest("[data-b]");if(b){callar();ok(+b.dataset.b);}};$("panel").addEventListener("click",h);const f=$("panel").querySelector("[data-b]");try{f.focus({preventScroll:true});}catch(x){}
+  return()=>$("panel").removeEventListener("click",h);});}
+const elegir=(G,lista)=>espera(ok=>{escenaRonda(G,lista,ok);});
+
+/* ---------- duelos ---------- */
+const nom=p=>p.human?"Tú":p.nom;
+/* p falla: pierde vida o cae. Devuelve true si cae */
+async function golpe(p){if(p.vidas>0){p.vidas--;refrescaVidas();son.mal();return false;}await caer(p);return true;}
+
+const eoK=(set,i)=>({k:"eo"+set.id+"."+i,t:set.o[i]+"."});
+async function dueloTexto(G,l,r,tipo){
+ let t=r,n=0,txt="";const rot=NTIPO[tipo];
+ for(;;){
+  const q=tipo==="desord"?pregDes(n):pregNormal(n);
+  const o={rotulo:rot,n,dice:txt,pista:tipo!=="sinayuda",primera:n===0};txt="";
+  const res=await preguntar(t,q,30,Object.assign({paso:t===l&&l.vidas>0},o));
+  if(res.r==="ok"){revela(q,true);voz(t.human?"¡Correcto! Es "+q.a+".":t.nom+" responde bien: "+q.a+".","ok");son.bien();await dice(t.human?[fr("bien_tu")]:[q.ka,fr("bien",t.nom)],1300);t=t===l?r:l;}
+  else if(t===l&&l.vidas>0&&res.r!=="mal"){ // paso
+   l.vidas--;refrescaVidas();son.mal();
+   voz((l.human?"Usaste una vida. ":l.nom+" pasa. ")+(r.human?"Ahora te toca a ti.":"Responde "+r.nom+"."));
+   await dice(res.r==="paso"||!l.human?[l.human?fr("paso_tu",r.nom):fr("paso_ia",l.nom)]:[fr("tiempo"),fr("falla_tu",r.nom)],1400);
+   const r2=await preguntar(r,q,20,{rotulo:rot,n,rebote:true,pista:tipo!=="sinayuda",dice:r.human?"Si aciertas, te quedas con la vida.":""});
+   revela(q,r2.r==="ok");
+   if(r2.r==="ok"){r.vidas++;refrescaVidas();voz((r.human?"¡Correcto! Te quedas con la vida.":r.nom+" acierta y se queda con la vida.")+" Era "+q.a+".","ok");son.bien();await dice(r.human?[fr("roba_tu")]:[q.ka,fr("roba",r.nom)],1700);t=l;}
+   else{voz("Era "+q.a+".","no");await dice(r2.r==="mal"?[]:[fr("era"),q.ka],1500);if(await golpe(r))return true;voz((r.human?"Pierdes la vida que tenías.":r.nom+" pierde una vida.")+" Era "+q.a+".","no");await dice([fr(r.human?"pierde_tu":"pierde",r.nom)],1500);t=l;}
+  }else{revela(q,false);voz((res.r==="mal"?"Era ":"Tiempo. Era ")+q.a+".","no");await dice(res.r==="mal"?[]:[fr("tiempo"),fr("era"),q.ka],1500);
+   if(await golpe(t))return t===r;
+   voz((t.human?"Pierdes una vida":t.nom+" pierde una vida")+" y sigue el duelo.","no");await dice([fr(t.human?"pierde_tu":"pierde",t.nom)],1400);t=t===l?r:l;}
+  n++;}}
+
+async function dueloTres(G,l,r){
+ let t=r,set=B.E[saca("e",B.E.map((_,i)=>i))],items=mezcla(set.i);const etK=()=>({k:"et"+set.id,t:set.t});
+ modo("p");$("form").hidden=$("diez").hidden=$("pistas").hidden=true;$("preg").hidden=$("opc").hidden=false;$("letras").innerHTML="";$("preg").textContent=set.t;$("qTurno").textContent="";$("qTipo").textContent=NTIPO.entre3;
+ $("opc").innerHTML=set.o.map(x=>`<button type="button" disabled>${esc(x)}</button>`).join("");voz("Estas son las opciones.");pintaTiempo(5,5);await dice([etK()],1500);
+ for(;;){
+  if(!items.length){set=B.E[saca("e",B.E.map((_,i)=>i))];items=mezcla(set.i);voz("Cambian las opciones: "+set.t);await dice([fr("cambian"),etK()],2000);}
+  const it=items.pop(),rebota=t===l&&l.vidas>0,sol=()=>eoK(set,it[1]);
+  const res=await tres(t,set,it,5,{oculta:rebota});
+  if(res.r==="ok"){voz(t.human?"¡Correcto!":"Correcto para "+t.nom+".","ok");son.bien();await dice(t.human?[fr("bien_tu")]:[sol(),fr("bien",t.nom)],900);t=t===l?r:l;continue;}
+  if(rebota){l.vidas--;refrescaVidas();son.mal();voz((l.human?"Pierdes una vida. ":l.nom+" falla. ")+(r.human?"Ahora te toca a ti.":"Responde "+r.nom+"."),"no");await dice([l.human?fr("falla_tu",r.nom):fr("falla_ia",l.nom)],1500);
+   const r2=await tres(r,set,it,5,{rebote:true});
+   if(r2.r==="ok"){r.vidas++;refrescaVidas();voz(r.human?"¡Correcto! Te quedas con la vida.":r.nom+" se queda con la vida.","ok");son.bien();await dice(r.human?[fr("roba_tu")]:[sol(),fr("roba",r.nom)],1500);t=l;continue;}
+   voz("Era "+set.o[it[1]]+".","no");await dice([fr("era"),sol()],1200);if(await golpe(r))return true;await dice([fr(r.human?"pierde_tu":"pierde",r.nom)],700);t=l;continue;}
+  voz((res.r==="tiempo"?"Tiempo. ":"No. ")+"Era "+set.o[it[1]]+".","no");await dice([res.r==="tiempo"?fr("tiempo"):null,fr("era"),sol()],1400);
+  if(await golpe(t))return t===r;
+  voz((t.human?"Pierdes una vida":t.nom+" pierde una vida")+" y sigue el duelo.","no");await dice([fr(t.human?"pierde_tu":"pierde",t.nom)],1300);t=t===l?r:l;}}
+
+async function dueloAdivina(G,l,r){
+ let parte=r,van=0;
+ for(;;){
+  const A=B.A[saca("a",B.A.map((_,i)=>i))];let t=parte,gana=null,dijo="",vista=false;const arK={k:"ar"+A.id,t:A.a+"."};
+  modo("p");$("form").hidden=$("diez").hidden=$("opc").hidden=$("preg").hidden=true;$("pistas").hidden=false;$("letras").innerHTML="";$("pistas").innerHTML=`<li>Categoría: ${esc(A.c.toLowerCase())}</li>`;$("qTurno").textContent=parte.human?"Partes tú":"Parte "+parte.nom;$("qTipo").textContent=NTIPO.adivina;pintaTiempo(5,5);voz("");
+  await dice([van++?fr("otra_adivina"):null,fr("cat_"+A.c.toLowerCase()),fr(parte.human?"primera_tu":"primera",parte.nom)].filter((x,i)=>i<2||van===1),1000);
+  for(let k=0;k<A.p.length&&!gana;k++){
+   const res=await unaPista(t,A,k,5);
+   if(res.r==="ok"){gana=t;vista=t.human&&alta();}else if(res.r==="quema"){gana=t===l?r:l;vista=true;}
+   else{if(t.human&&res.dijo)dijo=res.dijo;voz(t.human?(res.dijo?"«"+res.dijo+"» no es.":"Sin respuesta."):t.nom+" no acierta.","no");await pausa(t.human?900:800);}
+   t=t===l?r:l;}
+  const yo=l.human?l:r.human?r:null;
+  if(yo){S.resp++;if(gana===yo)S.buenas++;else S.malas.push({q:"Adivina ("+A.c.toLowerCase()+"): "+A.p.slice(-3).join(". ")+".",a:A.a,dijo,r:"mal"});}
+  parte=parte===l?r:l;
+  if(!gana){voz("Nadie acertó. Era "+A.a+". Vamos con otra.");await dice([fr("nadie"),fr("era"),arK],2200);continue;}
+  voz((gana.human?"¡Correcto! Es ":"Punto para "+gana.nom+". Es ")+A.a+".",gana.human?"ok":"no");son.bien();await dice(gana.human?[fr("bien_tu")]:vista?[]:[arK,fr("bien",gana.nom)],1700);
+  const p=gana===l?r:l,tenia=p.vidas>0;
+  if(await golpe(p))return p===r;
+  if(tenia&&gana===r){r.vidas++;refrescaVidas();}
+  voz((p.human?"Pierdes una vida":p.nom+" pierde una vida")+(gana===r?(r.human?" y te la quedas tú.":" y se la queda "+r.nom+"."):".")+" Viene otra adivina.");await dice([fr(p.human?"pierde_tu":"pierde",p.nom)],1800);}}
+
+/* ---------- pozo ---------- */
+const PARES=[[150000,"x2"],[300000,100000],[70000,150000],["vida",70000],[100000,300000],[70000,"d2"],[70000,200000],[150000,"cero"],[50000,100000],[700000,150000]];
+const rotM=m=>typeof m==="number"?plata(m):{x2:"Multiplica por 2",d2:"Divide por 2",cero:"Pierde todo",vida:"Vida extra"}[m];
+function aplica(G,m,l){if(typeof m==="number")G.pozo+=m;else if(m==="x2")G.pozo*=2;else if(m==="d2")G.pozo=Math.round(G.pozo/2);else if(m==="cero")G.pozo=0;else l.vidas++;pintaPozo(G);}
+function pintaPozo(G){$("pozo").innerHTML=G?`<small>Pozo</small>${plata(G.pozo)}`:"";}
+async function huella(G,de){
+ const l=G.lider,par=Math.random()<.5?de.par:de.par.slice().reverse();
+ if(!l.human){const m=par[az(2)];aplica(G,m,l);return m;}
+ escenaRonda(G);const quedan=G.puestos.filter(p=>!p.abierta&&p!==de&&p.par).flatMap(p=>p.par);
+ panel(`<h2>Abre una huella</h2><div class="cuerpo"><p>${de.human?"Es la tuya.":"Es la de "+esc(de.nom)+"."} Elige blanca u oscura.</p><div class="huellas"><button type="button" data-h="0">Blanca</button><button type="button" data-h="1">Oscura</button></div></div>`);
+ SON.narra([fr("huella")]);
+ const i=await espera(ok=>{const h=e=>{const b=e.target.closest("[data-h]");if(b)ok(+b.dataset.h);};$("panel").addEventListener("click",h);return()=>$("panel").removeEventListener("click",h);});
+ const antes=G.pozo;aplica(G,par[i],l);if(par[i]==="cero"||par[i]==="d2")son.mal();else son.plata();
+ const malo=["cero","d2","x2","vida"].filter(x=>quedan.includes(x)).map(x=>rotM(x).toLowerCase());
+ await aviso(rotM(par[i]),par[i]==="vida"?`Ahora tienes ${l.vidas} ${l.vidas===1?"vida":"vidas"}.`:`Tu pozo pasa de ${plata(antes)} a <b>${plata(G.pozo)}</b>.`,"Seguir",
+  `<p class="nota">En la otra estaba: ${rotM(par[1-i]).toLowerCase()}.${malo.length?" Siguen en juego: "+malo.join(", ")+".":""}</p>`,[fr("m"+par[i])]);
+ return par[i];}
+
+/* ---------- programa completo ---------- */
+function sorteo(){const x=Math.random();return x<.4?"normal":x<.57?"desord":x<.75?"entre3":x<.9?"adivina":"sinayuda";}
+const SOBRE={inmune:["Inmune","va directo al último duelo"],cambio:["Cambio","elige a quien juega en su lugar"],bloqueo:["Bloqueo","se salva y el líder debe elegir a otro"],nada:["Confía en ti","no pasa nada, se juega el duelo"]};
+const DSOBRE='<svg class="sobre" viewBox="0 0 150 90" aria-hidden="true"><path d="M4 26 75 4l71 22v60H4z" fill="#087B76"/><path d="M20 14h110v44H20z" fill="#fff"/><path d="M34 26h82M34 38h56" stroke="#052B2E" stroke-width="5"/><path d="M4 26l71 40 71-40v60H4z" fill="#0E9F98" stroke="#052B2E" stroke-width="3" stroke-linejoin="round"/></svg>';
+
+async function programa(inicio){
+ nueva();const yoLider=inicio==="lider"||(inicio==="azar"&&az(11)===0);
+ M.part++;guardar();
+ const g=mezcla(GENTE.map((x,i)=>i)).slice(0,10),yo={id:99,nom:"Tú",human:true,lugar:"tú",vidas:0,f:facha(12)};
+ const ia=g.map(i=>({id:i,nom:GENTE[i][0],lugar:GENTE[i][1],vidas:0,f:facha(i)}));
+ const G={pozo:0,duelos:0,mios:0,lider:null,puestos:null};
+ let rivales;if(yoLider){G.lider=yo;rivales=ia;}else{G.lider=ia.pop();rivales=mezcla([...ia,yo]);}
+ G.puestos=rivales.slice();G.lider.vidas=3;
+ const pares=mezcla(PARES),sob=mezcla(["inmune","cambio","bloqueo",..."nnnnnnn"].map(x=>x==="n"?"nada":x));
+ rivales.forEach((p,i)=>{p.par=pares[i];p.sobre=M.aj.sobres?sob[i]:"nada";});
+ ver("juego");$("rotulo").textContent="";pintaPozo(G);escenaRonda(G);SON.cortina("entrada");SON.musica("sala");
+ await aviso(yoLider?"Eres el líder":"Parte "+G.lider.nom,yoLider?"Tienes tres vidas y diez rivales por delante. La primera pregunta de cada duelo es para tu rival.":"Estás entre los diez rivales. Espera a que te elijan, gana tu duelo y pasas a ser líder.",yoLider?"Empezar":"Mirar los duelos",null,[yoLider?fr("intro_lider"):fr("intro_rival",G.lider.nom)]);
+ let salta=false;
+ for(;;){
+  const viv=rivales.filter(p=>!p.cayo);if(!viv.length)break;
+  const ult=viv.length===1,l=G.lider,tipo=G.duelos===0?"normal":ult?"sinayuda":sorteo();
+  $("rotulo").textContent="Duelo "+(G.duelos+1)+" de 10";
+  // elegir rival
+  let r=null,libre=()=>{const x=viv.filter(p=>!p.inmune);return x.length?x:viv;},vetado=null;const cro=[];
+  while(!r){
+   let cand=libre().filter(p=>p!==vetado);if(!cand.length)cand=viv.filter(p=>p!==vetado);if(!cand.length)cand=viv;
+   let c;
+   if(l.human){
+    if(ult)c=viv[0];
+    else{panel(`<h2>Elige a tu rival</h2><div class="cuerpo"><p>El tablero marca: <b>${NTIPO[tipo]}</b>.</p><p class="nota">Te ${l.vidas===1?"queda":"quedan"} ${l.vidas} ${l.vidas===1?"vida":"vidas"}.</p></div>`);SON.narra([vetado?null:fr("tab_"+tipo),fr("elige")]);c=await elegir(G,cand);callar();}
+   }else c=cand[az(cand.length)];
+   let s=c.abierto||ult?null:c.sobre;c.abierto=true;
+   const otros=libre().filter(p=>p!==c);
+   if(s&&s!=="nada"&&!otros.length)s=null;
+   if(!s||s==="nada"){
+    if(M.aj.sobres&&s==="nada"&&(l.human||c.human)){escenaRonda(G);await aviso("Confía en ti",(c.human?l.nom+" te eligió. Tu sobre":"El sobre de "+esc(c.nom))+" no cambia nada. A jugar.","Seguir",DSOBRE,[c.human?fr("te_eligen",l.nom):null,fr("s_nada")]);}
+    r=c;break;}
+   const visible=l.human||c.human,tx=SOBRE[s];
+   cro.push(nom(c)+" abre su sobre: "+tx[0].toLowerCase());
+   if(s==="inmune")c.inmune=true;
+   if(s==="bloqueo")vetado=c;
+   if(visible){escenaRonda(G);await aviso(tx[0],(c.human?l.nom+" te eligió, pero tu sobre te salva. Se llama «"+tx[0].toLowerCase()+"»: "+tx[1]+".":"El sobre de "+esc(c.nom)+" dice «"+tx[0].toLowerCase()+"»: "+tx[1]+"."),"Seguir",DSOBRE,[c.human?fr("te_eligen",l.nom):null,fr("s_"+s)]);}
+   if(s==="cambio"){
+    if(c.human){panel('<h2>Elige quién va por ti</h2><div class="cuerpo"><p>Esa persona juega este duelo en tu lugar.</p></div>');r=await elegir(G,otros);}
+    else{r=uno(otros);if(visible||r.human){escenaRonda(G);await aviso(r.human?"Te toca a ti":"Entra "+r.nom,esc(c.nom)+(r.human?" te eligió para jugar en su lugar.":" eligió a "+esc(r.nom)+"."),"Seguir",null,[r.human?fr("entra_tu"):fr("entra",r.nom)]);}}
+    r.abierto=true;}
+  }
+  let ganaL;
+  if(l.human||r.human){
+   if(r.human&&!l.human){escenaRonda(G);await aviso("Te toca a ti",esc(l.nom)+" tiene "+l.vidas+(l.vidas===1?" vida":" vidas")+". Si ganas, pasas a ser líder y heredas "+plata(G.pozo)+".","Voy",null,[fr("te_eligen",l.nom)]);salta=false;}
+   escenaDuelo(l,r);
+   await aviso(NTIPO[tipo],(ult?"Es el último duelo y se juega sin ayuda. ":"")+como(tipo)+(r.human?" La primera es para ti.":" La primera es para "+esc(r.nom)+".")+(l.human&&l.vidas>0&&tipo!=="entre3"&&tipo!=="adivina"?" Si no la sabes, toca «Paso» y gastas una vida.":""),"Listo",null,[ult?fr("ultimo"):l.human?fr("rival",r.nom):null,fr("com_"+tipo)]);SON.musica("duelo");
+   ganaL=tipo==="entre3"?await dueloTres(G,l,r):tipo==="adivina"?await dueloAdivina(G,l,r):await dueloTexto(G,l,r,tipo);
+   inp.blur();SON.musica("sala");
+  }else ganaL=Math.random()<.55+Math.min(l.vidas,3)*.07;
+  G.duelos++;const cae=ganaL?r:l;cae.cayo=true;
+  if(cae.human)return fin(G,"cayo",{ante:ganaL?l.nom:r.nom,tipo});
+  if(ganaL){r.abierta=true;}
+  else{rivales=rivales.filter(p=>p!==r);G.lider=r;r.abierta=true;}
+  const huboYo=l.human||r.human;
+  if(huboYo){G.mios++;M.duelos++;guardar();
+   if(!ganaL){escenaRonda(G);await aviso("Eres el nuevo líder","Heredas un pozo de "+plata(G.pozo)+" y "+(r.vidas?"conservas "+(r.vidas===1?"la vida que robaste":"las "+r.vidas+" vidas que robaste"):"partes sin vidas, porque no robaste ninguna")+".","Seguir",null,[fr("nuevo")]);SON.cortina("triunfo");}
+   await huella(G,r);
+  }else{const m=await huella(G,r);
+   cro.push(l.nom+" contra "+r.nom+", "+NTIPO[tipo].toLowerCase()+": cae "+cae.nom+(ganaL?"":" y "+r.nom+" es líder")+". Huella: "+rotM(m).toLowerCase()+".");
+   if(!ganaL&&!r.vidas&&Math.random()<.4)r.vidas=1;
+   son.cae();escenaRonda(G);
+   if(!salta){SON.narra([fr("cae",cae.nom)]);panel(`<h2>Cae ${esc(cae.nom)}</h2><div class="cuerpo"><ul class="crono">${cro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="fila"><button type="button" class="bt" data-b="0">Siguiente duelo</button><button type="button" class="bt claro" style="box-shadow:inset 0 0 0 2px var(--hondo)" data-b="1">Saltar hasta mi turno</button></div></div>`);
+    const b=await espera(ok=>{const h=e=>{const x=e.target.closest("[data-b]");if(x)ok(+x.dataset.b);};$("panel").addEventListener("click",h);return()=>$("panel").removeEventListener("click",h);});salta=b===1;}}
+ }
+ // juego final
+ M.finales++;guardar();$("rotulo").textContent="Final";
+ const y=G.lider,seg=+M.aj.final+5*y.vidas;escenaSolo(y);
+ const op=await aviso("Botaste a todos","Tienes "+plata(G.pozo)+" en el pozo. Son diez preguntas en "+mmss(seg)+(y.vidas?", contando 5 segundos por cada vida guardada":"")+". Si aciertas las diez, el pozo se duplica.",M.aj.retiro?["Jugar la final","Retirarme con "+plata(G.pozo/2)]:"Jugar la final",null,[fr("final_in")]);
+ if(op===1)return fin(G,"retiro",{premio:G.pozo/2});
+ const n=await finalDiez(seg,null);
+ if(n<10){await caer(y);return fin(G,"final",{n,premio:500000});}
+ M.ganadas++;return fin(G,"gano",{n,premio:G.pozo*2});}
+const mmss=s=>s<120?s+" segundos":Math.floor(s/60)+" minutos"+(s%60?" y "+s%60+" segundos":"");
+
+async function finalDiez(seg,tema){
+ const qs=[];for(let i=0;i<10;i++)qs.push(pregNormal(tema?0:i<3?2:i<6?3:6,tema));
+ const est=qs.map(()=>"");let cola=qs.map((_,i)=>i),ult={};
+ SON.musica("final");modo("p");$("pistas").hidden=$("opc").hidden=true;$("form").hidden=false;$("preg").hidden=false;$("diez").hidden=false;$("bAde").hidden=true;$("bPaso").hidden=false;$("bPaso").textContent="Paso";$("qTipo").textContent="Juego final";
+ let act=0;const pinta=()=>{act=cola[0];const q=qs[act];$("qTurno").textContent="Llevas "+est.filter(x=>x==="v").length+" de 10";$("preg").textContent=q.q;pintaLetras(q);campo(true,"Escribe tu respuesta");$("bPaso").hidden=false;enfoca();SON.narra([q.kq]);
+  $("diez").innerHTML=est.map((x,i)=>`<i class="${i===act&&x!=="v"?"a":x}"></i>`).join("");};
+ voz("");turnoSolo();pinta();
+ await espera(ok=>{let ant=99,juez=false;
+  let queda=seg,stop=null;const anda=()=>{stop=reloj(queda,x=>{queda=x;pintaTiempo(x,seg);if(x<=10&&Math.ceil(x)<ant&&x>0){ant=Math.ceil(x);son.tic();}if(x<=0)ok();});};anda();
+  const bien=()=>{est[act]="v";cola.shift();son.bien();voz("¡Sí! "+qs[act].a+".","ok");if(!cola.length)return ok();pinta();};
+  const prueba=en=>{const t=inp.value.trim();if(t)ult[act]=t;if(acierta(t,qs[act].ok,en))bien();else if(en&&t){voz("«"+t+"» no es.","no");son.mal();sacude();inp.value="";eco("");}};
+  const e1=()=>{eco(inp.value);prueba(false);},e2=e=>{e.preventDefault();prueba(true);inp.focus({preventScroll:true});},e3=()=>{est[act]="p";cola.push(cola.shift());voz(cola.length>1?"Vuelve al final.":"Es la última que queda.");pinta();};
+  const e4=async()=>{if(juez)return;juez=true;stop();callar();const q=qs[act];revela(q,true);let b;try{b=await juzga(q.ka);}catch(e){return;}juez=false;
+   if(b)bien();else{est[act]="x";cola.shift();son.mal();voz("Esa no cuenta.","no");if(!cola.length)return ok();pinta();}
+   if(cola.length)anda();};$("bTengo").addEventListener("click",e4);
+  inp.addEventListener("input",e1);$("form").addEventListener("submit",e2);$("bPaso").addEventListener("click",e3);
+  return()=>{stop();inp.removeEventListener("input",e1);$("form").removeEventListener("submit",e2);$("bPaso").removeEventListener("click",e3);$("bTengo").removeEventListener("click",e4);};});
+ callar();campo(false);$("bPaso").hidden=true;const n=est.filter(x=>x==="v").length;S.resp+=10;S.buenas+=n;
+ qs.forEach((q,i)=>{if(est[i]!=="v")anota(q,{r:"tiempo",dijo:ult[i]});});
+ $("diez").innerHTML=est.map(x=>`<i class="${x}"></i>`).join("");$("qTurno").textContent=n+" de 10";
+ if(est[act]!=="v")revela(qs[act],false);voz(n===10?"¡Las diez!":cola.length?"Se acabó el tiempo.":"Terminaste.",n===10?"ok":"no");if(n===10)SON.cortina("triunfo");SON.musica("sala");await dice([fr(n===10?"final_si":"final_no")],1800);return n;}
+function turnoSolo(){const e=document.querySelector(".puesto");if(e)e.classList.add("turno");}
+
+/* ---------- practica ---------- */
+async function practica(tipo,tema){
+ const yo={id:99,nom:"Tú",human:true,vidas:0,f:facha(12)};
+ let malas=null;
+ if(tipo==="malas"){malas=mezcla(M.malas.map(t=>P.find(p=>p.q===t)).filter(Boolean)).slice(0,10);
+  if(!malas.length){$("pMsg").textContent="Todavía no tienes preguntas falladas. Juega un rato y vuelve.";return;}}
+ nueva();ver("juego");pintaPozo(null);$("rotulo").textContent="Práctica";escenaSolo(yo);SON.musica("sala");
+ const tt=tipo==="malas"?"normal":tipo;
+ if(tipo==="final"){const s=+M.aj.final;await aviso("Juego final","Diez preguntas en "+mmss(s)+". Puedes pasar y la pregunta vuelve al final.","Listo",null,[fr("practica")]);const n=await finalDiez(s,tema);return finPractica(n,10);}
+ await aviso(tipo==="malas"?"Tus falladas":NTIPO[tt],tipo==="adivina"?"Tres adivinas con ocho pistas cada una. Tienes un solo intento por pista.":tt==="entre3"?"Diez preguntas de 5 segundos, con las mismas tres opciones.":como(tt),"Listo",null,[fr("practica"),fr("com_"+tt)]);SON.musica("duelo");
+ let n=0,tot=0;
+ if(tipo==="adivina"){for(let i=0;i<3;i++){const A=B.A[saca("a",B.A.map((_,x)=>x))];let ok=false,d="";tot++;$("rotulo").textContent="Adivina "+(i+1)+" de 3";let q=false;const arK={k:"ar"+A.id,t:A.a+"."};
+   for(let k=0;k<A.p.length&&!ok&&!q;k++){const r=await unaPista(yo,A,k,5);if(r.r==="ok")ok=true;else if(r.r==="quema")q=true;else{if(r.dijo)d=r.dijo;voz(r.dijo?"«"+r.dijo+"» no es.":"Sin respuesta.","no");await pausa(600);}}
+   S.resp++;if(ok){n++;S.buenas++;son.bien();}else S.malas.push({q:"Adivina ("+A.c.toLowerCase()+"): "+A.p.slice(-3).join(". ")+".",a:A.a,dijo:d,r:"mal"});
+   voz((ok?"¡Correcto! Es ":"Era ")+A.a+".",ok?"ok":"no");await dice(ok?[fr("bien_tu")]:q?[]:[fr("era"),arK],1700);}
+  return finPractica(n,tot);}
+ if(tipo==="entre3"){const set=B.E[saca("e",B.E.map((_,i)=>i))],it=mezcla(set.i).slice(0,10);
+  for(const x of it){tot++;$("rotulo").textContent="Pregunta "+tot+" de "+it.length;const r=await tres(yo,set,x,5,{solo:true});if(r.r==="ok"){n++;son.bien();voz("¡Correcto!","ok");}else{son.mal();voz((r.r==="tiempo"?"Tiempo. ":"No. ")+"Era "+set.o[x[1]]+".","no");}await dice(r.r==="ok"?[fr("bien_tu")]:[fr("era"),eoK(set,x[1])],900);}
+  return finPractica(n,tot);}
+ const cuantas=malas?malas.length:10;
+ for(let i=0;i<cuantas;i++){tot++;$("rotulo").textContent="Pregunta "+(i+1)+" de "+cuantas;
+  const q=malas?deP(malas[i]):tipo==="desord"?pregDes(i):pregNormal(i/2,tema);
+  const r=await preguntar(yo,q,30,{rotulo:q.p?q.p.t:NTIPO.desord,pista:true,paso:true,solo:true});
+  const ok=r.r==="ok";revela(q,ok);if(ok){n++;son.bien();if(malas){M.malas=M.malas.filter(x=>x!==q.q);guardar();}}else son.mal();
+  voz(ok?"¡Correcto! Es "+q.a+".":(r.r==="paso"?"":"Tiempo. ")+"Era "+q.a+".",ok?"ok":"no");await dice(ok?[fr("bien_tu")]:r.r==="mal"?[]:[r.r==="tiempo"?fr("tiempo"):null,fr("era"),q.ka],ok?1100:2000);}
+ finPractica(n,tot);}
+
+/* ---------- final de partida ---------- */
+let otra=null;
+function listaMalas(){const m=S.malas;return m.length?`<ul class="lista">${m.map(x=>`<li>${esc(x.q)}<b>${esc(x.a)}</b>${x.dijo?`<span class="dijo">Pusiste: ${esc(x.dijo)}</span>`:`<span class="nota">${x.r==="paso"?"Dijiste paso.":"No alcanzaste a responder."}</span>`}</li>`).join("")}</ul>`:"<p>No fallaste ninguna.</p>";}
+function pintaFin(tit,txt,datos,seg){
+ inp.blur();const s=S;
+ $("fin").innerHTML=`<div class="sep dos"><div class="sep"><h1 class="gran">${esc(tit)}</h1><p style="font-weight:600;max-width:44ch">${txt}</p><div class="marcador">${datos}</div><div class="fila"><button type="button" class="bt" id="fOtra">Jugar de nuevo</button><button type="button" class="bt claro" id="fIni">Volver al inicio</button></div></div><div class="bloque"><h2>Lo que fallaste</h2>${listaMalas()}</div></div>`;
+ cortar();guardar();ver("fin");SON.musica("sala");if(seg)SON.narra([seg]);
+ $("fOtra").addEventListener("click",()=>otra());$("fIni").addEventListener("click",()=>ver("inicio"));}
+const medio=()=>S.tsum&&S.buenas?`<span><b>${(S.tsum/S.buenas).toFixed(1).replace(".",",")} s</b>por acierto</span>`:"";
+function fin(G,como,o){
+ const pr=o.premio||0;if(pr>M.mejor)M.mejor=pr;
+ const d=`<span><b>${G.mios}</b>${G.mios===1?"duelo ganado":"duelos ganados"}</span><span><b>${S.buenas}/${S.resp}</b>respuestas buenas</span>${medio()}`;
+ if(como==="cayo")pintaFin("Caíste",`Te ganó ${esc(o.ante)} en ${NTIPO[o.tipo].toLowerCase()}. ${G.pozo?"El pozo de "+plata(G.pozo)+" sigue en juego sin ti.":""}`,d,fr("chao"));
+ else if(como==="retiro")pintaFin(plata(pr),"Te retiraste antes de la final con la mitad del pozo.",d);
+ else if(como==="final")pintaFin(o.n+" de 10",`No alcanzó para duplicar el pozo de ${plata(G.pozo)}. Te llevas el premio de participación de ${plata(pr)}.`,d);
+ else pintaFin(plata(pr),"¡Ganaste! Botaste a los rivales, respondiste las diez y duplicaste el pozo.",d);}
+function finPractica(n,t){pintaFin(n+" de "+t,n===t?"Todas buenas. Prueba con un programa completo.":"Abajo están las respuestas. Las de completar la palabra quedan guardadas para repasarlas.",medio());}
+
+/* ---------- arranque ---------- */
+const lanza=f=>{SON.inicia();despierta();otra=()=>{Promise.resolve(f()).catch(e=>{if(e!==FUERA)throw e;});};otra();};
+$("jLider").addEventListener("click",()=>lanza(()=>programa("lider")));
+$("jRival").addEventListener("click",()=>lanza(()=>programa("rival")));
+$("jAzar").addEventListener("click",()=>lanza(()=>programa("azar")));
+$("jPrac").addEventListener("click",()=>{const t=$("pTipo").value,m=$("pTemaC").hidden?"":$("pTema").value;lanza(()=>practica(t,m));});
+$("pTipo").addEventListener("change",()=>{$("pTemaC").hidden=!["normal","final"].includes($("pTipo").value);});
+for(const t of [...new Set(P.map(p=>p.t))].sort((a,b)=>a.localeCompare(b,"es"))){const o=document.createElement("option");o.value=t;o.textContent=t+" ("+P.filter(p=>p.t===t).length+")";$("pTema").append(o);}
+$("vReglas").addEventListener("click",()=>ver("reglas"));$("vAjustes").addEventListener("click",()=>ver("ajustes"));
+document.querySelectorAll(".volver").forEach(b=>b.addEventListener("click",()=>ver("inicio")));
+for(const k in M.aj){const e=$("a_"+k);if(!e)continue;if(e.type==="checkbox")e.checked=!!M.aj[k];else e.value=M.aj[k];
+ e.addEventListener("change",()=>{M.aj[k]=e.type==="checkbox"?e.checked:e.value;guardar();SON.cambio();aplicaTele();});}
+// los botones del juego no quitan el foco al campo, para que el teclado siga abierto
+for(const id of ["bOk","bPaso","bAde"])$(id).addEventListener("pointerdown",e=>{if(document.activeElement===inp)e.preventDefault();});
+function velo(tit,txt,bots){pausado=true;SON.pausar(true);$("velo").innerHTML=`<div class="bloque" role="dialog" aria-modal="true" aria-label="${tit}"><h2>${tit}</h2><p>${txt}</p><div class="fila">${bots.map((b,i)=>`<button type="button" class="bt" data-v="${i}" ${i?'style="background:#fff;color:var(--hondo);box-shadow:inset 0 0 0 2px var(--hondo)"':""}>${b[0]}</button>`).join("")}</div></div>`;
+ $("velo").hidden=false;$("velo").querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>{$("velo").hidden=true;pausado=false;SON.pausar(document.hidden);bots[i][1]();}));$("velo").querySelector("button").focus();}
+$("bPausa").addEventListener("click",()=>velo("Pausa","El reloj está detenido.",[["Seguir jugando",enfoca]]));
+$("bSalir").addEventListener("click",()=>velo("¿Salir?","Se pierde lo que llevas en esta partida.",[["Seguir jugando",()=>{}],["Salir",()=>{cortar();ver("inicio");}]]));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("velo").hidden)$("velo").querySelector("button").click();});
+document.addEventListener("visibilitychange",()=>SON.pausar(document.hidden||pausado));
+/* teclas: sirven con teclado o control remoto */
+document.addEventListener("keydown",e=>{
+ if($("juego").hidden||!$("velo").hidden||e.ctrlKey||e.metaKey||e.altKey||document.activeElement===inp&&!inp.hidden&&!inp.readOnly)return;
+ const enBoton=document.activeElement&&document.activeElement.tagName==="BUTTON",k=e.key.toLowerCase();
+ const va=b=>{if(b&&!b.disabled&&!b.closest("[hidden]")){e.preventDefault();b.click();}};
+ if((k===" "||k==="enter")&&!enBoton)va($("bTengo"));else if(k==="p")va($("bPaso"));else if(k==="s")va($("bSi"));else if(k==="n")va($("bNo"));
+ else if("123".includes(k)&&!$("opc").hidden)va($("opc").children[+k-1]);});
+
+/* ---------- modo tele ---------- */
+let vela=null;
+async function despierta(){try{if(M.aj.tele&&!vela&&navigator.wakeLock){vela=await navigator.wakeLock.request("screen");vela.addEventListener("release",()=>{vela=null;});}}catch(e){}}
+function aplicaTele(){const t=!!M.aj.tele;document.documentElement.classList.toggle("tele",t);$("bTele").textContent=t?"Salir del modo tele":"Activar modo tele";$("bTele").setAttribute("aria-pressed",t);$("teleMas").hidden=!t;
+ for(const k of["a_respondo","t_respondo"])$(k).value=M.aj.respondo;$("bLlena").hidden=!t||!document.fullscreenEnabled;}
+async function llena(){try{if(document.fullscreenElement){await document.exitFullscreen();return;}await document.documentElement.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock("landscape");}catch(e){}}
+$("bTele").addEventListener("click",()=>{M.aj.tele=!M.aj.tele;M.aj.respondo=M.aj.tele?"voz":"escribir";guardar();aplicaTele();if(M.aj.tele&&document.fullscreenEnabled&&!document.fullscreenElement)llena();else if(!M.aj.tele&&document.fullscreenElement)llena();});
+$("t_respondo").addEventListener("change",()=>{M.aj.respondo=$("t_respondo").value;guardar();aplicaTele();});
+$("bLlena").addEventListener("click",llena);
+aplicaTele();
+ver("inicio");
+}

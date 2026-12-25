@@ -1,0 +1,114 @@
+@Lenguaje
+1;Se usa para limpiar los dientes, junto con la pasta;Cepillo|Cepillo de dientes;También hay uno para el pelo
+1;Se usa para tomar la sopa;Cuchara;No es el tenedor
+1;Mueble donde uno duerme;Cama;Hay que hacerla en la mañana
+1;Es lo contrario de alto;Bajo;También es un instrumento
+1;Prenda que se usa en las manos cuando hace frío;Guantes|Guante;Los usa el arquero
+1;Persona que atiende las mesas en un restaurante;Garzón|Garzona|Mesero|Mesera|Mozo|Camarero;En Chile le decimos así
+1;Persona que corta el pelo;Peluquero|Peluquera|Barbero;Trabaja con tijeras
+1;Electrodoméstico que mantiene fríos los alimentos;Refrigerador|Nevera|Refri;Está en la cocina
+1;Vehículo de dos ruedas que se mueve con pedales;Bicicleta;Tiene manubrio
+1;Persona que hace pan;Panadero|Panadera;Se levanta muy temprano
+1;Es el hijo de tu hijo;Nieto;Tú serías su abuelo
+1;Es la madre de tu esposo o esposa;Suegra;Protagonista de muchos chistes
+1;Aparato con el que se cambia de canal desde el sillón;Control remoto|Control;Siempre se pierde
+1;Se enciende en la torta de cumpleaños;Vela|Velas;Se sopla
+1;Es lo que da un árbol para capear el calor;Sombra;Va pegada a tus pies
+2;Mueble que se usa para colgar abrigos y sombreros;Perchero;Está en la entrada
+2;Objeto que se usa para abrir una botella de vino;Sacacorchos|Descorchador;Es una palabra compuesta
+2;Instrumento que señala siempre el norte;Brújula;La usan los exploradores
+2;Es la persona que defiende a otra en un juicio;Abogado|Abogada;Estudió Derecho
+2;Es quien escribe la historia de vida de otra persona;Biógrafo|Biógrafa;Escribe biografías
+2;Es la persona que dirige una orquesta;Director|Directora;Usa una batuta
+2;Persona que cuida la portería en el fútbol;Arquero|Arquera|Portero|Guardameta;Puede usar las manos
+2;Persona que fabrica o repara zapatos;Zapatero|Zapatera;Trabaja con cuero y suelas
+2;Persona que trabaja la madera;Carpintero|Carpintera;También hay un pájaro
+2;Persona que hace joyas;Joyero|Joyera|Orfebre;Trabaja con oro y plata
+2;Persona que vende flores;Florista;Tiene mucha pega el Día de la Madre
+2;Persona que siempre ve el lado bueno de las cosas;Optimista;Ve el vaso medio lleno
+2;Persona que siempre ve el lado malo de las cosas;Pesimista;Ve el vaso medio vacío
+2;Persona que no cree en Dios;Ateo|Atea;Cuatro letras
+2;Persona que escribe con la mano izquierda;Zurdo|Zurda;No es diestra
+2;Es lo contrario de guerra;Paz;Su símbolo es una paloma
+2;Es lo contrario de culpable;Inocente;Tiene su día el 28 de diciembre
+2;Es lo contrario de antiguo;Moderno|Nuevo;Actual, de hoy
+2;Es lo contrario de generoso;Tacaño|Egoísta|Avaro|Mezquino;No suelta ni una moneda
+2;Es lo contrario de sumar;Restar;Es quitar
+2;Es lo contrario de multiplicar;Dividir;Es repartir en partes iguales
+2;Es lo contrario de permitir;Prohibir;No dejar
+2;Sinónimo de alegría y felicidad;Júbilo|Gozo|Dicha;Suena a jubilado
+2;Sinónimo de enojado y rabioso;Furioso|Iracundo|Furibundo;Está hecho una furia
+2;Sinónimo de esconder;Ocultar;Empieza con O
+2;Sinónimo de regalo;Obsequio|Presente;Empieza con O
+2;Sinónimo de pelea o discusión fuerte;Riña|Altercado|Disputa;Tiene una eñe
+2;Sinónimo de miedo intenso;Terror|Pánico|Pavor;Género de películas
+2;Sinónimo de flojo;Perezoso|Holgazán;También es un animal muy lento
+2;Es cambiar un texto de un idioma a otro;Traducir;Lo hace el traductor
+2;Partes en que se paga una compra grande con la tarjeta;Cuotas;Tres, seis o doce
+3;Casarse por segunda vez es casarse en segundas...;Nupcias;De ahí viene la palabra nupcial
+2;Es quitarle el agua a algo;Deshidratar;Lo contrario de hidratar
+2;Es ponerse de rodillas;Arrodillarse|Hincarse;Se hace para pedir matrimonio
+2;Es respirar muy fuerte al dormir;Roncar;Molesta al que duerme al lado
+2;Es hablar en voz muy baja;Susurrar|Murmurar;Al oído
+2;Líneas de la cara que salen con la edad;Arrugas|Arruga;También las tiene la ropa sin planchar
+2;Mancha que se tiene en la piel desde que se nace;Lunar;También es algo de la Luna
+2;Documento necesario para viajar a otro continente;Pasaporte;Le ponen timbres
+2;Documento que autoriza a manejar un auto;Licencia de conducir|Licencia|Carnet de conducir;Hay que renovarla cada cierto tiempo
+2;Marca que deja el pie en la arena;Huella|Huellas;También la tiene el dedo
+2;Puerta pequeña que se abre en el piso;Trampilla|Trampa|Escotilla;Es justo lo que quieres evitar aquí
+2;Se corta en una inauguración;Cinta;También sirve para regalar o pegar
+2;Obra de teatro cantada de principio a fin;Ópera;La Traviata es una
+2;Baile clásico en punta de pies;Ballet;El lago de los cisnes es uno
+2;Mapa redondo que representa la Tierra;Globo terráqueo|Globo;Gira sobre un eje
+2;Libro que explica el significado de las palabras;Diccionario;Está en orden alfabético
+2;Libro que reúne muchos mapas;Atlas;También es un titán
+2;Aparato que apaga incendios y cuelga en la pared;Extintor|Extinguidor;Es rojo
+2;Es el último mes del año;Diciembre;Trae la Navidad
+2;Estación del año en que caen las hojas;Otoño;En Chile empieza en marzo
+2;Vehículo que traslada enfermos con sirena;Ambulancia;Va al hospital
+2;Vehículo que navega bajo el agua;Submarino;Tiene periscopio
+2;Tela muy fina que producen unos gusanos;Seda;Viene de China
+2;Azul muy oscuro, casi negro, llamado azul...;Marino;Viene del mar
+2;Color que resulta de mezclar azul y amarillo;Verde;Es el del pasto
+2;Color que resulta de mezclar rojo y amarillo;Naranjo|Naranja|Anaranjado;También es un árbol
+2;Color que resulta de mezclar rojo y blanco;Rosado|Rosa;También es un tipo de vino
+2;Figura geométrica de tres lados;Triángulo;También es un instrumento musical
+2;Línea que une el centro del círculo con el borde;Radio;Es la mitad del diámetro
+2;Triángulo que tiene los tres lados iguales;Equilátero;Empieza con equi
+3;Triángulo que tiene los tres lados distintos;Escaleno;Empieza con E
+3;Triángulo que tiene solo dos lados iguales;Isósceles;Empieza con I
+3;Lado más largo de un triángulo rectángulo;Hipotenusa;Pitágoras la calculaba
+3;Miedo a las arañas;Aracnofobia;Una película se llama así
+3;Miedo a las alturas;Acrofobia;Como acróbata
+3;Persona que se hace pasar por otra;Impostor|Impostora;Hay un síndrome con ese nombre
+3;Dícese de la persona que habla mucho;Locuaz;Es lo contrario de callado
+3;Dícese de quien actúa sin pensar;Impulsivo|Impulsiva|Atolondrado;Se deja llevar por el impulso
+3;Dícese de lo que no se puede creer;Inverosímil|Increíble;Lo contrario de verosímil
+3;Dícese de lo que no se puede leer;Ilegible;Como la letra de algunos médicos
+3;Dícese de lo que no se puede evitar;Inevitable|Ineludible;Va a pasar igual
+3;Dícese de quien se equivoca pocas veces o nunca;Infalible;Como el Papa en asuntos de fe
+3;Agua que se puede beber;Potable;La que sale de la llave
+3;Es el que nace en Chillán;Chillanejo|Chillaneja;Termina en ejo
+3;Es el que nace en Concepción;Penquista;Empieza con P
+3;Es el que nace en Valparaíso;Porteño|Porteña;Viene de puerto
+3;Es el que nace en Punta Arenas o su región;Magallánico|Magallánica;Viene del nombre de un navegante
+3;Es el que nace en Bélgica;Belga;Sirve para hombre y mujer
+3;Es el que nace en Dinamarca;Danés|Danesa;También hay un perro muy grande
+3;Es el que nace en Polonia;Polaco|Polaca;Como Juan Pablo II
+3;Es el que nace en Jerusalén;Jerosolimitano|Hierosolimitano;Es un gentilicio muy raro
+3;Ceremonia o canto que se hace por los muertos;Réquiem;Mozart dejó uno sin terminar
+3;Es tener dos esposas o esposos a la vez;Bigamia;El prefijo bi significa dos
+3;Juego de palabras que consiste en cambiar el orden de las letras;Anagrama;Como roma y amor
+3;Palabra que suena igual que otra pero significa distinto;Homófona|Homónimo|Homófono;Como casa y caza en Chile
+3;Período de diez años;Década|Decenio;Los ochenta fueron una
+3;Período de cinco años;Lustro|Quinquenio;Suena a brillo
+3;Período de mil años;Milenio;Empezó uno en 2001
+3;Tratamiento que se le da a un rey;Majestad|Su Majestad;Su...
+3;Lugar donde se guarda el vino para que envejezca;Bodega|Cava|Barrica;También se arrienda para guardar cosas
+3;Persona experta en vinos;Enólogo|Enóloga|Sumiller|Sommelier;Hace el vino en la viña
+3;Médico que atiende a los niños;Pediatra;No es el podólogo
+3;Médico especialista en la piel;Dermatólogo|Dermatóloga;Ve los lunares
+3;Médico especialista en los ojos;Oftalmólogo|Oftalmóloga|Oculista;Te hace leer letras chicas
+3;Médico especialista en el corazón;Cardiólogo|Cardióloga;Pide electrocardiogramas
+3;Médico especialista en el cerebro y los nervios;Neurólogo|Neuróloga;Ve las jaquecas
+3;Médico de los animales;Veterinario|Veterinaria;Atiende perros y gatos

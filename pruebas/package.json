@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"test":"node controles.js && node partidas.js"},"devDependencies":{"jsdom":"^31.3.0"}}

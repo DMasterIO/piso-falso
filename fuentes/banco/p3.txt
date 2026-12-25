@@ -1,0 +1,151 @@
+@Música, cine y TV
+1;Ratón más famoso de Disney;Mickey Mouse|Mickey|Mickey Maus;Su novia es Minnie
+1;Mago con una cicatriz en forma de rayo;Harry Potter;Estudió en Hogwarts
+1;Superhéroe de Ciudad Gótica;Batman;Es el hombre murciélago
+1;Hombre araña, en inglés;Spider-Man|Spiderman|Spider Man;Es Peter Parker
+1;Instrumento de seis cuerdas que se usa en las fogatas;Guitarra;La toca el folclorista
+2;Conductor de noticias de 31 minutos;Tulio Triviño|Tulio;Es un títere muy vanidoso
+2;Conejo que hace la Nota Verde en 31 minutos;Juan Carlos Bodoque|Bodoque;Le gustan los caballos
+2;Pajarraco de la historieta chilena creada por Pepo;Condorito;Cada chiste termina en plop
+2;Novia de Condorito;Yayita;Es hija de doña Tremebunda
+2;Pueblo donde vive Condorito;Pelotillehue;Empieza con pelota
+2;Animador de Sábado Gigante;Don Francisco|Mario Kreutzberger;También creó la Teletón
+2;Banda de San Miguel que cantaba Tren al sur;Los Prisioneros|Prisioneros;Los que están en la cárcel
+2;Cantante y líder de Los Prisioneros;Jorge González;Tiene apellido muy común
+2;Autora de la canción Gracias a la vida;Violeta Parra;Su hermano era Nicanor
+2;Cantautor chileno de Te recuerdo Amanda;Víctor Jara;Un estadio lleva su nombre
+2;Banda chilena que musicalizó Alturas de Machu Picchu;Los Jaivas|Jaivas;Suena a un crustáceo
+2;Banda chilena de El duelo, liderada por Beto Cuevas;La Ley;La hace el Congreso
+2;Cantante viñamarina de Tu falta de querer;Mon Laferte;Se llama Norma Monserrat
+2;Banda penquista de los hermanos Durán y López;Los Bunkers|Bunkers;Refugios subterráneos
+2;Película chilena que ganó el Óscar en 2018;Una mujer fantástica;La protagoniza Daniela Vega
+2;Corto animado chileno que ganó el Óscar en 2016;Historia de un oso;El protagonista es un animal peludo
+2;Cantante colombiana de Waka Waka;Shakira;Mueve las caderas
+2;Puertorriqueño que canta Livin' la vida loca;Ricky Martin;Estuvo en Menudo
+2;Cantante conocido como el Sol de México;Luis Miguel;Le dicen Luismi
+2;Cantante conocido como el Rey del Pop;Michael Jackson;Hacía el moonwalk
+2;Cantante conocido como el Rey del Rock and Roll;Elvis Presley|Elvis;Vivía en Graceland
+2;Banda inglesa de John, Paul, George y Ringo;The Beatles|Los Beatles|Beatles;Eran de Liverpool
+2;Cantante de Queen;Freddie Mercury|Freddy Mercury|Mercury;Se llama como un planeta en inglés
+2;Banda argentina de De música ligera;Soda Stereo|Soda;Su líder era Gustavo Cerati
+2;Banda mexicana que canta Rayando el sol;Maná;Alimento que cayó del cielo
+2;Niño de gorra con orejeras que se esconde en un barril;El Chavo del 8|El Chavo|Chavo|Chavo del 8|El Chavo del Ocho|Chavo del Ocho;Le gustan las tortas de jamón
+2;Superhéroe mexicano que usa el chipote chillón;Chapulín Colorado|El Chapulín Colorado|Chapulín;Síganme los buenos
+2;Familia amarilla de la televisión que vive en Springfield;Los Simpson|Simpson|Los Simpsons;El papá es Homero
+2;Vaquero de juguete de Toy Story;Woody;Su amigo es Buzz
+2;Pez payaso al que busca su papá;Nemo;Su papá se llama Marlin
+2;Película de Pixar sobre las emociones de Riley;Intensa Mente|Intensamente|Inside Out;Alegría y Tristeza están ahí
+2;Director de E.T. y Tiburón;Steven Spielberg|Spielberg;También hizo Jurassic Park
+2;Actor de Titanic junto a Kate Winslet;Leonardo DiCaprio|DiCaprio|Di Caprio;Se llama como un pintor genio
+2;Villano de La guerra de las galaxias que es padre de Luke;Darth Vader|Vader;Respira fuerte
+2;Teleserie de TVN en que un alcalde quería inaugurar el cementerio;Sucupira;El alcalde era Federico Valdivieso
+3;Autor de la historieta Condorito;Pepo|René Ríos;Un apodo de cuatro letras
+3;Película de Andrés Wood sobre dos niños de 1973;Machuca;Es el apellido de uno de ellos
+3;Bolerista chileno nacido en Rancagua;Lucho Gatica|Gatica;Le decían el Rey del Bolero
+3;Pianista chileno nacido en Chillán, famoso en todo el mundo;Claudio Arrau|Arrau;Tocaba Beethoven
+3;Grupo de Antofagasta que canta Vuelvo para vivir;Illapu;Tiene zampoñas y barbas
+3;Director de Psicosis y Los pájaros;Alfred Hitchcock|Hitchcock;Maestro del suspenso
+3;Compositor de Las cuatro estaciones;Antonio Vivaldi|Vivaldi;Era un cura veneciano
+3;Compositor alemán que siguió componiendo sordo;Beethoven|Ludwig van Beethoven;Hizo nueve sinfonías
+3;Compositor austriaco de La flauta mágica;Mozart|Wolfgang Amadeus Mozart;Fue un niño prodigio
+3;Director surcoreano de Parásitos;Bong Joon-ho|Bong Joon ho|Bong;Su apellido suena a campana
+@Libros y arte
+1;Hidalgo que luchó contra molinos de viento;Don Quijote|Quijote|Don Quijote de la Mancha;Su escudero era Sancho
+1;Muñeco de madera al que le crecía la nariz;Pinocho;Lo hizo Geppetto
+2;Autor de Don Quijote de la Mancha;Miguel de Cervantes|Cervantes;Le decían el manco de Lepanto
+2;Autor de Romeo y Julieta;William Shakespeare|Shakespeare;Ser o no ser
+2;Autor de Cien años de soledad;Gabriel García Márquez|García Márquez;Le decían Gabo
+2;Autor de Veinte poemas de amor y una canción desesperada;Pablo Neruda|Neruda;Ganó el Nobel en 1971
+2;Autora de La casa de los espíritus;Isabel Allende|Allende;Vive en California
+2;Verdadero nombre de Gabriela Mistral;Lucila Godoy|Lucila Godoy Alcayaga|Lucila;Rima con Camila
+2;Ciudad del valle del Elqui donde nació Gabriela Mistral;Vicuña;También es un camélido
+2;Niño travieso de los libros de Marcela Paz;Papelucho;Escribe un diario
+2;Casa de Neruda en Santiago, al pie del cerro San Cristóbal;La Chascona|Chascona;Alude a una mujer despeinada
+2;Casa de Neruda en Valparaíso;La Sebastiana|Sebastiana;Es femenino de un santo con flechas
+2;Autor de El principito;Antoine de Saint-Exupéry|Saint-Exupéry|Saint Exupery|Exupery;Era aviador
+2;Pintor de La Gioconda;Leonardo da Vinci|Da Vinci|Leonardo;También diseñó máquinas voladoras
+2;Pintor holandés que se cortó una oreja;Vincent van Gogh|Van Gogh;Pintó La noche estrellada
+2;Pintora mexicana de cejas gruesas y autorretratos;Frida Kahlo|Frida|Kahlo;Se casó con Diego Rivera
+2;Pintor español del Guernica;Pablo Picasso|Picasso;Fundó el cubismo
+2;Pintor español de los relojes derretidos;Salvador Dalí|Dalí;Tenía un bigote muy especial
+2;Artista que pintó la Capilla Sixtina;Miguel Ángel;También esculpió el David
+2;Detective creado por Arthur Conan Doyle;Sherlock Holmes|Sherlock|Holmes;Su ayudante es Watson
+3;Poeta chileno de los antipoemas;Nicanor Parra;Vivió más de 100 años
+3;Poeta chileno autor de Altazor;Vicente Huidobro|Huidobro;Padre del creacionismo
+3;Autor chileno de Los detectives salvajes;Roberto Bolaño|Bolaño;También escribió 2666
+3;Autor chileno de Martín Rivas;Alberto Blest Gana|Blest Gana;Padre de la novela chilena
+3;Autor chileno de Sub terra;Baldomero Lillo|Lillo;Escribió sobre los mineros del carbón
+3;Autor chileno de Hijo de ladrón;Manuel Rojas|Rojas;Su apellido es un color en plural
+3;Pintor chileno surrealista nacido en 1911;Roberto Matta|Matta;Suena como una planta
+3;Autora de Orgullo y prejuicio;Jane Austen|Austen;Novelista inglesa
+3;Autor de Crimen y castigo;Fiódor Dostoyevski|Dostoyevski|Dostoievski|Dostoievsky|Dostoyevsky;Era ruso
+3;Pintor noruego de El grito;Edvard Munch|Munch;Su apellido tiene cinco letras
+3;Museo de París donde está la Mona Lisa;Louvre|El Louvre;Tiene una pirámide de vidrio
+@Deportes
+1;Deporte en que se usa una raqueta y una pelota amarilla;Tenis;Se juega en Wimbledon
+1;Deporte más popular de Chile;Fútbol;Se juega con once por lado
+1;Delantero chileno conocido como el Niño Maravilla;Alexis Sánchez|Alexis;Nació en Tocopilla
+2;Cantidad de jugadores por equipo en la cancha en el fútbol;Once|11;Igual que la comida de la tarde
+2;Cantidad de jugadores por equipo en la cancha en el básquetbol;Cinco|5;Una mano
+2;Cantidad de jugadores por equipo en la cancha en el vóleibol;Seis|6;Media docena
+2;Tenista chileno que fue número uno del mundo en 1998;Marcelo Ríos|Ríos|Chino Ríos;Le dicen el Chino
+2;Tenista chileno que ganó dos oros en Atenas 2004;Nicolás Massú|Massú;Le dicen el Vampiro
+2;Tenista chileno apodado el Bombardero de La Reina;Fernando González|Feña González;Le dicen Feña
+2;Club chileno que ganó la Copa Libertadores en 1991;Colo-Colo|Colo Colo|Colocolo;Juega en el Monumental
+2;Delantero chileno conocido como Bam Bam;Iván Zamorano|Zamorano;Usó el 1+8 en el Inter
+2;Delantero chileno conocido como el Matador;Marcelo Salas|Salas;Celebraba con una rodilla en el suelo
+2;Volante chileno conocido como el Rey Arturo;Arturo Vidal|Vidal;Usa un corte mohicano
+2;Arquero capitán de Chile en las Copas América 2015 y 2016;Claudio Bravo|Bravo;Su apellido es sinónimo de valiente
+2;Año en que Chile organizó el Mundial de Fútbol;Mil novecientos sesenta y dos|1962|62;Salimos terceros
+2;Club de fútbol de Calama;Cobreloa;Le dicen los zorros del desierto
+2;Club de fútbol de Valparaíso, el más antiguo de Chile;Santiago Wanderers|Wanderers;Le dicen los caturros
+2;Club de fútbol de Viña del Mar;Everton;Se llama igual que uno de Liverpool
+2;Animal del apodo de Universidad de Chile;Chuncho|Búho|Lechuza;Es un ave nocturna
+2;Deporte nacional chileno donde dos jinetes atajan un novillo;Rodeo;Se corre en una medialuna
+2;Lugar donde se corre el rodeo chileno;Medialuna|Media luna;Tiene nombre de astro partido
+2;Futbolista argentino apodado la Pulga;Lionel Messi|Messi;Ganó el Mundial de 2022
+2;Futbolista argentino de la Mano de Dios;Diego Maradona|Maradona;Fue el 10 de Nápoles
+2;Corredor jamaicano más rápido de la historia;Usain Bolt|Bolt;Celebraba con un rayo
+2;Boxeador nacido como Cassius Clay;Muhammad Ali|Mohamed Ali|Ali;Volaba como mariposa
+2;Cantidad de anillos del símbolo olímpico;Cinco|5;Uno por continente
+2;Distancia aproximada de una maratón en kilómetros;Cuarenta y dos|42;Más de cuarenta
+2;País que ganó el Mundial de Fútbol de 2010;España;El gol fue de Iniesta
+2;País con más mundiales de fútbol masculino ganados;Brasil;Su camiseta es amarilla
+3;Chilena que ganó oro olímpico en tiro skeet en París 2024;Francisca Crovetto|Crovetto;Se llama Francisca
+3;Mascota de los Juegos Panamericanos de Santiago 2023;Fiu;Es un pajarito sietecolores
+3;Defensor chileno considerado el mejor de América en los setenta;Elías Figueroa|Figueroa;Le decían Don Elías
+3;Boxeador chileno que peleó con Joe Louis en 1940;Arturo Godoy|Godoy;Mismo apellido real de Mistral
+3;Nadadora chilena especialista en 1.500 metros libres;Kristel Köbrich|Köbrich;Su apellido lleva diéresis
+3;Gimnasta chileno finalista en Londres 2012;Tomás González;Lucía un bigote muy cuidado
+3;Fondista chileno que ganó plata en la maratón de 1928;Manuel Plaza|Plaza;Todo pueblo tiene una
+3;Ajedrez: pieza que solo se mueve en diagonal;Alfil;Hay dos por jugador
+3;Golpe de tenis que entra directo y el rival no toca;Ace;Es as en inglés
+@Números y cálculo
+1;Cantidad de meses que tiene un año;Doce|12;Una docena
+1;Cantidad de días que tiene una semana;Siete|7;De lunes a domingo
+1;Resultado de 7 por 8;Cincuenta y seis|56;Está entre 50 y 60
+1;Cantidad de minutos que tiene una hora;Sesenta|60;Igual que los segundos de un minuto
+2;Resultado de 9 por 9;Ochenta y uno|81;Termina en uno
+2;Resultado de 12 por 12;Ciento cuarenta y cuatro|144;Una docena de docenas
+2;Resultado de 15 por 4;Sesenta|60;Los minutos de una hora
+2;La mitad de 150;Setenta y cinco|75;Tres cuartos de cien
+2;Resultado de elevar 8 al cuadrado;Sesenta y cuatro|64;Casillas del ajedrez
+2;Raíz cuadrada de 100;Diez|10;Los dedos de las manos
+2;Raíz cuadrada de 49;Siete|7;Los días de la semana
+2;Resultado de 6 por 7;Cuarenta y dos|42;Los kilómetros de una maratón
+2;Cantidad de lados que tiene un hexágono;Seis|6;Como las celdas de una colmena
+2;Cantidad de lados que tiene un pentágono;Cinco|5;Como los dedos de una mano
+2;Cantidad de huevos que hay en dos docenas;Veinticuatro|24;También las horas del día
+2;Cantidad de letras de la palabra Chile;Cinco|5;Cuéntalas con una mano
+2;Número romano que se escribe con una L;Cincuenta|50;La mitad de cien
+2;Número romano que se escribe con una D;Quinientos|500;La mitad de mil
+2;Cantidad de años que tiene una década;Diez|10;La décima parte de un siglo
+2;Cantidad de horas que tienen dos días;Cuarenta y ocho|48;El doble de veinticuatro
+3;Resultado de 25 por 4 más 10;Ciento diez|110;Más de cien
+3;El 20 por ciento de 250;Cincuenta|50;Medio centenar
+3;Resultado de 13 por 7;Noventa y uno|91;Termina en uno
+3;Cantidad de cartas del naipe inglés, sin comodines;Cincuenta y dos|52;Igual que las semanas del año
+3;Cantidad de lados que tiene un octógono;Ocho|8;Como el disco Pare
+3;Días que tiene febrero en un año bisiesto;Veintinueve|29;Uno más de lo normal
+3;Número primo que es par;Dos|2;Es el único
+3;Tres cuartos de 80;Sesenta|60;Un cuarto es veinte

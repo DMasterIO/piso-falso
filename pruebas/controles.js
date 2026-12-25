@@ -1,0 +1,11 @@
+const {abre,esp,vis}=require('./base.js');const fs=require('fs');
+const src=fs.readFileSync(__dirname+'/../juego.js','utf8');global.window={};eval(fs.readFileSync(__dirname+'/../guion.js','utf8'));const G=window.GUION;
+const ks=new Set([...src.matchAll(/fr\(([^)]*?)[,)]/g)].flatMap(m=>[...m[1].matchAll(/"([^"]+)"/g)].map(x=>x[1])));console.log('claves sin guion:',[...ks].filter(k=>!G[k]).join(' '));
+(async()=>{const X=abre({n:640,aj:{respondo:'voz'}},'si'),{w,d,errs}=X,$=i=>d.getElementById(i),key=k=>d.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true}));
+$('bTele').click();console.log('tele',d.documentElement.className,$('t_respondo').value,vis($('teleMas')));
+$('jPrac').click();await esp(15);$('panel').querySelector('button').click();await esp(8);console.log('narrando',$('seg').textContent);await esp(8);
+$('bPausa').click();await esp(200);console.log('en pausa',$('seg').textContent);$('velo').querySelector('button').click();await esp(200);console.log('corre',$('seg').textContent,'cond',$('cond').classList.value);
+d.activeElement.blur();key(' ');await esp(10);console.log('juzga',vis($('bSi')),$('voz').textContent);d.activeElement.blur();key('s');await esp(5);console.log($('voz').textContent);await esp(150);d.activeElement.blur();key('p');await esp(5);console.log('paso',$('voz').textContent);
+$('bSalir').click();$('velo').querySelectorAll('button')[1].click();await esp(100);console.log('salio',vis($('inicio')),errs);
+$('bTele').click();console.log('tele off',d.documentElement.className,$('a_respondo').value);
+$('vAjustes').click();$('a_narra').value='no';$('a_narra').dispatchEvent(new w.Event('change'));$('a_musica').value='0';$('a_musica').dispatchEvent(new w.Event('change'));console.log(w.localStorage.pisofalso1.slice(0,260));process.exit()})();

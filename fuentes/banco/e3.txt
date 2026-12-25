@@ -1,0 +1,260 @@
+#¿Argentina, Perú o Bolivia?|Argentina|Perú|Bolivia
+Ahí está Machu Picchu>2
+Su moneda es el sol>2
+Ahí está el salar de Uyuni>3
+Ahí nació Lionel Messi>1
+Su sede de gobierno es La Paz>3
+Ahí está la ciudad de Mendoza>1
+Las líneas de Nazca están ahí>2
+Ahí queda Santa Cruz de la Sierra>3
+Es la tierra del tango>1
+Ahí nació Mario Vargas Llosa>2
+Ahí queda Potosí, famosa por su plata>3
+Ahí están las playas de Mar del Plata>1
+#¿Norte, centro o sur de Chile?|Norte|Centro|Sur
+Arica>1
+Puerto Varas>3
+Rancagua>2
+Calama>1
+Valparaíso>2
+Castro>3
+Iquique>1
+San Antonio>2
+Punta Arenas>3
+Tocopilla>1
+Osorno>3
+Santiago>2
+#¿Neruda, Mistral o Nicanor Parra?|Pablo Neruda|Gabriela Mistral|Nicanor Parra
+Escribió Desolación>2
+Creó los antipoemas>3
+Escribió Veinte poemas de amor>1
+Ganó el Nobel en 1945>2
+Vivió en Isla Negra>1
+Era hermano de Violeta>3
+Ganó el Nobel en 1971>1
+Nació en Vicuña>2
+Vivió 103 años>3
+Escribió Ternura>2
+Escribió Canto general>1
+Vivió sus últimos años en Las Cruces>3
+#¿Mamífero, ave o reptil?|Mamífero|Ave|Reptil
+Delfín>1
+Pingüino>2
+Iguana>3
+Murciélago>1
+Avestruz>2
+Tortuga>3
+Ballena>1
+Cocodrilo>3
+Ornitorrinco>1
+Ñandú>2
+Culebra>3
+Loica>2
+#¿Fútbol, tenis o básquetbol?|Fútbol|Tenis|Básquetbol
+Marcelo Ríos>2
+Michael Jordan>3
+Marcelo Salas>1
+Rafael Nadal>2
+Kobe Bryant>3
+Se juega en Wimbledon>2
+Se hacen triples>3
+Tiene córner>1
+Elías Figueroa>1
+Serena Williams>2
+LeBron James>3
+Christiane Endler>1
+#¿Francia, España o Italia?|Francia|España|Italia
+La paella>2
+El Coliseo>3
+La Torre Eiffel>1
+La Sagrada Familia>2
+Venecia>3
+El croissant se hizo famoso ahí>1
+Salvador Dalí>2
+Leonardo da Vinci>3
+Marsella>1
+Sevilla>2
+La pizza>3
+Napoleón fue su emperador>1
+#¿Fruta, verdura o legumbre?|Fruta|Verdura|Legumbre
+Chirimoya>1
+Lenteja>3
+Acelga>2
+Garbanzo>3
+Membrillo>1
+Espinaca>2
+Poroto>3
+Damasco>1
+Betarraga>2
+Níspero>1
+Coliflor>2
+Haba>3
+#¿Júpiter, Marte o Saturno?|Júpiter|Marte|Saturno
+Es el planeta rojo>2
+Es el más grande de todos>1
+Es famoso por sus anillos>3
+Es el cuarto desde el Sol>2
+Es el quinto desde el Sol>1
+Es el sexto desde el Sol>3
+Tiene una gran mancha roja>1
+Sus lunas son Fobos y Deimos>2
+Su luna Titán es la más grande de las suyas>3
+Ahí anda el robot Curiosity>2
+Una de sus lunas es Europa>1
+De él viene la palabra sábado en inglés, Saturday>3
+#¿Primavera, verano o invierno en Chile?|Primavera|Verano|Invierno
+Año Nuevo>2
+Fiestas Patrias, hasta el 20 de septiembre>3
+Halloween>1
+El Festival de Viña>2
+Las vacaciones de julio>3
+El 1 de noviembre>1
+La Navidad>2
+San Pedro y San Pablo>3
+El Día de la Virgen del Carmen>3
+El 12 de octubre>1
+El Día de San Valentín>2
+El 8 de noviembre>1
+#¿Los Prisioneros, Los Jaivas o Los Bunkers?|Los Prisioneros|Los Jaivas|Los Bunkers
+Eran de San Miguel>1
+Vienen de Concepción>3
+Vienen de Viña del Mar>2
+Todos juntos>2
+El baile de los que sobran>1
+Llueve sobre la ciudad>3
+Jorge González>1
+Los hermanos Parra Pizarro>2
+Los hermanos Durán>3
+We are sudamerican rockers>1
+Alturas de Machu Picchu>2
+Bailando solo>3
+#¿Don Quijote, Harry Potter o El principito?|Don Quijote|Harry Potter|El principito
+Rocinante>1
+Hogwarts>2
+La rosa>3
+Dulcinea>1
+Hermione>2
+El asteroide B 612>3
+Sancho Panza>1
+Voldemort>2
+El zorro que quiere ser domesticado>3
+Los molinos de viento>1
+El quidditch>2
+El dibujo de un cordero>3
+#¿Colombia, Venezuela o Ecuador?|Colombia|Venezuela|Ecuador
+Medellín>1
+Caracas>2
+Quito>3
+Shakira>1
+Las islas Galápagos>3
+El Salto Ángel>2
+Cartagena de Indias>1
+Guayaquil>3
+Maracaibo>2
+Gabriel García Márquez>1
+Simón Bolívar nació ahí>2
+Usa el dólar como moneda>3
+#¿Médico, abogado o ingeniero?|Médico|Abogado|Ingeniero
+Usa estetoscopio>1
+Presenta un alegato>2
+Calcula un puente>3
+Receta un antibiótico>1
+Redacta una demanda>2
+Diseña una represa>3
+Hace turno en urgencia>1
+Defiende a un acusado>2
+Calcula la resistencia de una viga>3
+Hace el juramento hipocrático>1
+Interpone un recurso>2
+Proyecta una red eléctrica>3
+#¿Queso, pasta o pan?|Queso|Pasta|Pan
+Brie>1
+Fettuccine>2
+Baguette>3
+Hallulla>3
+Gruyer>1
+Ravioles>2
+Marraqueta>3
+Mozzarella>1
+Ñoquis>2
+Ciabatta>3
+Camembert>1
+Canelones>2
+#¿Siglo XVI, XIX o XX en Chile?|Siglo XVI|Siglo XIX|Siglo XX
+Fundación de Santiago>1
+Combate Naval de Iquique>2
+El Mundial del 62>3
+Primera Junta de Gobierno>2
+Llegada de Diego de Almagro>1
+Terremoto de Valdivia>3
+Batalla de Maipú>2
+Nobel de Pablo Neruda>3
+Muerte de Pedro de Valdivia>1
+Batalla de Rancagua>2
+La primera Teletón>3
+La Guerra del Pacífico>2
+#¿Hueso, músculo u órgano?|Hueso|Músculo|Órgano
+Fémur>1
+Bíceps>2
+Hígado>3
+Tibia>1
+Cuádriceps>2
+Riñón>3
+Clavícula>1
+Glúteo mayor>2
+Páncreas>3
+Omóplato>1
+Tríceps>2
+Bazo>3
+#¿Cuerda, viento o percusión?|Cuerda|Viento|Percusión
+Charango>1
+Quena>2
+Bombo>3
+Violín>1
+Trompeta>2
+Pandero>3
+Arpa>1
+Zampoña>2
+Cultrún>3
+Contrabajo>1
+Trutruca>2
+Batería>3
+#¿Picasso, Dalí o Van Gogh?|Picasso|Dalí|Van Gogh
+Guernica>1
+Los girasoles>3
+La persistencia de la memoria, con relojes blandos>2
+La noche estrellada>3
+Las señoritas de Avignon>1
+Era holandés>3
+Nació en Málaga>1
+Su esposa fue Gala>2
+Se cortó una oreja>3
+Fundó el cubismo con Braque>1
+Tenía el bigote más famoso>2
+Los comedores de papas>3
+#¿Verbo, adjetivo o sustantivo?|Verbo|Adjetivo|Sustantivo
+Correr>1
+Mesa>3
+Bonito>2
+Saltar>1
+Belleza>3
+Enorme>2
+Escribir>1
+Ventana>3
+Azulado>2
+Nacer>1
+Amistad>3
+Valiente>2
+#¿Europa, Asia o África?|Europa|Asia|África
+Kenia>3
+Portugal>1
+Vietnam>2
+Marruecos>3
+Tailandia>2
+Noruega>1
+Nigeria>3
+India>2
+Croacia>1
+Japón>2
+Senegal>3
+Bélgica>1

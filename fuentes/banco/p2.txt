@@ -1,0 +1,180 @@
+@Historia
+1;Navegante que llegó a América en 1492;Cristóbal Colón|Colón;Venía en tres barcos
+1;Imperio que construyó Machu Picchu;Inca|Incas;Su capital era Cusco
+1;Antiguos reyes de Egipto;Faraones|Faraón;Los enterraban en pirámides
+1;Primer hombre en pisar la Luna;Neil Armstrong|Armstrong;Se llama como un trompetista de jazz
+2;Presidente de Estados Unidos asesinado en Dallas en 1963;Kennedy|John Kennedy|John F. Kennedy|JFK;Le decían JFK
+2;Transatlántico que se hundió en 1912;Titanic|El Titanic;Chocó con un iceberg
+2;Ciudad que quedó dividida por un muro hasta 1989;Berlín;Es una capital
+2;Emperador francés derrotado en Waterloo;Napoleón|Napoleón Bonaparte|Bonaparte;Murió en Santa Elena
+2;Líder sudafricano que pasó 27 años preso;Nelson Mandela|Mandela;Fue presidente en 1994
+2;Líder de la India que predicó la no violencia;Gandhi|Mahatma Gandhi;Le decían Mahatma
+2;Última reina del antiguo Egipto;Cleopatra;Amó a Marco Antonio
+2;Fortaleza de París tomada en 1789;Bastilla|La Bastilla;Era una cárcel
+2;Heroína francesa que murió en la hoguera;Juana de Arco;Lleva un arma con flechas en el apellido
+2;Ciudad romana sepultada por el Vesubio;Pompeya;Fue en el año 79
+2;Ciudad que los griegos tomaron gracias a un caballo de madera;Troya;Todo fue por Helena
+2;Cantidad de años que tiene un siglo;Cien|100;Diez décadas
+2;Barco de Arturo Prat en el Combate Naval de Iquique;Esmeralda|La Esmeralda;También es una piedra verde
+2;Monitor peruano que enfrentó a Prat;Huáscar|El Huáscar;Hoy está en Talcahuano
+2;Director supremo que firmó la Independencia de Chile;Bernardo O'Higgins|O'Higgins|O Higgins;Hijo de un virrey
+2;Conquistador español que fundó Santiago;Pedro de Valdivia|Valdivia;También es una ciudad del sur
+2;Toqui mapuche que fue paje de Pedro de Valdivia;Lautaro;Una comuna y un equipo llevan su nombre
+2;Mes del Combate Naval de Iquique;Mayo;Es feriado el 21
+2;Primera mujer presidenta de Chile;Michelle Bachelet|Bachelet;Gobernó dos veces
+2;Batalla de abril de 1818 que selló la Independencia de Chile;Maipú|Batalla de Maipú;Hoy es una comuna de Santiago
+2;Mineral blanco que enriqueció a Chile antes del cobre;Salitre;Se sacaba de la pampa
+2;Ciudad del terremoto más fuerte registrado, en 1960;Valdivia;Está en Los Ríos
+3;Cantidad de mineros rescatados en la mina San José;Treinta y tres|33;Estamos bien en el refugio...
+3;Cápsula con la que rescataron a los mineros en 2010;Fénix;Ave que renace de sus cenizas
+3;Toqui mapuche que cargó un tronco para demostrar su fuerza;Caupolicán;También es un teatro de Santiago
+3;Mujer que acompañó a Valdivia en la conquista de Chile;Inés de Suárez|Inés Suárez;Una novela de Isabel Allende habla de ella
+3;Autor del poema épico La Araucana;Alonso de Ercilla|Ercilla;También es una comuna de La Araucanía
+3;Presidente de la Primera Junta de Gobierno de 1810;Mateo de Toro y Zambrano|Toro y Zambrano;Le decían el Conde de la Conquista
+3;Primera mujer médica de Chile;Eloísa Díaz;Su apellido es muy común
+3;Comandante de la Covadonga en Punta Gruesa;Carlos Condell|Condell;También es una calle de Valparaíso
+3;Autor de las estrofas del himno nacional de Chile;Eusebio Lillo|Lillo;Mismo apellido que el autor de Sub terra
+3;Ministro asesinado en 1837 que da nombre a una universidad;Diego Portales|Portales;Son puertas grandes
+3;Año en que el hombre llegó a la Luna;Mil novecientos sesenta y nueve|1969|69;El mismo año de Woodstock
+3;Año en que terminó la Segunda Guerra Mundial;Mil novecientos cuarenta y cinco|1945|45;Mismo año del Nobel de Mistral
+3;Civilización de Mesopotamia que inventó la escritura cuneiforme;Sumeria|Sumerios|Los sumerios|Sumerio;Vivían entre el Tigris y el Éufrates
+@Geografía
+1;Capital de Argentina;Buenos Aires;Ahí está el Obelisco
+1;Capital de Perú;Lima;También es una fruta
+1;Capital de Francia;París;Tiene una torre famosa
+1;País donde está la Torre de Pisa;Italia;Tiene forma de bota
+1;Continente donde está Egipto;África;Es el de los leones
+1;País más grande del mundo;Rusia;Su capital es Moscú
+2;Capital de Bolivia según su Constitución;Sucre;No es La Paz
+2;Capital de Uruguay;Montevideo;Está frente al Río de la Plata
+2;Capital de Paraguay;Asunción;Tiene nombre de fiesta religiosa
+2;Capital de Ecuador;Quito;Cerca está la mitad del mundo
+2;Capital de Colombia;Bogotá;Está a más de 2.600 metros
+2;Capital de Brasil;Brasilia;No es Río ni São Paulo
+2;Capital de Venezuela;Caracas;Ahí nació Simón Bolívar
+2;Capital de Cuba;La Habana|Habana;Tiene un Malecón
+2;Capital de Portugal;Lisboa;Está junto al río Tajo
+2;Capital de Grecia;Atenas;Ahí está el Partenón
+2;Capital de Egipto;El Cairo|Cairo;Está al lado de las pirámides de Guiza
+2;Capital de Alemania;Berlín;Tuvo un muro
+2;Capital de Austria;Viena;Capital mundial del vals
+2;Capital de Hungría;Budapest;Une a Buda con otra ciudad
+2;Capital de Polonia;Varsovia;No es Cracovia
+2;Capital de Suecia;Estocolmo;Hay un síndrome con su nombre
+2;Capital de Noruega;Oslo;Ahí entregan el Nobel de la Paz
+2;Capital de Corea del Sur;Seúl;Organizó los Juegos de 1988
+2;Capital de Canadá;Ottawa|Otawa;No es Toronto
+2;País de los canguros y los koalas;Australia;Es un continente entero
+2;País famoso por los tulipanes y los molinos;Países Bajos|Holanda;Su selección es la naranja
+2;País donde está el Taj Mahal;India;Su capital es Nueva Delhi
+2;País donde está Chichén Itzá;México;La tierra de los tacos
+2;Río que pasa por Londres;Támesis;Lo cruza el puente de la Torre
+2;Río que pasa por París;Sena;Ahí fue la inauguración de los Juegos de 2024
+2;Río más caudaloso del mundo;Amazonas;Está en Sudamérica
+2;Montaña más alta del mundo;Everest|Monte Everest;Está en el Himalaya
+2;Montaña más alta de América;Aconcagua;Está en Mendoza
+2;Lago navegable más alto del mundo, entre Perú y Bolivia;Titicaca;Hay islas de totora
+2;Desierto más grande del norte de África;Sahara|Sáhara;Lo cruzan los camellos
+2;Canal que une el Atlántico con el Pacífico;Panamá|Canal de Panamá;Se llama como su país
+2;Océano que separa América de Europa;Atlántico|Océano Atlántico;Lo cruzó Colón
+2;Isla más grande del mundo;Groenlandia;Pertenece a Dinamarca
+2;Islas de Ecuador famosas por sus tortugas gigantes;Galápagos|Islas Galápagos;Inspiraron a Darwin
+2;País más pequeño del mundo;Vaticano|Ciudad del Vaticano|El Vaticano;Ahí vive el Papa
+2;Ciudad conocida como la Gran Manzana;Nueva York|New York;Tiene la Estatua de la Libertad
+2;Ciudad italiana de los canales y las góndolas;Venecia;Tiene un carnaval con máscaras
+2;Ciudad de Brasil donde está el Cristo Redentor;Río de Janeiro|Río;Tiene la playa de Copacabana
+2;Ciudad donde están La Sagrada Familia y el Camp Nou;Barcelona;Capital de Cataluña
+3;Capital de Turquía;Ankara;No es Estambul
+3;Capital de Nueva Zelanda;Wellington;Se llama como el duque que venció a Napoleón
+3;Capital de Marruecos;Rabat;No es Casablanca
+3;Capital de Finlandia;Helsinki;Organizó los Juegos de 1952
+3;Capital de Islandia;Reikiavik|Reykjavik;Es la más al norte de un país soberano
+3;Capital de Honduras;Tegucigalpa;Empieza con T
+3;Capital de Filipinas;Manila;Hay un mantón y un sobre con ese nombre
+3;Capital de Kenia;Nairobi;Hay un personaje de La casa de papel
+3;Capital de Croacia;Zagreb;Empieza con la última letra
+3;Capital de República Checa;Praga;Tiene un reloj astronómico
+3;Estrecho que separa Europa de África;Gibraltar|Estrecho de Gibraltar;Tiene un peñón británico
+3;Cataratas entre Argentina y Brasil;Iguazú|Cataratas del Iguazú;Tienen una Garganta del Diablo
+3;País de África cuya capital es Adís Abeba;Etiopía;Tierra de grandes maratonistas
+3;Volcán siciliano muy activo;Etna;Cuatro letras
+3;País donde está la ciudad de Petra;Jordania;Se parece a un nombre de mujer
+3;País asiático cuya capital es Hanói;Vietnam;Tuvo una guerra con Estados Unidos
+3;Mar que baña las costas de Cuba y Jamaica;Caribe|Mar Caribe;Hay piratas de ahí
+@Ciencia
+1;Planeta en que vivimos;Tierra|La Tierra;Es el tercero
+1;Órgano que bombea la sangre;Corazón;Late unas 70 veces por minuto
+1;Estrella que nos da luz y calor;Sol|El Sol;Sale en la mañana
+1;Gas que necesitamos para respirar;Oxígeno;Su símbolo es O
+2;Planeta famoso por sus anillos;Saturno;Es el sexto
+2;Planeta más grande del sistema solar;Júpiter;Tiene una gran mancha roja
+2;Planeta conocido como el planeta rojo;Marte;Es también un dios de la guerra
+2;Planeta más cercano al Sol;Mercurio;También es un metal líquido
+2;Cantidad de planetas del sistema solar;Ocho|8;Eran nueve con Plutón
+2;Hueso más largo del cuerpo humano;Fémur;Está en el muslo
+2;Hueso que protege el cerebro;Cráneo;Está en la cabeza
+2;Órgano que filtra la sangre y produce la orina;Riñón|Riñones;Tenemos dos
+2;Órgano más grande del cuerpo humano;Piel|La piel;Se broncea
+2;Órgano que produce la bilis;Hígado;Sufre con el alcohol
+2;Hormona que controla el azúcar en la sangre;Insulina;La usan los diabéticos
+2;Elemento químico cuyo símbolo es Fe;Hierro|Fierro;También está en las lentejas
+2;Elemento químico cuyo símbolo es Au;Oro;Medalla del primer lugar
+2;Elemento químico cuyo símbolo es Ag;Plata;Medalla del segundo lugar
+2;Elemento químico cuyo símbolo es Na;Sodio;Está en la sal
+2;Fórmula química que todos conocemos como H2O;Agua;Sale de la llave
+2;Científico de la teoría de la relatividad;Albert Einstein|Einstein;Sacó la lengua en una foto
+2;Científico de la teoría de la evolución;Charles Darwin|Darwin;Viajó en el Beagle
+2;Científico al que relacionan con la caída de una manzana;Isaac Newton|Newton;Formuló la ley de gravedad
+2;Científica que ganó el Nobel de Física y el de Química;Marie Curie|Curie;Estudió la radiactividad
+2;Proceso con el que las plantas fabrican su alimento con luz;Fotosíntesis;Empieza con foto
+2;Paso del agua de líquido a gas;Evaporación;Pasa con la ropa tendida
+2;Aparato que mide la temperatura;Termómetro;Lo usas cuando tienes fiebre
+2;Aparato que mide los terremotos;Sismógrafo;Dibuja una línea que tiembla
+2;Escala que lleva el apellido de un sismólogo estadounidense;Richter;Mide la magnitud
+2;Aparato que sirve para ver cosas muy pequeñas;Microscopio;Se usa en el laboratorio
+2;Aparato que sirve para ver los astros;Telescopio;Hay muchos en el norte de Chile
+3;Médico escocés que descubrió la penicilina;Alexander Fleming|Fleming;Mismo apellido del creador de James Bond
+3;Gas más abundante en la atmósfera terrestre;Nitrógeno;Su símbolo es N
+3;Metal que es líquido a temperatura ambiente;Mercurio;Estaba en los termómetros antiguos
+3;Elemento más liviano de la tabla periódica;Hidrógeno;Es el número uno
+3;Células de la sangre que transportan oxígeno;Glóbulos rojos|Glóbulo rojo|Eritrocitos;Son de color rojo
+3;Hueso del brazo que va junto al cúbito;Radio;También sirve para escuchar música
+3;Parte del ojo que le da su color;Iris;También es nombre de mujer
+3;Hueso más pequeño del cuerpo, ubicado en el oído;Estribo;También lo usa el jinete
+3;Galaxia en la que vivimos;Vía Láctea|La Vía Láctea;Suena a leche
+3;Unidad que mide la intensidad de la corriente eléctrica;Ampere|Amperio|Amper;Lleva el apellido de un francés
+3;Matemático griego que gritó ¡Eureka! en la tina;Arquímedes;Hay un principio con su nombre
+3;Metal liviano que se usa en baterías y abunda en el salar de Atacama;Litio;Es el número tres de la tabla
+@Naturaleza
+1;Animal más alto del mundo;Jirafa;Tiene el cuello largo
+1;Animal que da la lana;Oveja;Dice beee
+1;Insecto que produce la miel;Abeja;Es amarilla con negro
+1;Fruta favorita de los monos en los dibujos animados;Plátano|Banana;Es amarillo y se pela
+1;Rey de la selva;León;Tiene melena
+2;Animal más grande del planeta;Ballena azul|Ballena;Es un mamífero marino
+2;Animal terrestre más rápido del mundo;Guepardo|Chita;También le dicen chita
+2;Único mamífero que puede volar;Murciélago;Duerme cabeza abajo
+2;Es uno de los ciervos más pequeños del mundo y vive en el sur de Chile;Pudú;Cuatro letras
+2;Felino más grande de Chile;Puma;También es marca de zapatillas
+2;Camélido silvestre que abunda en Torres del Paine;Guanaco;En Chile también es el carro lanzaagua
+2;Ave rosada que vive en los salares del norte;Flamenco;También es un baile español
+2;Ave del campo chileno con el pecho rojo;Loica;Es el pecho colorado
+2;Ave que no vuela y vive en la Antártica;Pingüino;Parece andar de frac
+2;Ave más grande del mundo;Avestruz;Dicen que esconde la cabeza
+2;Animal que cambia de color para camuflarse;Camaleón;Es un reptil
+2;Animal que construye diques en los ríos;Castor;Es plaga en Tierra del Fuego
+2;Animal que carga a su cría en una bolsa y salta;Canguro;Vive en Australia
+2;Cantidad de patas que tiene una araña;Ocho|8;Dos más que un insecto
+2;Cantidad de brazos que tiene un pulpo;Ocho|8;Está en su nombre en inglés
+2;Camélido domesticado del altiplano, primo de la alpaca;Llama;También es la del fuego
+2;Semilla de la araucaria;Piñón|Piñones;Alimento de los pehuenches
+2;Árbol del sur de Chile que puede vivir más de tres mil años;Alerce;Hay un parque nacional con su nombre
+2;Árbol chileno cuyas hojas se toman en agüita para el hígado;Boldo;Tiene cinco letras
+3;Árbol chileno que provoca alergia en la piel;Litre;Suena a medida de líquido
+3;Árbol chileno cuya corteza sirve de jabón;Quillay;Se usa en champú
+3;Pequeño marsupial de los bosques del sur de Chile;Monito del monte;Parece un primate chiquito
+3;Animal que duerme de pie y es mitad de un centauro;Caballo;Corre en el hipódromo
+3;Reptil más grande del mundo;Cocodrilo|Cocodrilo marino;Es primo del caimán
+3;Ciencia que estudia los insectos;Entomología;Empieza con E
+3;Ciencia que estudia las aves;Ornitología;Empieza igual que ornitorrinco
+3;Roedor de piel finísima, casi extinguido en el norte de Chile;Chinchilla;Tiene dos veces ch

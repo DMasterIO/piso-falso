@@ -1,0 +1,80 @@
+escalera|Sirve para subir
+cuaderno|Se usa en el colegio
+montaña|Accidente geográfico
+esperanza|Es lo último que se pierde
+zapato|Va en el pie
+pregunta|Se responde
+silencio|Falta de ruido
+mariposa|Insecto
+teléfono|Sirve para llamar
+naranja|Fruta y color
+camisa|Prenda de vestir
+almohada|Está en la cama
+domingo|Día de la semana
+febrero|Mes del año
+Holanda|País europeo
+Colombia|País sudamericano
+Guatemala|País centroamericano
+elefante|Animal muy grande
+cocodrilo|Reptil
+periódico|Trae noticias
+biblioteca|Está llena de libros
+chaqueta|Prenda de abrigo
+hormiga|Insecto trabajador
+estrella|Brilla en el cielo
+pintura|Se usa en las paredes
+tormenta|Fenómeno del clima
+guitarra|Instrumento
+invierno|Estación del año
+caramelo|Es dulce
+ventana|Está en la pared
+problema|Hay que resolverlo
+recuerdo|Queda en la memoria
+sorpresa|No se espera
+divertido|Lo contrario de fome
+peligroso|Que tiene riesgo
+elegante|Bien vestido
+envidia|Pecado capital
+soberbia|Pecado capital
+paciencia|Virtud
+libertad|Lo contrario de esclavitud
+farmacia|Lugar para comprar remedios
+aeropuerto|Lugar de viajeros
+estadio|Lugar deportivo
+planeta|Gira alrededor de una estrella
+carretera|Por ahí van los autos
+cumpleaños|Se celebra una vez al año
+matrimonio|Se celebra con anillos
+empleado|Trabaja por un sueldo
+secretario|Trabaja en una oficina
+bombero|Apaga incendios
+pescador|Trabaja en el mar
+cordillera|Accidente geográfico
+desierto|Lugar muy seco
+volcán|Puede hacer erupción
+terremoto|Fenómeno natural
+sótano|Parte de una casa
+jardín|Lugar con plantas
+pestaña|Parte de la cara
+rodilla|Parte del cuerpo
+hombro|Parte del cuerpo
+tobillo|Parte del cuerpo
+estómago|Órgano del cuerpo
+pulmón|Órgano del cuerpo
+costumbre|Se repite siempre
+aventura|Experiencia emocionante
+castigo|Lo contrario de premio
+mentira|Lo contrario de verdad
+victoria|Lo contrario de derrota
+fracaso|Lo contrario de éxito
+obediente|Que hace caso
+orgulloso|Se siente bien de lo suyo
+ridículo|Que da risa o vergüenza
+ansioso|Que no puede esperar
+mostaza|Condimento
+lechuga|Verdura
+sandía|Fruta de verano
+frutilla|Fruta roja
+almeja|Marisco
+sartén|Está en la cocina
+batidora|Está en la cocina

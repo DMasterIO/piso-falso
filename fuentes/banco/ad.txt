@@ -1,0 +1,324 @@
+#Personaje|Gabriela Mistral|Mistral;Lucila Godoy
+Nació en 1889
+Fue profesora rural
+Vivió en México, Italia y Estados Unidos
+Está enterrada en Montegrande
+Es del valle del Elqui
+Escribió para los niños
+Aparece en un billete
+Ganó el Nobel de Literatura
+#Personaje|Albert Einstein|Einstein
+Nació en Alemania
+Trabajó en una oficina de patentes
+Tocaba el violín
+Vivió sus últimos años en Princeton
+Ganó el Nobel en 1921
+Tenía el pelo alborotado
+Sacó la lengua en una foto
+Creó la teoría de la relatividad
+#Personaje|Charles Chaplin|Chaplin;Charlot;Charlie Chaplin
+Nació en Londres
+Dirigía sus propias películas
+Recibió un Óscar honorífico en 1972
+Usaba bastón
+Hizo El gran dictador
+Hizo Tiempos modernos
+Tenía un bigotito y un bombín
+Es el genio del cine mudo
+#Personaje|Arturo Prat|Prat
+Nació en Ninhue
+También era abogado
+Se casó con Carmela Carvajal
+Fue marino
+Aparece en un billete
+Muchas calles y plazas llevan su nombre
+Murió un 21 de mayo
+Saltó al abordaje del Huáscar
+#Personaje|Violeta Parra|Violeta;La Viola
+Nació en 1917
+Expuso en el Louvre
+Bordaba arpilleras
+Levantó una carpa en La Reina
+Recopiló el folclor
+Tenía un hermano poeta
+Su nombre es un color y una flor
+Compuso Gracias a la vida
+#Personaje|Frida Kahlo|Frida;Kahlo
+Nació en Coyoacán
+Sufrió un grave accidente de bus
+Vivió en la Casa Azul
+Pintaba desde la cama
+Se casó con Diego Rivera
+Era mexicana
+Se hacía autorretratos
+Es famosa por sus cejas unidas
+#Personaje|Marcelo Ríos|Chino Ríos;El Chino Ríos;Ríos
+Nació en 1975
+Es zurdo
+Usaba el pelo largo
+Fue número uno
+Ganó en Indian Wells
+Se hizo famosa su frase No estoy ni ahí
+Le dicen el Chino
+Es el tenista chileno con mejor ranking de la historia
+#Personaje|Cleopatra|
+Hablaba varios idiomas
+Nació en Alejandría
+Era de la dinastía ptolemaica
+Tuvo un hijo con Julio César
+Se enamoró de Marco Antonio
+Elizabeth Taylor la interpretó en el cine
+La leyenda dice que murió por una serpiente
+Fue reina de Egipto
+#Personaje|Papá Noel|Viejo Pascuero;El Viejo Pascuero;Viejito Pascuero;Santa Claus;San Nicolás;Santa;El Viejito Pascuero
+Tiene muchos ayudantes
+Trabaja una noche al año
+Recibe miles de cartas
+Dicen que vive en el Polo Norte
+Usa botas negras
+Tiene barba blanca
+Anda en trineo con renos
+Trae los regalos de Navidad
+#Lugar|Rapa Nui|Isla de Pascua;Pascua;La Isla de Pascua
+Tiene volcanes
+Está en medio del Pacífico
+Un navegante holandés le puso otro nombre
+Su pueblo es Hanga Roa
+Celebra la Tapati
+Ahí está Anakena
+Es territorio chileno
+Tiene moais
+#Lugar|Valparaíso|Valpo
+Tiene mucho grafiti
+Neruda tuvo una casa ahí
+Ahí funciona el Congreso
+Es Patrimonio de la Humanidad
+Tiene troles antiguos
+Tiene muchos cerros
+Recibe el Año Nuevo en el mar
+Es el puerto de los ascensores
+#Lugar|Venecia|
+Marco Polo venía de ahí
+Se construyó sobre muchas islas pequeñas
+Tiene un festival de cine
+Tiene un carnaval con máscaras
+Shakespeare le puso un mercader
+Tiene el puente de Rialto
+Está en Italia
+Ahí se anda en góndola
+#Lugar|San Pedro de Atacama|San Pedro
+Está a más de 2.400 metros de altura
+Las casas son de adobe
+Tiene mucho turismo
+De noche se ven las estrellas
+Cerca hay géiseres
+Está en la Región de Antofagasta
+Cerca está el Valle de la Luna
+Es un pueblo en medio del desierto
+#Lugar|La Antártica|Antártica;Antártida;La Antártida;El Polo Sur;Polo Sur
+Nadie nació ahí hasta 1978
+Ahí llegó primero Amundsen
+Hay bases científicas
+Chile reclama un pedazo
+Casi no llueve
+Es un continente
+Viven pingüinos
+Está cubierta de hielo
+#Lugar|Hospital|Clínica;El hospital
+Abre todos los días del año
+Hay mucha gente esperando
+Hay turnos de noche
+Se usan camillas
+Tiene pabellones
+Muchos nacimos ahí
+Llegan ambulancias
+Trabajan médicos y enfermeras
+#Lugar|París|
+Tiene más de 30 puentes
+Organizó tres veces los Juegos Olímpicos
+Tiene un barrio de pintores llamado Montmartre
+La cruza el río Sena
+Le dicen Ciudad Luz
+Ahí está el Louvre
+Es la capital de Francia
+Tiene la Torre Eiffel
+#Ser vivo|Puma|El puma
+Vive en toda América
+Es solitario
+Caza de noche
+Puede saltar varios metros
+En inglés también le dicen cougar
+Una marca de zapatillas se llama igual
+Vive en Torres del Paine
+Es el felino más grande de Chile
+#Ser vivo|Araucaria|La araucaria;Pehuén
+Crece muy lento
+Puede vivir mil años
+Es Monumento Natural
+Aparece en muchos paisajes con nieve
+Vive en la Cordillera de Nahuelbuta
+Los pehuenches comen su fruto
+Parece un paraguas gigante
+Es el árbol que da piñones
+#Ser vivo|Caracol|El caracol
+Tiene miles de dientes diminutos
+Es hermafrodita
+Sale cuando está húmedo
+Se come las lechugas
+Deja un rastro
+En Francia se lo comen
+Tiene cachitos
+Lleva la casa a cuestas
+#Ser vivo|Perro|El perro
+Desciende del lobo
+Tiene cuatro patas
+Suda poco y por eso jadea
+Hay más de 300 razas
+Tiene muy buen olfato
+Laika era uno
+Mueve la cola
+Es el mejor amigo del hombre
+#Ser vivo|Pulpo|El pulpo
+Es muy inteligente
+Tiene tres corazones
+No tiene huesos
+Cambia de color
+Vive en el mar
+Lanza tinta
+Se come al olivo
+Tiene ocho brazos
+#Ser vivo|Copihue|El copihue
+Es una enredadera
+Crece en bosques húmedos del sur
+Lo poliniza el picaflor
+Puede ser blanco
+Está protegido por ley
+Casi siempre es rojo
+Tiene forma de campana
+Es la flor nacional de Chile
+#Alimento|Palta|La palta;Aguacate
+Tiene un cuesco grande
+Se oxida al contacto con el aire
+En Quillota hay muchas
+Tiene grasa de la buena
+Viene de México y Centroamérica
+La Hass es la más famosa
+Se le pone al completo
+Con ella se hace el guacamole
+#Alimento|Chocolate|El chocolate
+Los aztecas lo bebían
+Puede ser amargo
+Es peligroso para los perros
+Se derrite con el calor
+Suiza y Bélgica son famosas por él
+Puede ser blanco
+Se regala en San Valentín
+Se hace con cacao
+#Alimento|Empanada|Empanadas;Empanada de pino;La empanada
+Puede ir al horno o frita
+En Argentina tienen otra receta
+La masa se cierra con repulgue
+Puede ser de queso
+En el sur también son de mariscos
+Lleva una aceituna
+Tiene pino
+Es la reina del 18 de septiembre
+#Alimento|Huevo|Huevos;El huevo
+Se compra por docenas o bandejas
+No conviene ponerlos todos en la misma canasta
+Se usa en casi todos los queques
+Puede ser de campo
+Se come a la copa
+Lo ponen las gallinas
+Tiene cáscara
+Tiene clara y yema
+#Alimento|Sandía|La sandía;Melón de agua
+Es prima del zapallo
+Viene de África
+Es casi pura agua
+Se vende en los caminos en verano
+Se come helada
+Tiene pepas negras
+Es verde por fuera
+Es roja por dentro
+#Lo hemos visto|Semáforo|El semáforo;Un semáforo
+Funciona de día y de noche
+Hay en todas las ciudades
+Algunos tienen un muñequito
+Cuando falla hay taco
+Está en las esquinas
+Tiene tres luces
+Si no lo respetas te multan
+En rojo hay que parar
+#Lo hemos visto|Espejo|El espejo;Un espejo
+Los hay en los autos
+En los ascensores casi siempre hay uno
+Romperlo trae mala suerte
+La bruja de Blancanieves le hablaba
+Dicen que los vampiros no salen en él
+Está en el baño
+Es de vidrio
+Nos muestra nuestra cara
+#Lo hemos visto|Ascensor|El ascensor;Elevador;Un ascensor
+Tiene un límite de peso
+La gente se queda callada adentro
+A veces tiene música
+Los de Valparaíso son famosos
+No se debe usar en un incendio
+Algunos sufren claustrofobia ahí
+Tiene botones con números
+Sirve para subir y bajar pisos
+#Lo hemos visto|Arcoíris|Arco iris;El arcoíris;Un arcoíris
+Dura poco
+Newton explicó por qué se produce
+No se puede tocar
+Aparece en el cielo
+Aparece a veces en las cascadas
+Dicen que tiene un tesoro al final
+Sale cuando hay sol y lluvia
+Tiene siete colores
+#Lo hemos visto|Volantín|Cometa;El volantín;Un volantín
+Es de papel
+Se vende en septiembre
+Necesita viento
+Lleva una cola a veces
+El hilo curado es ilegal
+Se encumbra
+Hay comisiones donde pelean entre ellos
+Vuela en Fiestas Patrias
+#Las conocemos|Tijeras|Tijera;Las tijeras
+Las hay para zurdos
+Hay que pasarlas por el mango
+A los niños se las dan sin punta
+Le ganan al papel
+Pierden con la piedra
+Las usa la modista
+Las usa el peluquero
+Sirven para cortar
+#Las conocemos|Vacaciones|Las vacaciones
+Todos las esperan
+Se piden en el trabajo
+Las hay en invierno
+Duran menos de lo que uno quisiera
+Por ley son quince días hábiles al año en Chile
+Se aprovechan para viajar
+Las más largas son en verano
+Es cuando uno descansa del trabajo o del colegio
+#Las conocemos|Redes sociales|Las redes sociales
+Nos quitan mucho tiempo
+Los papás se preocupan por ellas
+Hay que cuidar lo que se pone en ellas
+Tienen algoritmos
+Se usan en el celular
+Ahí trabajan los influencers
+Se suben fotos y videos
+Instagram y TikTok son dos de ellas
+#Las conocemos|Olas|Las olas;Ola
+Nunca se detienen
+El viento las produce
+Hacen ruido
+Tienen cresta
+En el estadio también se hace una
+Hay gigantes en Nazaré, Portugal
+Los surfistas las buscan
+Revientan en la playa

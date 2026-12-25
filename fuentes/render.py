@@ -13,8 +13,9 @@ for k,v in G.items():
         else:c.append((f'{k}.{i}',t))
 packs.append(('g',c))
 P=B['P']
-for s in range(0,len(P),20):
-    packs.append((f'p{s//20}',[x for i in range(s,min(s+20,len(P))) for x in ((f'q{i}',P[i][0]),(f'h{i}',P[i][5]),(f'a{i}',P[i][1]))]))
+cortes=[(s,min(s+20,len(P))) for s in range(0,640,20)]+[(s,min(s+30,len(P))) for s in range(640,len(P),30)]
+for num,(a,b) in enumerate(cortes):
+    packs.append((f'p{num}',[x for i in range(a,b) for x in ((f'q{i}',P[i][0]),(f'h{i}',P[i][5]),(f'a{i}',P[i][1]))]))
 E=B['E']
 for s in range(0,len(E),5):
     l=[]
@@ -30,7 +31,8 @@ for s in range(0,len(A),9):
         l.append((f'ar{i}',A[i]['a']))
         for j,o in enumerate(A[i]['p']):l.append((f'ap{i}.{j}',o))
     packs.append((f'a{s//9}',l))
-packs.append(('d0',[x for i,d in enumerate(B['D']) for x in ((f'da{i}',d[0]),(f'dh{i}',d[1]))]))
+for s in range(0,len(B['D']),80):
+    packs.append((f'd{s//80}',[x for i,d in list(enumerate(B['D']))[s:s+80] for x in ((f'da{i}',d[0]),(f'dh{i}',d[1]))]))
 def seseo(t):
     t=t.replace("'",'').replace('«','').replace('»','').replace('...',',').replace('¡Eureka!','Eureka')
     t=re.sub(r'sc(?=[eiéí])','s',t);t=re.sub(r'(?<!c)c(?=[eiéí])','s',t);t=re.sub(r'C(?=[eiéí])','S',t);t=re.sub(r'cc(?=[eiéí])','cs',t)

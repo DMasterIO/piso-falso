@@ -78,3 +78,91 @@ frutilla|Fruta roja
 almeja|Marisco
 sartén|Está en la cocina
 batidora|Está en la cocina
+ballena|Animal marino
+tiburón|Animal marino
+conejo|Animal de orejas largas
+gallina|Ave de corral
+serpiente|Reptil
+tortuga|Reptil
+caballero|Hombre educado
+princesa|Personaje de cuentos
+castillo|Construcción antigua
+hospital|Lugar con médicos
+colegio|Lugar de estudio
+cocina|Parte de la casa
+dormitorio|Parte de la casa
+escritorio|Mueble
+televisor|Aparato de la casa
+lavadora|Aparato de la casa
+cuchillo|Está en la cocina
+servilleta|Está en la mesa
+mermelada|Va en el pan
+chocolate|Es dulce
+manzana|Fruta
+durazno|Fruta
+sandalias|Calzado
+pantalón|Prenda de vestir
+bufanda|Prenda de invierno
+bicicleta|Medio de transporte
+helicóptero|Medio de transporte
+camioneta|Medio de transporte
+semáforo|Está en la calle
+edificio|Construcción
+carpintero|Oficio
+enfermera|Oficio
+abogado|Profesión
+ingeniero|Profesión
+cantante|Artista
+bailarina|Artista
+escritor|Artista
+diciembre|Mes del año
+octubre|Mes del año
+miércoles|Día de la semana
+primavera|Estación del año
+relámpago|Fenómeno del clima
+neblina|Fenómeno del clima
+cascada|Accidente geográfico
+península|Accidente geográfico
+Argentina|País sudamericano
+Uruguay|País sudamericano
+Alemania|País europeo
+Portugal|País europeo
+Australia|País lejano
+Valdivia|Ciudad chilena
+Santiago|Ciudad chilena
+Rancagua|Ciudad chilena
+Valparaíso|Ciudad chilena
+alegría|Emoción
+tristeza|Emoción
+vergüenza|Emoción
+cansancio|Estado del cuerpo
+valiente|Que no tiene miedo
+cariñoso|Que da abrazos
+puntual|Que llega a la hora
+famoso|Que todos conocen
+gigante|Muy grande
+amarillo|Color
+celeste|Color
+morado|Color
+cuarenta|Número
+noventa|Número
+triángulo|Figura geométrica
+cuadrado|Figura geométrica
+violín|Instrumento
+trompeta|Instrumento
+tambor|Instrumento
+película|Se ve en el cine
+canción|Se escucha en la radio
+partido|Se juega con dos equipos
+campeón|El que gana
+medalla|Premio
+secreto|No se cuenta
+promesa|Se cumple
+mensaje|Se envía
+fotografía|Se guarda en un álbum
+calendario|Muestra los días
+almanaque|Muestra los días
+ampolleta|Da luz
+enchufe|Está en la pared
+martillo|Herramienta
+serrucho|Herramienta

@@ -1,0 +1,609 @@
+@Chile
+1;Es el océano que baña las costas de Chile;Pacífico|Océano Pacífico;Balboa lo llamó Mar del Sur
+1;Es el país con el que Chile tiene su frontera más larga;Argentina;Está al otro lado de la cordillera
+1;Color de la estrella de la bandera de Chile;Blanco|Blanca;Es el color de la nieve
+1;Animador que creó la Teletón chilena;Don Francisco|Mario Kreutzberger;También hacía Sábado Gigante
+2;Ciudad más al norte de Chile;Arica;La ciudad de la eterna primavera
+2;Capital de la provincia de Chiloé;Castro;Tiene una iglesia de madera amarilla y violeta
+2;Balneario de la Región de Valparaíso donde está la casa museo más visitada de Neruda;Isla Negra;Se llama isla, pero no lo es
+2;Rascacielos más alto de Santiago;Costanera Center|Gran Torre Santiago|Gran Torre Costanera;Está en Providencia
+2;Cerro de Santiago que tiene una virgen, un zoológico y un funicular;San Cristóbal|Cerro San Cristóbal;Lleva nombre de santo
+2;Cerro del centro de Santiago donde se fundó la ciudad;Santa Lucía|Cerro Santa Lucía|Huelén;Está al lado de la Alameda
+2;Aviador que da nombre al aeropuerto de Santiago;Arturo Merino Benítez|Merino Benítez;Fundó LAN
+2;Santo chileno que fundó el Hogar de Cristo;Alberto Hurtado|Padre Hurtado|San Alberto Hurtado;Manejaba una camioneta verde
+2;Primera santa chilena;Teresa de Los Andes|Santa Teresa de Los Andes|Teresa de los Andes;Su nombre era Juana Fernández
+2;Santuario de Maipú que recuerda una promesa de O'Higgins;Templo Votivo|Templo Votivo de Maipú;Se llama así por un voto
+2;Virgen patrona de Chile;Virgen del Carmen|Del Carmen|Carmen;Se celebra el 16 de julio
+2;Mercado de abastos más famoso del barrio Mapocho;La Vega|La Vega Central|Vega Central;Tiene nombre femenino
+2;Valle de la Región de Coquimbo famoso por el pisco y Mistral;Elqui|Valle del Elqui;Cinco letras
+2;Volcán de forma perfecta que está junto al lago Llanquihue;Osorno|Volcán Osorno;Se llama igual que una ciudad
+2;Ciudad de la Región de Los Lagos conocida por sus rosas y su herencia alemana;Puerto Varas;Tiene vista al lago Llanquihue
+2;Pueblo minero del carbón en la Región del Biobío;Lota;Ahí estaba el Chiflón del Diablo
+2;Desastre natural que ocurrió en Chile el 27 de febrero de 2010;Terremoto|Terremoto y tsunami;Fue de magnitud 8,8
+2;Estrecho que está al sur de Chile y descubrió un navegante portugués;Magallanes|Estrecho de Magallanes;Dio nombre a la región
+2;Isla grande que comparten Chile y Argentina en el extremo sur;Tierra del Fuego;Tiene un elemento en su nombre
+2;Pueblo chileno que está más al sur que Ushuaia;Puerto Williams;Está en la isla Navarino
+2;Pajarito de humedales chilenos, mascota de los Panamericanos de 2023;Sietecolores|Siete colores;Tiene muchas plumas distintas
+2;Lugar turístico de Valparaíso donde hay casas de colores y murales, junto al cerro Alegre;Cerro Concepción|Concepción;Se llama como una ciudad del sur
+2;Piedra azul que se extrae en la cordillera de Ovalle;Lapislázuli;Es la piedra nacional
+2;Salar más grande de Chile;Salar de Atacama|Atacama;De ahí sale el litio
+2;Géiseres más famosos de la Región de Antofagasta;El Tatio|Tatio;Se visitan al amanecer
+2;Tren que une Santiago con sus comunas bajo tierra;Metro|El Metro;También es una medida
+2;Diario más antiguo de Chile en circulación;El Mercurio|El Mercurio de Valparaíso|Mercurio;Tiene nombre de planeta
+2;Plaza de Santiago donde celebran los hinchas de fútbol;Plaza Italia|Baquedano|Plaza Baquedano;Tiene nombre de país
+2;Estación de trenes de Santiago que hoy es centro cultural;Mapocho|Estación Mapocho;Tiene nombre de río
+2;Mes en que se conmemoran las Glorias del Ejército;Septiembre|Setiembre;El día 19
+2;Mes en que empieza el año escolar en Chile;Marzo;Lo más temido por los papás
+2;Tribunal más alto de Chile;Corte Suprema|Suprema;Está en la calle Bandera con Compañía
+3;Pueblo originario de Tierra del Fuego que pintaba su cuerpo para una ceremonia llamada Hain;Selk'nam|Selknam|Ona|Onas;Cazaban guanacos
+3;Pueblo canoero de los canales del extremo sur, cuya lengua habló Cristina Calderón;Yagán|Yaganes|Yámana|Yámanas;Llevaban fuego en la canoa
+3;Pueblo originario del norte altiplánico de Chile, Perú y Bolivia;Aymara|Aimara|Aymaras;Celebra su año nuevo en junio
+3;Isla chilena que antes se llamaba Más a Tierra;Robinson Crusoe;Hoy lleva el nombre de una novela
+3;Glaciar turístico del Parque Nacional Torres del Paine;Grey|Glaciar Grey;Es un color en inglés
+3;Laguna de la Región de Aysén famosa por su glaciar y sus témpanos;San Rafael|Laguna San Rafael;Lleva nombre de arcángel
+3;Lago altiplánico de Arica, uno de los más altos del mundo;Chungará|Lago Chungará;Está junto al volcán Parinacota
+3;Puente que unirá Chiloé con el continente;Chacao|Puente Chacao;Cruza el canal del mismo nombre
+3;Batalla con que terminó la Patria Vieja, en octubre de 1814;Rancagua|Batalla de Rancagua;La llaman desastre
+3;Escultora chilena que hizo Unidos en la gloria y en la muerte;Rebeca Matte|Matte;Mismo apellido que una familia empresaria
+@Historia
+1;Conquistó el imperio inca en 1532;Francisco Pizarro|Pizarro;Fundó Lima
+1;Conquistó el imperio azteca;Hernán Cortés|Cortés;Doña Marina fue su intérprete
+1;Dictador alemán de la Segunda Guerra Mundial;Adolf Hitler|Hitler;Escribió Mi lucha
+1;Barco en que Noé salvó a los animales;Arca|Arca de Noé|El arca;Llovió cuarenta días
+2;Pueblo nórdico que navegaba en drakkars;Vikingos|Vikingo|Los vikingos;Eran escandinavos
+2;Guerreros japoneses que usaban katana;Samuráis|Samurái|Samurais;Tenían un código llamado bushido
+2;Guerreros que luchaban en el Coliseo romano;Gladiadores|Gladiador;Hay una película con Russell Crowe
+2;Emperador romano que habría tocado la lira mientras ardía Roma;Nerón;Era el hijo de Agripina
+2;Dictador italiano aliado de Hitler;Benito Mussolini|Mussolini;Le decían Il Duce
+2;General romano asesinado en los idus de marzo;Julio César|César;Dijo vine, vi, vencí
+2;Libertador de Venezuela, Colombia y Ecuador;Simón Bolívar|Bolívar;Un país lleva su nombre
+2;General argentino que cruzó los Andes con O'Higgins;José de San Martín|San Martín;Lideró el Ejército Libertador
+2;Revolución que empezó en 1789;Francesa|Revolución francesa|La francesa;Libertad, igualdad y fraternidad
+2;Revolución que empezó en Inglaterra con las máquinas a vapor;Industrial|Revolución industrial;Nacieron las fábricas
+2;Líder de la Revolución cubana;Fidel Castro|Castro;Usaba barba y uniforme verde
+2;Revolucionario argentino que murió en Bolivia en 1967;Che Guevara|Ernesto Guevara|Ernesto Che Guevara|El Che;Su foto está en miles de poleras
+2;Líder del movimiento por los derechos civiles que dijo tengo un sueño;Martin Luther King|Luther King;Ganó el Nobel de la Paz en 1964
+2;Primer presidente de Estados Unidos;George Washington|Washington;La capital lleva su nombre
+2;Presidente que abolió la esclavitud en Estados Unidos;Abraham Lincoln|Lincoln;Usaba un sombrero muy alto
+2;Reina británica que reinó setenta años;Isabel II|Isabel segunda|Reina Isabel;Murió en 2022
+2;Primera mujer en viajar al espacio;Valentina Tereshkova|Tereshkova;Era soviética
+2;Primer hombre en viajar al espacio;Yuri Gagarin|Gagarin;Dijo que la Tierra era azul
+2;Perra que viajó al espacio en 1957;Laika;Iba en el Sputnik 2
+2;Ciudad japonesa donde cayó la primera bomba atómica;Hiroshima;Fue en agosto de 1945
+2;Civilización que construyó Chichén Itzá;Maya|Mayas|Los mayas;Vivían en Yucatán
+2;Civilización que fundó Tenochtitlán;Azteca|Aztecas|Mexica|Mexicas;Su emperador era Moctezuma
+2;Niña judía que escribió un diario escondida en Ámsterdam;Ana Frank|Anne Frank;Tenía trece años cuando empezó
+2;Inventor de la imprenta de tipos móviles en Europa;Johannes Gutenberg|Gutenberg|Juan Gutenberg;Imprimió una Biblia famosa
+2;Inventor al que se le atribuye la ampolleta;Thomas Edison|Edison|Thomas Alva Edison;Tuvo más de mil patentes
+2;Hermanos que lograron el primer vuelo en avión con motor;Wright|Hermanos Wright|Los hermanos Wright;Eran Orville y Wilbur
+2;Líder soviético que sucedió a Lenin;Iósif Stalin|Stalin|José Stalin;Usaba un gran bigote
+2;Presidente chileno que murió en La Moneda el 11 de septiembre de 1973;Salvador Allende|Allende;Era médico
+2;Presidente que nacionalizó el cobre chileno en 1971;Salvador Allende|Allende;Mismo apellido de una escritora
+2;Guerra de Chile contra Perú y Bolivia que empezó en 1879;Guerra del Pacífico|Pacífico|Del Pacífico;Tiene nombre de océano
+2;Primer presidente elegido tras la dictadura chilena, asumió en 1990;Patricio Aylwin|Aylwin;Su apellido tiene una W
+2;Patriota que formó los Húsares de la Muerte;Manuel Rodríguez|Rodríguez;Aparece en el billete de dos mil
+3;Presidente chileno derrocado en la guerra civil de 1891;José Manuel Balmaceda|Balmaceda;Inauguró el viaducto del Malleco
+3;Presidente de Chile que tuvo el lema gobernar es educar;Pedro Aguirre Cerda|Aguirre Cerda;Le decían don Tinto
+3;Explorador que hizo el primer viaje para dar la vuelta al mundo y murió en Filipinas;Fernando de Magallanes|Magallanes;Un estrecho lleva su nombre
+3;Navegante vasco que completó la primera vuelta al mundo;Juan Sebastián Elcano|Elcano|Sebastián Elcano;Llegó en la nave Victoria
+3;Enfermedad que mató a millones de europeos en la Edad Media;Peste negra|Peste bubónica|Peste;La transmitían las pulgas de las ratas
+3;Faraón niño cuya tumba se encontró en 1922;Tutankamón|Tutankhamon|Tutankamon;La halló Howard Carter
+3;Conquistador español que llegó primero a Chile desde el Cusco;Diego de Almagro|Almagro;Volvió sin encontrar oro
+3;Piedra que permitió descifrar los jeroglíficos;Rosetta|Piedra de Rosetta|Roseta;Está en el Museo Británico
+@Geografía
+1;País con más habitantes de Sudamérica;Brasil;Ahí se habla portugués
+1;Continente donde está Japón;Asia;Es el más grande
+1;País al que pertenece la isla de Sicilia;Italia;Parece una bota
+2;País sudamericano que no tiene costa, junto con Bolivia;Paraguay;Su capital es Asunción
+2;País más grande de África;Argelia;Su capital es Argel
+2;País con forma larga y angosta que está al oeste de Argentina;Chile;Seguro que lo conoces
+2;País donde está la ciudad de Dubái;Emiratos Árabes Unidos|Emiratos Árabes|Emiratos;Empieza con E
+2;Ciudad turca que está en dos continentes;Estambul;Antes se llamó Constantinopla
+2;Cordillera donde está el Everest;Himalaya|El Himalaya;Está en Asia
+2;Cordillera que separa España de Francia;Pirineos|Los Pirineos;Ahí está Andorra
+2;Río más largo de África;Nilo;Pasa por Egipto
+2;Río que pasa por Viena y Budapest;Danubio;Tiene un vals de color azul
+2;Mar que está entre Europa y África;Mediterráneo|Mar Mediterráneo;Tiene una dieta famosa
+2;Mar tan salado que uno flota;Muerto|Mar Muerto;Tiene un nombre lúgubre
+2;Salto de agua más alto del mundo, en Venezuela;Salto Ángel|Ángel;Tiene nombre celestial
+2;Cataratas entre Estados Unidos y Canadá;Niágara|Cataratas del Niágara;La gente se tiraba en barriles
+2;Isla africana famosa por sus lémures y baobabs;Madagascar;Es también una película animada
+2;Línea imaginaria que divide la Tierra en norte y sur;Ecuador|Línea del Ecuador;También es un país
+2;Meridiano que marca la hora de referencia mundial;Greenwich;Está en Londres
+2;Ciudad de Estados Unidos donde está Hollywood;Los Ángeles;También hay una en el Biobío
+2;Ciudad de Estados Unidos famosa por sus casinos en el desierto;Las Vegas;Lo que pasa ahí, ahí se queda
+2;Ciudad más poblada de Brasil;São Paulo|Sao Paulo|San Pablo;Lleva nombre de apóstol
+2;Ciudad santa de los musulmanes;La Meca|Meca;Está en Arabia Saudita
+2;Ciudad italiana famosa por Romeo y Julieta;Verona;Ahí hay un balcón muy visitado
+2;País europeo famoso por sus relojes, chocolates y bancos;Suiza;Su bandera es cuadrada
+2;País donde está la muralla más larga del mundo;China;Tiene más de mil millones de habitantes
+2;País centroamericano que no tiene ejército;Costa Rica;Su saludo es pura vida
+2;País europeo donde está el volcán Eyjafjallajökull;Islandia;Su capital es Reikiavik
+2;País cuya bandera tiene una hoja de arce;Canadá;Está al norte de Estados Unidos
+2;País cuya bandera es un círculo rojo sobre fondo blanco;Japón;El sol naciente
+3;Capital más alta del mundo entre las sedes de gobierno;La Paz;Está en Bolivia
+3;Lago más profundo del mundo, en Siberia;Baikal|Lago Baikal;Empieza con B
+3;Fosa más profunda del océano;Marianas|Fosa de las Marianas|Las Marianas;Está en el Pacífico
+3;Montaña más alta de África;Kilimanjaro;Está en Tanzania
+3;Montaña más alta de Europa occidental;Mont Blanc|Monte Blanco;Es del color de la nieve
+3;País africano rodeado completamente por Sudáfrica;Lesoto|Lesotho;Seis letras
+3;País formado por miles de islas donde está Bali;Indonesia;Está en Asia
+3;Estrecho que separa Asia de América;Bering|Estrecho de Bering;Lo habrían cruzado los primeros americanos
+3;Canal que une el Mediterráneo con el mar Rojo;Suez|Canal de Suez;Está en Egipto
+@Ciencia
+1;Cantidad de sentidos que tiene el ser humano;Cinco|5;Uno es el olfato
+1;Órgano con el que pensamos;Cerebro;Está dentro del cráneo
+1;Órgano con el que respiramos;Pulmón|Pulmones;Tenemos dos
+1;Satélite natural de la Tierra;Luna|La Luna;Cambia de forma cada semana
+2;Fuerza que nos mantiene pegados al suelo;Gravedad|Gravitación;La explicó Newton
+2;Molécula que guarda la información genética;ADN;Son tres letras
+2;Escala de temperatura en que el agua hierve a cien grados;Celsius|Centígrada|Centígrados;Lleva el apellido de un sueco
+2;Escala de temperatura que se usa en Estados Unidos;Fahrenheit;Empieza con F
+2;Paso del agua de sólido a líquido;Fusión|Derretimiento;Le pasa al hielo al sol
+2;Paso del agua de líquido a sólido;Solidificación|Congelación|Congelamiento;Pasa en el congelador
+2;Partícula del átomo con carga negativa;Electrón;Gira alrededor del núcleo
+2;Partícula del átomo con carga positiva;Protón;Está en el núcleo
+2;Partícula del átomo sin carga;Neutrón;Suena a neutral
+2;Hueso plano que está en el centro del pecho;Esternón;Ahí se unen las costillas
+2;Hueso de la rodilla;Rótula;También se llama patela
+2;Articulación que está en la mitad del brazo;Codo;También es una cañería
+2;Conjunto de huesos del cuerpo;Esqueleto;Aparece en Halloween
+2;Músculo que está entre el tórax y el abdomen y ayuda a respirar;Diafragma;También hay uno en las cámaras
+2;Líquido que producen las glándulas de la boca;Saliva;Se hace agua la boca
+2;Enfermedad causada por falta de hierro en la sangre;Anemia;Da cansancio y palidez
+2;Enfermedad mortal que se transmite por la mordida de un perro infectado;Rabia;También es enojo
+2;Científico que inventó la pila eléctrica;Alessandro Volta|Volta;De su apellido viene una unidad eléctrica
+2;Científico francés que creó la vacuna contra la rabia;Louis Pasteur|Pasteur|Luis Pasteur;Un tratamiento de la leche lleva su nombre
+2;Físico británico en silla de ruedas que escribió Historia del tiempo;Stephen Hawking|Hawking;Estudió los agujeros negros
+2;Astrónomo italiano condenado por decir que la Tierra se mueve;Galileo Galilei|Galileo;Usó un telescopio
+2;Astrónomo polaco que puso al Sol en el centro;Nicolás Copérnico|Copérnico;Su apellido empieza con C
+2;Inventor del teléfono según la patente de 1876;Alexander Graham Bell|Graham Bell|Bell;Su apellido significa campana
+2;Aparato que mide la presión atmosférica;Barómetro;Ayuda a predecir el clima
+2;Aparato que mide la velocidad del auto;Velocímetro;Está en el tablero
+2;Aparato con el que el médico escucha el corazón;Estetoscopio|Fonendoscopio;Lo lleva colgado al cuello
+2;Unidad en que se mide el sonido;Decibel|Decibelio|Decibeles;Empieza con D
+2;Unidad en que se mide la potencia de una ampolleta;Watt|Vatio|Watts;Lleva el apellido de un escocés
+2;Unidad en que se mide la frecuencia de las ondas;Hertz|Hercio|Hercios;Se usa en las radios
+2;Fenómeno en que la Luna tapa al Sol;Eclipse|Eclipse solar|Eclipse de Sol;Hubo uno total en Coquimbo en 2019
+2;Cuerpo celeste con cola que visita el sistema solar;Cometa;Halley es uno
+2;Planeta que lleva el nombre de la diosa del amor;Venus;Es el más caliente
+2;Planeta más lejano del sistema solar;Neptuno;Es el dios del mar
+2;Dejó de ser planeta en 2006;Plutón;Se llama igual que un perro de Disney
+2;Grupo sanguíneo del donante universal;O negativo|Cero negativo|O;Es una vocal
+2;Tipo de energía que se obtiene del viento;Eólica;Usa aspas gigantes
+2;Tipo de energía que se obtiene del agua en represas;Hidroeléctrica|Hidráulica;Empieza con H
+2;Capa que protege la Tierra de los rayos ultravioleta;Ozono|Capa de ozono;Tuvo un agujero sobre la Antártica
+2;Animales gigantes que se extinguieron hace 66 millones de años;Dinosaurios|Dinosaurio;Los borró un asteroide
+3;Dinosaurio carnívoro de brazos muy cortos, estrella de Jurassic Park;Tiranosaurio|Tiranosaurio rex|T. rex|T rex;Vivió a fines del Cretácico
+3;Gas que producen las vacas y calienta el planeta;Metano;Empieza con M
+3;Gas que botamos al respirar;Dióxido de carbono|Anhídrido carbónico|CO2;Las plantas lo usan
+3;Hormona que se libera con el susto;Adrenalina;La buscan los deportistas extremos
+3;Hormona del sueño;Melatonina;Se produce de noche
+3;Pigmento verde de las plantas;Clorofila;Permite la fotosíntesis
+3;Vaso sanguíneo que lleva la sangre desde el corazón;Arteria|Arterias;La aorta es una
+3;Arteria más grande del cuerpo;Aorta;Cinco letras
+3;Parte del ojo por donde entra la luz;Pupila;Se agranda en la oscuridad
+3;Cantidad de cromosomas de una célula humana;Cuarenta y seis|46;Son 23 pares
+3;Cantidad de dientes de un adulto con muelas del juicio;Treinta y dos|32;Más de treinta
+3;Mineral más duro según la escala de Mohs;Diamante;Es carbono puro
+3;Mineral más blando según la escala de Mohs;Talco;Se usa en polvo para guaguas
+3;Roca volcánica que flota en el agua;Piedra pómez|Pómez|Pumita;Se usa para los talones
+@Naturaleza
+1;Animal que dicen que tiene siete vidas;Gato|El gato;Cae parado
+1;Animal que tiene trompa y grandes orejas;Elefante;Dicen que no olvida
+1;Animal con rayas blancas y negras;Cebra;También es un paso peatonal
+1;Animal del desierto que tiene jorobas;Camello|Dromedario;Aguanta mucho sin agua
+1;Insecto que transmite el dengue y pica en verano;Mosquito|Zancudo;Zumba en la oreja de noche
+1;Animal lento que lleva su caparazón;Tortuga;Le ganó a la liebre
+2;Ave de rapiña considerada el animal más rápido del mundo en picada;Halcón peregrino|Halcón;El del Milenio es de Star Wars
+2;Pez carnívoro de los ríos amazónicos con dientes afilados;Piraña;Ataca en cardumen
+2;Pez gigante con aletas que protagoniza una película de Spielberg;Tiburón;Tiene varias filas de dientes
+2;Mamífero marino muy inteligente que salta y silba;Delfín;Flipper era uno
+2;Mamífero que pone huevos y tiene pico de pato;Ornitorrinco;Vive en Australia
+2;Oso blanco y negro que come bambú;Panda|Oso panda;Vive en China
+2;Oso que vive en el Ártico;Polar|Oso polar;Es blanco
+2;Animal que duerme veinte horas y come eucalipto;Koala;Es australiano
+2;Animal africano carroñero que parece reírse;Hiena;Aparece en El rey león
+2;Insecto que da la seda;Gusano de seda|Gusano;Vive en la morera
+2;Insecto que se come la madera;Termita|Termitas;Arruina las casas
+2;Insecto que se alumbra en la noche;Luciérnaga;Tiene luz propia
+2;Transformación de la oruga en mariposa;Metamorfosis;Kafka escribió un libro con ese nombre
+2;Etapa en que la oruga está encerrada antes de ser mariposa;Crisálida|Capullo|Pupa;Es una etapa de reposo
+2;Ave que habla e imita voces;Loro|Papagayo;Los piratas llevan uno al hombro
+2;Ave chilena de cresta que grita en los potreros;Queltehue|Treile;Avisa cuando viene alguien
+2;Ave de patas largas que dicen que trae a las guaguas;Cigüeña;Viene de París, según el cuento
+2;Ave que martilla los troncos;Pájaro carpintero|Carpintero;En Chile hay uno negro de cabeza roja
+2;Ave nocturna de Harry Potter llamada Hedwig;Lechuza|Búho;Reparte cartas
+2;Molusco que produce perlas;Ostra|Ostras;También se come cruda
+2;Molusco chileno muy apreciado que se vedó por años;Loco;También es demente
+2;Marisco de puntas largas y lenguas anaranjadas;Erizo|Erizo de mar;También hay uno terrestre
+2;Araña venenosa que vive detrás de los cuadros en Chile;Araña de rincón|De rincón;Le teme a la araña tigre
+2;Zorro pequeño de Chiloé que lleva el nombre de un naturalista;Zorro de Darwin|Darwin;El de El origen de las especies
+2;Flor que sigue al sol;Girasol|Maravilla;Van Gogh la pintó
+2;Flor que tiene espinas y se regala en San Valentín;Rosa;También es un color
+2;Flor morada que perfuma los cajones;Lavanda;Atrae a las abejas
+2;Planta del desierto que tiene espinas;Cactus|Cacto;Casi no necesita agua
+2;Árbol del que se saca el aceite más usado en ensaladas mediterráneas;Olivo;Da aceitunas
+2;Árbol que da bellotas;Roble|Encina;También es sinónimo de fuerte
+3;Árbol chileno de flores muy rojas, también llamado ciruelillo;Notro;Tiene cinco letras
+2;Árbol introducido que se usa para hacer papel en Chile, junto al pino;Eucalipto;Su hoja se usa para la tos
+2;Palmera chilena cuya savia da miel;Palma chilena|Palma;Está en el Parque La Campana
+2;Hongo comestible que en Chile viene en tarro;Champiñón|Champiñones;También hay ostra y portobello
+2;Animales que comen carne;Carnívoros|Carnívoro;Como el león
+2;Animales que comen plantas;Herbívoros|Herbívoro;Como la vaca
+2;Animales que comen de todo;Omnívoros|Omnívoro;Como nosotros
+3;Animales que no tienen columna vertebral;Invertebrados|Invertebrado;Como el pulpo
+3;Animales de sangre fría que viven en agua y tierra, como la rana;Anfibios|Anfibio;También hay vehículos así
+3;Sueño largo de los osos en invierno;Hibernación;Empieza con H
+3;Viaje de las aves cuando cambia la estación;Migración;También la hacen las personas
+3;Gato montés del altiplano, el felino más amenazado de América;Gato andino|Andino;Vive en los Andes
+3;Ranita del sur de Chile que incuba sus crías en la boca;Ranita de Darwin|Rana de Darwin;Lleva el nombre de un naturalista
+@Cocina
+1;Se le echa al café para endulzarlo;Azúcar;En Chile viene de la remolacha
+1;Lo que sale de la vaca y se toma al desayuno;Leche;Es blanca
+1;Se fríen y van con el bistec a lo pobre;Papas fritas|Papas;También van con el completo
+1;Pan con vienesa, tomate, palta y mayonesa;Completo|Italiano;Lo dan en las fuentes de soda
+1;Salsa blanca hecha con huevo y aceite;Mayonesa|Mayo;Los chilenos se la echamos a todo
+1;Fruta morada o verde con que se hace el vino;Uva|Uvas;Se comen doce en Año Nuevo
+2;Marisco que se come a la parmesana;Machas|Macha;Se gratinan con queso
+2;Sopa chilena con carne, papa, zapallo y choclo;Cazuela;Puede ser de ave o de vacuno
+2;Porotos con choclo y albahaca típicos del verano chileno, se llaman porotos...;Granados|Porotos granados;Rima con helados
+2;La sémola con leche chilena se sirve con salsa de vino...;Tinto|Vino tinto;No es blanco
+2;Dulce de leche en Chile;Manjar;En Argentina se llama distinto
+2;Torta chilena de hojas delgadas con manjar;Torta de mil hojas|Mil hojas|Milhojas;Tiene un número en el nombre
+2;Galleta rellena de manjar y bañada en chocolate;Alfajor|Alfajores;También la comen en Argentina
+2;Ciudad de la Región de Valparaíso famosa por sus dulces y sus tejidos;La Ligua|Ligua;Los venden en la carretera con delantal blanco
+2;Aliño mapuche de ají ahumado;Merkén|Merquén|Merken;Cacho de cabra molido
+2;Carne seca y salada;Charqui;De ahí viene charquicán
+2;Marisco negro que se come a la ostra o al vapor en el sur;Chorito|Choritos|Mejillón|Cholga|Choro;Tiene concha negra y vive pegado a las rocas
+2;Pescado más popular de la fritanga chilena;Merluza|Reineta;Se come frita en las caletas
+2;Sándwich de la fuente de soda con carne, porotos verdes, tomate y ají;Chacarero;Viene de la chacra
+2;Sándwich de jamón y queso caliente en Chile;Barros Jarpa;Lleva el apellido de un ministro
+2;Carne con cebolla frita, huevos y papas fritas es un bistec a lo...;Pobre;No es a lo rico
+2;Asado de campo que se hace con un cordero abierto en una cruz;Cordero al palo|Al palo;Se ensarta en un fierro
+2;Bebida de uva fermentada dulce de Fiestas Patrias;Chicha;Se toma en cacho
+2;Trago de pisco, limón y azúcar;Pisco sour;Se lo pelean Chile y Perú
+2;Mezcla de pisco con bebida cola;Piscola;Tiene su propio día en febrero
+2;Queso que lleva la pizza;Mozzarella|Mozarela;Se estira
+2;Queso azul francés de oveja;Roquefort;Tiene hongos
+2;Queso griego que va en ensalada;Feta;Cuatro letras
+2;Arroz italiano cremoso;Risotto|Risoto;Se revuelve sin parar
+2;Láminas de pasta con carne y salsa blanca;Lasaña|Lasagna;A Garfield le encanta
+2;Masa italiana rellena con forma de sobre;Raviol|Ravioles|Ravioli;Es prima del sorrentino
+2;Postre italiano con café y galletas de champaña;Tiramisú;Significa levántame
+2;Plato español de arroz con mariscos;Paella;Es de Valencia
+2;Sopa fría española de tomate;Gazpacho;Se toma en verano
+2;Plato mexicano de tortilla doblada con carne;Taco|Tacos;En Chile es un atochamiento
+2;Pasta de palta mexicana;Guacamole;Se come con nachos
+2;Plato peruano de carne salteada con cebolla y papas fritas;Lomo saltado;Va con arroz
+2;Crema peruana de pollo con ají amarillo;Ají de gallina;Lleva un ave en su nombre
+2;Pan francés con forma de media luna;Croissant;Se come al desayuno
+2;Tortilla fina francesa que se rellena dulce o salada;Crepe|Crepa|Panqueque|Crêpe;Es muy delgada
+2;Fiambre curado español de pata de cerdo;Jamón serrano|Serrano|Jamón;Viene de la sierra
+2;Hierba que lleva el mojito;Menta|Hierbabuena;Refresca el aliento
+2;Hierba que lleva la pizza margarita;Albahaca;También va en los porotos granados
+2;Especia en palitos que lleva el arroz con leche;Canela;Es la corteza de un árbol
+2;Raíz picante que acompaña el sushi;Jengibre;Se come en láminas rosadas
+2;Pasta verde y picante que acompaña el sushi;Wasabi;Hace llorar
+2;Salsa oscura japonesa y china;Soya|Soja|Salsa de soya;Es muy salada
+2;Semilla con la que se hacen las cabritas;Maíz|Maíz curagua|Curagua;Explota con el calor
+2;Fruto seco que rompe un cascanueces;Nuez|Nueces;Parece un cerebro
+2;Fruto del que se extrae el aceite de oliva;Aceituna;Va dentro de la empanada
+2;Clara de huevo batida con azúcar;Merengue;También es un baile dominicano
+2;Cocinar en agua a cien grados;Hervir|Cocer;El agua hace burbujas
+2;Cocinar en aceite muy caliente;Freír;Como las sopaipillas
+3;Vinagre oscuro y dulce de Módena;Balsámico|Aceto balsámico;Suena a bálsamo
+3;Hongo carísimo que buscan los perros bajo tierra;Trufa|Trufas;También es un bombón
+3;Huevas de esturión;Caviar;Es comida de lujo
+3;Hígado de pato o ganso en la cocina francesa;Foie gras|Foie;Se come como paté
+3;Vino espumoso de una región francesa;Champaña|Champagne|Champán;Se destapa en Año Nuevo
+3;Trago cubano de ron, menta y limón;Mojito;Lo tomaba Hemingway
+3;Repollo fermentado que acompaña al completo;Chucrut|Chucrú;Es alemán
+@Música, cine y TV
+1;Muñeca rubia de Mattel que tuvo su película en 2023;Barbie;Su novio es Ken
+1;Princesa que perdió un zapato de cristal;Cenicienta|La Cenicienta;Volvió a medianoche
+1;Princesa que durmió por comer una manzana;Blancanieves;Vivía con siete enanitos
+1;Reina de hielo de la película Frozen;Elsa;Su hermana es Ana
+1;León protagonista de El rey león;Simba;Su papá era Mufasa
+1;Superhéroe que viene de Kriptón;Superman;Es Clark Kent
+1;Ogro verde que vive en un pantano;Shrek;Su amigo es Burro
+1;Esponja que vive en una piña debajo del mar;Bob Esponja;Trabaja en el Crustáceo Cascarudo
+2;Mejor amigo de Bob Esponja, que es una estrella;Patricio|Patricio Estrella;Vive bajo una roca
+2;Papá de Bart, Lisa y Maggie;Homero|Homero Simpson|Homer;Trabaja en la planta nuclear
+2;Perro que resuelve misterios con Shaggy;Scooby-Doo|Scooby Doo|Scooby;Le gustan las galletas
+2;Gato que persigue al ratón Jerry;Tom;Nunca lo atrapa
+2;Conejo de los Looney Tunes que dice qué hay de nuevo, viejo;Bugs Bunny|Bugs;Come zanahoria
+2;Protagonista de Dragon Ball;Gokú|Goku|Son Gokú;Su técnica es el kamehameha
+2;Pokémon amarillo que acompaña a Ash;Pikachu;Tira rayos
+2;Caballeros del zodiaco: el protagonista de la armadura de Pegaso;Seiya;Protege a Atena
+2;Arqueólogo del cine que usa sombrero y látigo;Indiana Jones;Le teme a las serpientes
+2;Agente 007;James Bond|Bond;Agitado, no revuelto
+2;Boxeador interpretado por Sylvester Stallone;Rocky|Rocky Balboa;Sube corriendo una escalera
+2;Actor de Terminator;Arnold Schwarzenegger|Schwarzenegger;Fue gobernador de California
+2;Actor que es Jack Sparrow;Johnny Depp|Depp;También fue Willy Wonka
+2;Actriz de Mujer bonita;Julia Roberts;Su sonrisa es famosa
+2;Película de los seres azules de Pandora;Avatar;La dirigió James Cameron
+2;Premio de cine más famoso, con forma de estatuilla;Óscar|Oscar;Lo entrega Hollywood
+2;Premio más importante de la música en Estados Unidos;Grammy|Grammys;Tiene forma de gramófono
+2;Serie de unos ladrones con máscaras de Dalí;La casa de papel|Casa de papel;El líder es el Profesor
+2;Serie de seis amigos en Nueva York;Friends;Se juntaban en Central Perk
+2;Profesor de química que cocina droga en Breaking Bad;Walter White|Heisenberg;Su socio es Jesse
+2;Cantante canadiense de Baby;Justin Bieber|Bieber;Se hizo famoso en YouTube
+2;Cantante española de Malamente;Rosalía;También canta con flamenco
+2;Puertorriqueño conocido como El conejo malo;Bad Bunny;Está en inglés
+2;Colombiano que canta La camisa negra;Juanes;Su apellido es Aristizábal
+2;Mexicano que cantaba Querida y Amor eterno;Juan Gabriel;Le decían el Divo de Juárez
+2;Reina de la salsa que gritaba azúcar;Celia Cruz;Era cubana
+2;Dominicano de Ojalá que llueva café;Juan Luis Guerra;Canta con 4.40
+2;Grupo español que canta Hijo de la luna;Mecano;También es un juego de piezas metálicas
+2;Argentino que canta Color esperanza;Diego Torres;Su mamá fue Lolita
+2;Banda viñamarina que canta Mira niñita;Los Jaivas|Jaivas;Su nombre suena a crustáceo
+2;Chilena que cantó Run run se fue pa'l norte;Violeta Parra;Tenía muchos hermanos artistas
+2;Rapera francochilena de Antipatriarca;Ana Tijoux|Anita Tijoux|Tijoux;Estuvo en Makiza
+2;Cantante chilena de Muérdete la lengua;Francisca Valenzuela;Nació en San Francisco
+2;Banda chilena liderada por Álvaro Henríquez;Los Tres;Es un número
+2;Humorista chileno que hacía de Che Copete;Ernesto Belloni|Belloni;Su personaje era argentino
+2;Humorista chileno Coco...;Legrand;Su apellido suena francés
+2;Banda de Bono;U2;Son una letra y un número
+2;Banda de Mick Jagger;The Rolling Stones|Los Rolling Stones|Rolling Stones;Su logo es una lengua
+2;Banda sueca de Mamma Mia;ABBA;Es un palíndromo
+2;Jamaicano de No woman, no cry;Bob Marley|Marley;Rey del reggae
+2;Cantante estadounidense conocida como la Reina del Pop;Madonna;Canta La isla bonita
+2;Cantante de Thriller;Michael Jackson;Usaba un guante blanco
+2;Cantante británica de Rolling in the Deep;Adele;Cinco letras
+2;Instrumento de teclas blancas y negras;Piano;Tiene 88 teclas
+2;Instrumento típico del tango;Bandoneón;Parece un acordeón
+2;Instrumento de viento escocés que se toca con falda;Gaita;Tiene una bolsa de aire
+2;Instrumento andino de cañas de distinto largo;Zampoña|Siku;Lo toca Illapu
+2;Baile brasileño del carnaval;Samba;Se baila en Río
+2;Baile argentino de la nostalgia;Tango;Gardel lo cantaba
+2;Ritmo jamaicano de Bob Marley;Reggae;Empieza con R
+3;Cantante de tango nacido, según él, en Buenos Aires a los dos años y medio;Carlos Gardel|Gardel;Murió en Medellín
+3;Voz más aguda de un hombre en la ópera, después del contratenor;Tenor;Pavarotti era uno
+3;Voz más grave de un hombre;Bajo;También es un instrumento
+3;Voz más aguda de mujer en la ópera;Soprano;Hay una serie de mafiosos con ese apellido
+3;Tenor italiano corpulento de los Tres Tenores;Luciano Pavarotti|Pavarotti;Llevaba un pañuelo blanco
+3;Director de El padrino;Francis Ford Coppola|Coppola;Tiene una hija directora
+3;Director de Pulp Fiction;Quentin Tarantino|Tarantino;También hizo Kill Bill
+3;Director chileno de No y Jackie;Pablo Larraín|Larraín;Su apellido es de origen vasco
+3;Director chileno de Gloria;Sebastián Lelio|Lelio;También hizo Una mujer fantástica
+3;Director mexicano de Roma;Alfonso Cuarón|Cuarón;También hizo Gravedad
+3;Director mexicano de El laberinto del fauno;Guillermo del Toro|Del Toro;Le gustan los monstruos
+3;Compositor polaco de nocturnos para piano;Frédéric Chopin|Chopin;Su corazón está en Varsovia
+3;Compositor ruso de El lago de los cisnes;Piotr Chaikovski|Chaikovski|Tchaikovsky|Tchaikovski;También hizo El cascanueces
+3;Compositor alemán de los Conciertos de Brandeburgo;Johann Sebastian Bach|Bach;Tuvo veinte hijos
+3;Compositor italiano de La Traviata;Giuseppe Verdi|Verdi;Su nombre en español sería José Verde
+3;Compositor francés del Bolero;Maurice Ravel|Ravel;Una melodía que se repite
+@Libros y arte
+1;Niña que cae por el agujero de un conejo a un país de maravillas;Alicia;Tomó té con un sombrerero
+1;Niño que vive en el país de Nunca Jamás;Peter Pan;Su hada es Campanita
+1;Niña de capa roja que visita a su abuelita;Caperucita Roja|Caperucita|La Caperucita Roja;La esperaba el lobo
+2;Autor de La vuelta al mundo en ochenta días;Julio Verne|Verne;También escribió Viaje al centro de la Tierra
+2;Autora de Harry Potter;J. K. Rowling|Rowling|JK Rowling;Es británica
+2;Autora de El asesinato en el Orient Express;Agatha Christie|Christie;Creó a Hércules Poirot
+2;Autor de El señor de los anillos;Tolkien|J. R. R. Tolkien;También escribió El hobbit
+2;Autor de Los miserables;Victor Hugo;También escribió sobre el jorobado de Notre Dame
+2;Autor de La metamorfosis;Franz Kafka|Kafka;Nació en Praga
+2;Autor de El viejo y el mar;Ernest Hemingway|Hemingway;Vivió en Cuba
+2;Autor de Rayuela;Julio Cortázar|Cortázar;Era argentino
+2;Autor de El Aleph;Jorge Luis Borges|Borges;Quedó ciego
+2;Autor peruano de La ciudad y los perros;Mario Vargas Llosa|Vargas Llosa;Ganó el Nobel en 2010
+2;Autor de La Divina Comedia;Dante Alighieri|Dante;Recorrió el infierno con Virgilio
+2;Autor de La Ilíada y La Odisea;Homero;Se llama igual que un personaje amarillo
+2;Autor de Hamlet y Macbeth;William Shakespeare|Shakespeare;Era inglés
+2;Autor de Drácula;Bram Stoker|Stoker;Era irlandés
+2;Autora de Frankenstein;Mary Shelley|Shelley;Lo escribió muy joven
+2;Autor de El patito feo y La sirenita;Hans Christian Andersen|Andersen;Era danés
+2;Hermanos que recopilaron Hansel y Gretel;Grimm|Hermanos Grimm|Los hermanos Grimm;Eran alemanes
+2;Escritor griego de fábulas como La liebre y la tortuga;Esopo;Rima con copo
+2;Escritor chileno de Un viejo que leía novelas de amor;Luis Sepúlveda|Sepúlveda;También escribió sobre una gaviota y un gato
+2;Escritora chilena de Papelucho;Marcela Paz;Se apellida como lo contrario de guerra
+2;Autor chileno de Palomita blanca;Enrique Lafourcade|Lafourcade;Su apellido es francés
+2;Autor de El cartero de Neruda;Antonio Skármeta|Skármeta;Nació en Antofagasta
+2;Caballo de Don Quijote;Rocinante;Era muy flaco
+2;Escudero de Don Quijote;Sancho Panza|Sancho;Montaba un burro
+2;Amada de Don Quijote;Dulcinea|Dulcinea del Toboso;Era del Toboso
+2;Capitán que persigue a Moby Dick;Ahab|Acab;Le faltaba una pierna
+2;Color de la ballena Moby Dick;Blanco|Blanca;Como la nieve
+2;Escultor del David;Miguel Ángel;También pintó una capilla
+2;Escultor francés de El pensador;Auguste Rodin|Rodin|Augusto Rodin;También hizo El beso
+2;Pintor francés de los nenúfares;Claude Monet|Monet;Era impresionista
+2;Pintor de La última cena, en Milán;Leonardo da Vinci|Da Vinci|Leonardo;También era inventor
+2;Pintor colombiano de figuras gordas;Fernando Botero|Botero;Era de Medellín
+2;Pintor mexicano de murales, esposo de Frida;Diego Rivera|Rivera;Le decían el sapo
+2;Pintor español de Las meninas;Diego Velázquez|Velázquez;Trabajó para Felipe IV
+2;Pintor español de La maja desnuda;Francisco de Goya|Goya;Hay unos premios de cine con su nombre
+2;Artista de las latas de sopa Campbell;Andy Warhol|Warhol;Padre del pop art
+2;Arquitecto de la Sagrada Familia;Antoni Gaudí|Gaudí|Antonio Gaudí;Era catalán
+2;Obra de teatro chilena de Roberto Parra sobre un amor en el puerto de San Antonio;La Negra Ester|Negra Ester;La montó Andrés Pérez
+2;Arte japonés de doblar papel;Origami;Se hacen grullas
+2;Arte de escribir con letra hermosa;Caligrafía;Había un cuaderno para practicarla
+2;Dibujo hecho con pedacitos de piedra o vidrio;Mosaico;Los romanos los ponían en el piso
+2;Pintura hecha con agua y pigmentos en papel;Acuarela;Es transparente
+2;Poema de catorce versos;Soneto;Neruda escribió cien de amor
+2;Historia corta con animales que deja una moraleja;Fábula;La liebre y la tortuga es una
+2;Historia de la vida de alguien escrita por él mismo;Autobiografía;Empieza con auto
+2;Historia fantástica de dioses griegos;Mito|Mitología;Cuatro letras
+3;Dios griego del rayo, rey del Olimpo;Zeus;Los romanos lo llamaban Júpiter
+3;Dios griego del mar;Poseidón;Los romanos lo llamaban Neptuno
+3;Diosa griega de la sabiduría;Atenea|Atena;Una capital lleva su nombre
+3;Diosa griega del amor;Afrodita;Los romanos la llamaban Venus
+3;Dios romano del amor, con arco y flechas;Cupido;Trabaja en San Valentín
+3;Héroe griego que tenía un talón débil;Aquiles;Peleó en Troya
+3;Héroe griego que tardó diez años en volver a Ítaca;Ulises|Odiseo;Protagonista de La Odisea
+3;Monstruo con cabeza de toro del laberinto;Minotauro;Lo mató Teseo
+3;Mujer con serpientes en la cabeza;Medusa;Convertía en piedra
+3;Héroe de los doce trabajos;Hércules|Heracles;Era muy fuerte
+3;Autor de la novela 1984;George Orwell|Orwell;También escribió Rebelión en la granja
+3;Autor chileno de Casa de campo y El obsceno pájaro de la noche;José Donoso|Donoso;También escribió Coronación
+3;Autor ruso de Guerra y paz;León Tolstói|Tolstói|Tolstoi;Su nombre es un felino
+3;Poeta español del Romancero gitano;Federico García Lorca|García Lorca|Lorca;Era granadino
+3;Pintor austriaco de El beso cubierto de dorado;Gustav Klimt|Klimt;Cinco letras
+@Deportes
+1;Deporte que se practica en una piscina;Natación;Hay estilo mariposa
+1;Deporte en que se encesta en un aro;Básquetbol|Basquetbol|Baloncesto|Básquet;Lo jugaba Michael Jordan
+1;Tarjeta con la que expulsan a un jugador;Roja|Tarjeta roja;Es del color del tomate
+1;Tarjeta de advertencia en el fútbol;Amarilla|Tarjeta amarilla;Es del color del plátano
+1;Le dicen así a la selección chilena de fútbol;La Roja|Roja;Es un color
+2;Deporte sobre una tabla en las olas;Surf|Surfing;Pichilemu es la capital chilena de esto
+2;Capital chilena del surf;Pichilemu;Está en la Región de O'Higgins
+2;Deporte que se juega con un palo y dieciocho hoyos;Golf;Joaquín Niemann lo juega
+2;Golfista chileno nacido en 1998;Joaquín Niemann|Niemann;Le dicen Joaco
+2;Deporte de Mike Tyson;Boxeo|Box;Se pelea en un ring
+2;Boxeador chileno conocido como Martín...;Vargas|Martín Vargas;Era de Osorno
+2;Deporte japonés de luchadores muy pesados;Sumo;Usan un taparrabos
+2;Arte marcial brasileño que parece baile;Capoeira;Se toca berimbau
+2;Arte marcial coreano que es deporte olímpico;Taekwondo;Se usan muchas patadas
+2;Arte marcial japonés olímpico en que se proyecta al rival;Judo|Yudo;Hay cinturones de colores
+2;Deporte con espada, florete o sable;Esgrima;Se dice touché
+2;Deporte en que se levanta la barra más pesada;Halterofilia|Pesas|Levantamiento de pesas;María Fernanda Valdés lo practica
+2;Deporte con patines y un disco sobre hielo;Hockey|Hockey sobre hielo;Es pasión en Canadá
+2;Deporte con pelota ovalada en que se hace un try;Rugby;Los Cóndores son la selección
+2;Apodo de la selección chilena de rugby;Los Cóndores|Cóndores;Es un ave nacional
+2;Prueba de atletismo en que se pasa un testimonio;Relevo|Posta|Relevos;Corren cuatro
+2;Prueba combinada de natación, ciclismo y trote;Triatlón;Empieza con tri
+2;Prueba de atletismo de diez pruebas;Decatlón;Empieza con deca
+2;Lugar donde se corren los caballos en Viña del Mar;Sporting|Valparaíso Sporting;Ahí se corre el Derby
+2;Carrera de autos y motos que pasó por el desierto de Atacama;Dakar|Rally Dakar;Nació en África
+2;Motociclista chileno Carlo que corría el Dakar;De Gavardo|Carlo de Gavardo;Le decían el Cóndor de Huelquén
+2;Piloto chileno de quads que ganó el Dakar;Ignacio Casale|Casale;Le dicen el Perro
+2;Piloto alemán de Fórmula 1 siete veces campeón;Michael Schumacher|Schumacher;Corría en Ferrari
+2;Piloto brasileño que murió en Imola en 1994;Ayrton Senna|Senna;Usaba casco amarillo
+2;Tenista español que ganó catorce Roland Garros;Rafael Nadal|Nadal;Es de Mallorca
+2;Tenista suizo que ganó veinte Grand Slam;Roger Federer|Federer;Se retiró en 2022
+2;Tenista serbio con más Grand Slam;Novak Djokovic|Djokovic|Nole;Imita a otros tenistas
+2;Tenista chileno Alejandro que llegó a semifinales del Masters de Roma en 2024;Tabilo|Alejandro Tabilo;Nació en Toronto
+2;Superficie de Wimbledon;Pasto|Césped|Hierba;Es verde
+2;Superficie de Roland Garros;Arcilla|Tierra batida;Es naranja
+2;Capital donde se juega Roland Garros;París;Tiene una torre
+2;Futbolista brasileño ganador de tres mundiales;Pelé;Le decían O Rei
+2;Futbolista portugués que celebra diciendo siuuu;Cristiano Ronaldo|Cristiano|Ronaldo;Usa el siete
+2;Futbolista chileno conocido como Pitbull;Gary Medel|Medel;Le dicen así por su garra
+2;Futbolista chileno Mago del Palmeiras y Colo-Colo;Jorge Valdivia|Valdivia;Tiene apellido de ciudad
+2;Futbolista chileno que brilló en Colo-Colo con el número 14 y se fue al Villarreal;Matías Fernández;Fue Rey de América en 2006
+2;Entrenador argentino que clasificó a Chile a Sudáfrica 2010;Marcelo Bielsa|Bielsa;Le dicen el Loco
+2;Entrenador que ganó la Copa América 2015 con Chile;Jorge Sampaoli|Sampaoli;Es argentino y tatuado
+2;Entrenador chileno que dirigió al Real Madrid y al Manchester City;Manuel Pellegrini|Pellegrini;Le dicen el Ingeniero
+2;País organizador del Mundial de 2014;Brasil;Perdió siete a uno
+2;País que ganó el Mundial de 2022;Argentina;El capitán era Messi
+2;País organizador del Mundial de 2022;Qatar|Catar;Se jugó en noviembre
+2;País organizador del Mundial de 2018;Rusia;La final fue en Moscú
+2;Estadio principal de Chile, en Ñuñoa;Estadio Nacional|Nacional;Lleva el nombre de Julio Martínez Prádanos
+2;Estadio de Colo-Colo;Monumental|Estadio Monumental;Está en Macul
+2;Color de la camiseta de Universidad de Chile;Azul;Como el cielo
+2;Apodo de Universidad Católica en el fútbol;Cruzados|Los cruzados;Llevan una franja
+2;Club chileno fundado por la colonia palestina;Palestino;Juega en La Cisterna
+2;Club chileno fundado por la colonia española;Unión Española;Juega en Independencia
+2;Cantidad de minutos de un partido de fútbol sin alargue;Noventa|90;Dos tiempos de 45
+2;Cantidad de puntos que vale un gol de campo desde lejos en básquetbol;Tres|3;Es un triple
+2;Nadador estadounidense con veintitrés oros olímpicos;Michael Phelps|Phelps;Le decían el Tiburón de Baltimore
+2;Gimnasta rumana que sacó el primer diez perfecto;Nadia Comaneci|Comaneci;Fue en Montreal 1976
+2;Gimnasta estadounidense más laureada, conocida como Simone;Biles|Simone Biles;Vuela en el piso
+3;Ciudad de los primeros Juegos Olímpicos modernos, en 1896;Atenas;Está en Grecia
+3;Barón francés que revivió los Juegos Olímpicos;Pierre de Coubertin|Coubertin;Dijo que lo importante es competir
+3;Atleta estadounidense que ganó cuatro oros en Berlín 1936;Jesse Owens|Owens;Molestó a Hitler
+3;Primera medallista olímpica chilena, plata en jabalina en 1956;Marlene Ahrens|Ahrens;Compitió en Melbourne
+3;Jugada de ajedrez en que se mueven rey y torre a la vez;Enroque;Protege al rey
+3;Pieza de ajedrez que salta en forma de L;Caballo;También está en el hipódromo
+3;Pieza más poderosa del ajedrez;Reina|Dama;Va al lado del rey
+3;Final de una partida de ajedrez;Jaque mate|Mate;También es una infusión
+@Dichos y refranes
+1;Del dicho al hecho hay mucho...;Trecho;Rima con hecho
+1;Quien mal anda, mal...;Acaba;Del verbo acabar
+1;El que busca...;Encuentra|Halla;Del verbo encontrar
+1;Ojo por ojo, diente por...;Diente;Está en la boca
+1;Hoy por ti, mañana por...;Mí;Yo mismo
+2;Más vale prevenir que...;Curar|Lamentar;Lo hace el médico
+2;Barriga llena, corazón...;Contento;Feliz
+2;No todo lo que brilla es...;Oro;Medalla del primer lugar
+2;De tal palo, tal...;Astilla;Se te clava en el dedo
+2;En boca cerrada no entran...;Moscas;Son insectos
+2;Matar dos pájaros de un...;Tiro;Lo hace una escopeta
+2;Mucho ruido y pocas...;Nueces;Son frutos secos
+2;Al pan, pan, y al vino...;Vino;Hay tinto y blanco
+2;Quien siembra vientos recoge...;Tempestades;Son tormentas
+2;El que calla...;Otorga;Del verbo otorgar
+2;El que se fue a Sevilla perdió su...;Silla;Sirve para sentarse
+2;Una golondrina no hace...;Verano;Es la estación del calor
+2;Quien a buen árbol se arrima, buena sombra lo...;Cobija;También es una frazada en otros países
+2;A la tercera va la...;Vencida;Del verbo vencer
+2;Más vale solo que mal...;Acompañado;Con alguien
+2;Cada oveja con su...;Pareja;Son dos
+2;El hábito no hace al...;Monje;Vive en un monasterio
+2;Dios los cría y ellos se...;Juntan;Del verbo juntar
+2;En tierra de ciegos, el tuerto es...;Rey;Usa corona
+2;Pueblo chico, infierno...;Grande;Lo contrario de chico
+2;Donde hubo fuego, cenizas...;Quedan;Del verbo quedar
+2;Tanto va el cántaro al agua que al fin se...;Rompe;Del verbo romper
+2;Guagua que no llora no...;Mama;Lo que hace para alimentarse
+2;No hay peor ciego que el que no quiere...;Ver;Lo haces con los ojos
+2;No dejes para mañana lo que puedes hacer...;Hoy;Es el día actual
+2;Árbol que nace torcido, nunca su tronco...;Endereza;Lo pone derecho
+2;El que tiene tienda, que la...;Atienda;Del verbo atender
+2;Las cuentas claras conservan la...;Amistad;La tienes con tus amigos
+2;Candil de la calle, oscuridad de su...;Casa;Es el hogar
+2;Más perdido que el teniente...;Bello;Se perdió en un globo
+2;Estar entre la espada y la...;Pared;Sostiene el techo
+2;Tirar la casa por la...;Ventana;Tiene vidrio
+2;Dar en el...;Clavo|Blanco;Se golpea con el martillo
+2;Buscarle la quinta pata al...;Gato;Tiene solo cuatro
+2;Costar un ojo de la...;Cara;Es muy caro
+2;Ahogarse en un vaso de...;Agua;H2O
+2;Llorar sobre la leche...;Derramada;Se cayó
+2;No tener pelos en la...;Lengua;Está en la boca
+2;Poner las cartas sobre la...;Mesa;Ahí almuerzas
+2;Quedarse con los crespos...;Hechos;Del verbo hacer
+@Chilenismos
+1;Así le decimos en Chile a un amigo cercano;Compadre|Socio|Yunta;También es el padrino de tu hijo
+1;En Chile, un niño es un...;Cabro|Cabrito;También es un animal
+1;En Chile, la mujer que es pareja se llama...;Polola;Femenino de pololo
+2;En Chile, una mentira pequeña o cuento es una...;Chiva;Es una cabra joven
+2;En Chile, una broma es una...;Talla;También es la medida de la ropa
+2;En Chile, alguien tacaño es...;Apretado|Coñete;Como zapato chico
+2;En Chile, la policía uniformada se llama popularmente...;Pacos|Paco;Es también un nombre
+2;En Chile, un ladrón de la calle es un...;Lanza;También la usa un caballero medieval
+2;En Chile, el dinero se llama popularmente...;Plata|Lucas;También es un metal
+2;En Chile, un millón de pesos es un...;Palo;También es un trozo de madera
+2;En Chile, algo muy bueno es...;Bacán;También se usa en Perú
+2;En Chile, faltar a clases sin permiso es hacer la...;Cimarra;También era un esclavo fugitivo
+2;En Chile, copiar en una prueba con un papelito es usar un...;Torpedo;También lo lanza un submarino
+2;En Chile, la ampolleta es lo que otros llaman...;Bombilla|Foco;Da luz
+2;En Chile, las palomitas de maíz se llaman...;Cabritas;Son también animales chicos
+2;En Chile, la gorra con visera es un...;Jockey|Yoqui;También monta caballos
+2;En Chile, el mercado de fruta en la calle es la...;Feria;Se pone una o dos veces por semana
+2;En Chile, dormir una siesta corta es echarse una...;Pestañada|Siesta;Viene de pestaña
+2;En Chile, comer mucho es darse un...;Atracón;Da dolor de guata
+2;En Chile, una fila de gente es una...;Cola;También es de perro
+2;En Chile, la cama para dos es una cama de dos...;Plazas;También hay de armas
+2;En Chile, la chaqueta de lana es un...;Chaleco|Chaleca;El de la policía es antibalas
+2;En Chile, las zapatillas de goma para la playa son...;Chalas|Hawaianas;Son sandalias
+2;En Chile, un calefactor a gas o parafina es una...;Estufa;Calienta el invierno
+2;En Chile, el queroseno se llama...;Parafina;Va en la estufa
+2;En Chile, un mirón que avisa es un...;Sapo;Croa en la laguna
+2;En Chile, la mochila o bolso pequeño que se cruza al cuerpo es un...;Banano;Como la fruta amarilla
+2;En Chile, el perro sin raza es un...;Quiltro;Viene del mapudungun
+2;En Chile, una persona muy elegante o de plata es un...;Cuico|Pituco;Vive en el barrio alto
+3;En Chile, una reunión de vecinos para ayudar a mover una casa, en Chiloé, es una...;Minga;Tiran la casa con bueyes
+@Libros y arte
+1;Carpintero que hizo a Pinocho;Geppetto|Gepeto;Se lo tragó un animal marino
+2;Animal que le enseña al principito lo que es domesticar;Zorro|El zorro;Dice que lo esencial es invisible a los ojos
+2;Poema japonés de tres versos;Haiku;Es muy breve
+@Deportes
+3;Autor del gol que le dio a Chile el tercer lugar en el Mundial de 1962;Eladio Rojas|Rojas;Su apellido es un color en plural
+2;Distancia en metros del punto penal al arco;Once|11;Igual que la comida de la tarde
+2;Tenista chileno nieto de Jaime Fillol;Nicolás Jarry|Jarry;Mide casi dos metros
+2;Lanzadora chilena de la bala apellidada...;Duco;Se llama Natalia
+@Dichos y refranes
+2;Loro viejo no aprende a...;Hablar;Lo haces con la boca
+2;Caras vemos, corazones no...;Sabemos;Del verbo saber
+2;El que nada debe, nada...;Teme;Tiene miedo
+2;Estar más feliz que perro con dos...;Colas;Las mueve cuando está contento
+2;Pasar la noche en vela es pasarla sin...;Dormir;Se hace en la cama
+2;Al que le quepa el sayo, que se lo...;Ponga;Del verbo poner
+2;Genio y figura hasta la...;Sepultura;Está en el cementerio
+@Chilenismos
+1;Alguien que bebió demasiado, en Chile anda...;Curado;También se cura el queso
+2;Persona que avisa o cuenta todo, en Chile es un...;Sapo;Croa en la laguna
+2;Viajar gratis pidiendo que te lleven en la carretera, en Chile, es hacer...;Dedo;Tienes diez en las manos
+2;Pasar vergüenza en Chile es pasar una...;Plancha;También sirve para la ropa
+2;Un cacho en Chile es un...;Problema;Hay que resolverlo

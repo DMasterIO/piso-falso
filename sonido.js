@@ -5,10 +5,10 @@ window.crearSonido=function(aj,alHablar){
 let ac=null,bus={},falla=false,detenido=false;
 const G=window.GUION||{},mapa=new Map();
 for(const [arch,[ks,ls]] of Object.entries(window.VOZ||{})){let o=0;ks.forEach((k,i)=>{mapa.set(k,[arch,o,ls[i]]);o+=ls[i];});}
-const NIVEL={"0":0,"1":.3,"2":.6};
+const pct=(v,d)=>{v=+v;return v>=0?v/100:d;}; // 0 a 100
 function inicia(){ // llamar desde un toque
  if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}
-  for(const n of["mus","voz","fx"]){bus[n]=ac.createGain();bus[n].connect(ac.destination);}bus.mus.gain.value=0;}
+  for(const n of["mus","voz","fx"]){bus[n]=ac.createGain();bus[n].connect(ac.destination);}bus.mus.gain.value=0;bus.voz.gain.value=pct(aj().volvoz,1);}
  if(ac.state==="suspended"&&!detenido)ac.resume().catch(()=>{});
  return ac;}
 
@@ -23,12 +23,12 @@ function archivo(a){if(!archivos.has(a))archivos.set(a,baja(a).then(b=>b?deco(b.
 /* musica */
 const LARGO={sala:20,duelo:120/7,final:160/11};
 let suena=null,quiero=null,hablando=false,oyendo=false;
-const volumen=()=>(NIVEL[aj().musica]||0)*(hablando?.38:oyendo?.3:1);
+const volumen=()=>pct(aj().musica,.5)*.6*(hablando?.38:oyendo?.3:1);
 function ajusta(t){if(ac)bus.mus.gain.setTargetAtTime(volumen(),ac.currentTime,t||.15);}
 function apaga(s,t){if(!s)return;s.g.gain.setTargetAtTime(0,ac.currentTime,t/3);try{s.n.stop(ac.currentTime+t*2);}catch(e){}}
 async function musica(n){
  if(quiero===n)return;quiero=n;if(!inicia())return;
- if(!n||!NIVEL[aj().musica]){apaga(suena,.5);suena=null;return;}
+ if(!n||!pct(aj().musica,.5)){apaga(suena,.5);suena=null;return;}
  const b=await archivo("m_"+n);if(quiero!==n||!b)return;
  apaga(suena,.7);const s=ac.createBufferSource(),g=ac.createGain(),T=LARGO[n];
  s.buffer=b;s.loop=true;s.loopStart=T*.4;s.loopEnd=T*1.4;s.connect(g);g.connect(bus.mus);
@@ -72,7 +72,7 @@ function narra(segs){
   if(m==="grabada")return void graba();
   // voz del equipo
   const s=sint(),txt=segs.map(x=>x.t).join(" ").replace(/[«»]/g,"").replace(/\.\.\.(?=\s*$)/,",");let empezo=false,corre=0;
-  utt=new SpeechSynthesisUtterance(txt);const v=vozEquipo();utt.voice=v;utt.lang=v.lang;utt.rate=1.06;utt.pitch=1;
+  utt=new SpeechSynthesisUtterance(txt);const v=vozEquipo();utt.voice=v;utt.lang=v.lang;utt.rate=1.06;utt.pitch=1;utt.volume=pct(aj().volvoz,1);
   utt.onstart=()=>{empezo=true;};utt.onend=()=>fin(true);
   const cae=()=>{if(listo)return;falla=true;utt.onend=utt.onerror=null;try{s.cancel();}catch(e){}utt=null;clearInterval(vig);graba();};
   utt.onerror=()=>{empezo?fin(false):cae();};
@@ -84,5 +84,5 @@ function frase(k,n){const v=G[k];if(!v)return null;const i=Math.floor(Math.rando
 function pausar(b){detenido=b;try{if(ac){b?ac.suspend():ac.resume();}}catch(e){}try{const s=sint();if(s&&corta)b?s.pause():s.resume();}catch(e){}}
 return{escucha:b=>{oyendo=b;ajusta(.2);},inicia,musica,tension,cortina,tono,narra,callar,frase,pausar,modo,habla:()=>hablando,
  trae:k=>{const m=mapa.get(k);if(m&&modo()==="grabada")baja(m[0]);},
- cambio:()=>{const q=quiero;ajusta();if(q&&(!suena)!==!NIVEL[aj().musica]){quiero=null;musica(q);}}};
+ cambio:()=>{const q=quiero;ajusta();if(ac)bus.voz.gain.value=pct(aj().volvoz,1);if(q&&(!suena)!==!pct(aj().musica,.5)){quiero=null;musica(q);}}};
 };

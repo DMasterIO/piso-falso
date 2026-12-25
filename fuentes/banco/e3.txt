@@ -258,3 +258,328 @@ Croacia>1
 Japón>2
 Senegal>3
 Bélgica>1
+#¿Aguda, grave o esdrújula?|Aguda|Grave|Esdrújula
+Camión>1
+Árbol>2
+Pájaro>3
+Lápiz>2
+Teléfono>3
+Corazón>1
+Mesa>2
+Música>3
+Reloj>1
+Cárcel>2
+Sábado>3
+Pared>1
+#¿B larga, V corta o doble V?|B larga|V corta|Doble V
+Vaca>2
+Burro>1
+Kiwi>3
+Ventana>2
+Abuelo>1
+Web>3
+Nieve>2
+Caballo>1
+Sándwich>3
+Huevo>2
+Árbol>1
+Lluvia>2
+#¿Condorito, 31 minutos o Los Simpson?|Condorito|31 minutos|Los Simpson
+Yayita>1
+Tulio Triviño>2
+Homero>3
+Pelotillehue>1
+Juan Carlos Bodoque>2
+Springfield>3
+Don Chuma>1
+Policarpo Avendaño>2
+Moe>3
+Doña Tremebunda>1
+Juanín>2
+Señor Burns>3
+#¿Colo-Colo, la U o la Católica?|Colo-Colo|Universidad de Chile|Universidad Católica
+Los albos>1
+El chuncho>2
+Los cruzados>3
+Estadio Monumental>1
+Los azules>2
+San Carlos de Apoquindo>3
+Ganó la Copa Libertadores de 1991>1
+Ganó la Copa Sudamericana de 2011>2
+La franja en la camiseta>3
+El cacique>1
+El ballet azul>2
+David Arellano>1
+#¿Presente, pasado o futuro?|Presente|Pasado|Futuro
+Canto>1
+Comí>2
+Iré>3
+Tengo>1
+Hicimos>2
+Vendrán>3
+Sabes>1
+Fueron>2
+Podrás>3
+Quepo>1
+Anduve>2
+Pondremos>3
+#¿Mitología griega, chilota o nórdica?|Griega|Chilota|Nórdica
+Zeus>1
+El Caleuche>2
+Thor>3
+Poseidón>1
+La Pincoya>2
+Odín>3
+Medusa>1
+El Trauco>2
+Loki>3
+Hércules>1
+El Camahueto>2
+Las valquirias>3
+#¿Metal, gas o piedra preciosa?|Metal|Gas|Piedra preciosa
+Hierro>1
+Helio>2
+Rubí>3
+Cobre>1
+Oxígeno>2
+Esmeralda>3
+Aluminio>1
+Neón>2
+Zafiro>3
+Plomo>1
+Nitrógeno>2
+Diamante>3
+#¿Buenos Aires, Santiago o Lima?|Buenos Aires|Santiago|Lima
+El Obelisco>1
+El cerro San Cristóbal>2
+El barrio de Miraflores>3
+La Boca>1
+La Moneda>2
+El Callao queda al lado>3
+La Casa Rosada>1
+El Costanera Center>2
+La fundó Francisco Pizarro>3
+El río Mapocho>2
+Puerto Madero>1
+Barranco>3
+#¿Temperatura, peso o volumen?|Temperatura|Peso|Volumen
+Fahrenheit>1
+Kilo>2
+Litro>3
+Celsius>1
+Tonelada>2
+Galón>3
+Kelvin>1
+Gramo>2
+Mililitro>3
+Quintal>2
+Centímetro cúbico>3
+Libra>2
+#¿Shakespeare, Cervantes o Homero?|William Shakespeare|Miguel de Cervantes|Homero
+Hamlet>1
+Don Quijote>2
+La Odisea>3
+Macbeth>1
+Sancho Panza>2
+La Ilíada>3
+Otelo>1
+Rinconete y Cortadillo>2
+Penélope>3
+Romeo y Julieta>1
+Dulcinea>2
+El caballo de Troya>3
+#¿Uno, dos o tres?|Uno|Dos|Tres
+Ruedas de una bicicleta>2
+Lados de un triángulo>3
+Lunas de la Tierra>1
+Patas de una gallina>2
+Colores de un semáforo>3
+Narices de una persona>1
+Ruedas de un triciclo>3
+Riñones de una persona>2
+Estrellas de la bandera chilena>1
+Los Reyes Magos>3
+Años de un bienio>2
+Corazones de una persona>1
+#¿Pan, queso o vino?|Pan|Queso|Vino
+Hallulla>1
+Gouda>2
+Merlot>3
+Marraqueta>1
+Chanco>2
+Carménère>3
+Dobladita>1
+Parmesano>2
+Cabernet Sauvignon>3
+Amasado>1
+Camembert>2
+Syrah>3
+#¿Mar, río o lago?|Mar|Río|Lago
+Caribe>1
+Biobío>2
+Titicaca>3
+Báltico>1
+Amazonas>2
+Llanquihue>3
+Egeo>1
+Nilo>2
+Ranco>3
+Adriático>1
+Maule>2
+General Carrera>3
+#¿México, Cuba o Colombia?|México|Cuba|Colombia
+Los mariachis>1
+El Malecón de La Habana>2
+Cali>3
+El tequila>1
+Fidel Castro>2
+Gabriel García Márquez>3
+Frida Kahlo>1
+La isla más grande del Caribe>2
+Shakira>3
+Los tacos>1
+Celia Cruz>2
+La cumbia nació ahí>3
+#¿Sinónimo de grande, de pequeño o de rápido?|Grande|Pequeño|Rápido
+Enorme>1
+Diminuto>2
+Veloz>3
+Inmenso>1
+Minúsculo>2
+Raudo>3
+Gigantesco>1
+Chico>2
+Ligero>3
+Colosal>1
+Ínfimo>2
+Presto>3
+#¿Batman, Superman o Spider-Man?|Batman|Superman|Spider-Man
+Bruno Díaz>1
+Clark Kent>2
+Peter Parker>3
+Robin>1
+Luisa Lane>2
+Mary Jane>3
+El Guasón>1
+Lex Luthor>2
+El Duende Verde>3
+Alfred>1
+La kriptonita>2
+La tía May>3
+#¿Playa, cordillera o desierto? Turismo en Chile|Playa|Cordillera|Desierto
+Reñaca>1
+Farellones>2
+Valle de la Luna>3
+Bahía Inglesa>1
+Portillo>2
+Salar de Atacama>3
+Cavancha>1
+Valle Nevado>2
+Géiseres del Tatio>3
+Pichilemu>1
+La Parva>2
+Laguna Cejar>3
+#¿Verdura de hoja, de raíz o de vaina?|De hoja|De raíz|De vaina
+Lechuga>1
+Zanahoria>2
+Poroto verde>3
+Acelga>1
+Rabanito>2
+Arveja>3
+Espinaca>1
+Betarraga>2
+Haba>3
+Repollo>1
+Nabo>2
+Rúcula>1
+#¿Antes de Cristo, siglo pasado o este siglo?|Antes de Cristo|Siglo pasado|Este siglo
+Julio César>1
+Llegada del hombre a la Luna>2
+El primer iPhone>3
+Cleopatra>1
+Caída del Muro de Berlín>2
+El rescate de los 33 mineros>3
+Alejandro Magno>1
+Segunda Guerra Mundial>2
+Mundial de Sudáfrica>3
+Sócrates>1
+El Mundial de Chile>2
+La pandemia del covid>3
+#¿Estados Unidos, Inglaterra o Francia?|Estados Unidos|Inglaterra|Francia
+La Casa Blanca>1
+El Big Ben>2
+El Louvre>3
+Hollywood>1
+Los Beatles>2
+El champán>3
+La NASA>1
+El palacio de Buckingham>2
+Juana de Arco>3
+El Gran Cañón>1
+Sherlock Holmes>2
+Los Alpes y Chamonix>3
+#¿Azul, blanco o rojo?|Azul|Blanco|Rojo
+El cielo despejado>1
+La nieve>2
+La sangre>3
+Los pitufos>1
+La leche>2
+El tomate maduro>3
+El copihue más típico>3
+La camiseta de la U>1
+La sal>2
+El camión de bomberos en Chile>3
+La estrella de la bandera chilena>2
+Dory, la amiga de Nemo>1
+#¿Teatro, danza o pintura?|Teatro|Danza|Pintura
+Hamlet>1
+El ballet>2
+La Gioconda>3
+La Negra Ester>1
+La cueca>2
+El Guernica>3
+Un monólogo>1
+El tango>2
+Un óleo>3
+La pérgola de las flores>1
+La salsa>2
+Una acuarela>3
+#¿Pixar, Disney clásico o DreamWorks?|Pixar|Disney clásico|DreamWorks
+Toy Story>1
+Bambi>2
+Shrek>3
+Buscando a Nemo>1
+Dumbo>2
+Kung Fu Panda>3
+Cars>1
+Pinocho>2
+Madagascar>3
+Coco>1
+Blancanieves>2
+Cómo entrenar a tu dragón>3
+#¿Diminutivo, aumentativo o plural?|Diminutivo|Aumentativo|Plural
+Casita>1
+Golazo>2
+Peces>3
+Pancito>1
+Perrazo>2
+Luces>3
+Florcita>1
+Librote>2
+Ajíes>3
+Cafecito>1
+Manota>2
+Reyes>3
+#¿Diente, hueso o glándula?|Diente|Hueso|Glándula
+Incisivo>1
+Fémur>2
+Tiroides>3
+Canino>1
+Húmero>2
+Páncreas>3
+Molar>1
+Esternón>2
+Hipófisis>3
+Premolar>1
+Clavícula>2
+Próstata>3

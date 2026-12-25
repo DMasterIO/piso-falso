@@ -30,19 +30,64 @@ button{cursor:pointer;touch-action:manipulation}
 .bt:disabled{opacity:.45;cursor:default}
 .lnk{background:none;border:0;padding:10px 4px;min-height:44px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
 
+/* navegacion */
+#nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--hondo);padding-bottom:env(safe-area-inset-bottom)}
+#nav button{min-height:60px;border:0;background:none;color:#fff;font-weight:600;font-size:.88rem;display:grid;justify-items:center;align-content:center;gap:3px}
+#nav [aria-current]{background:var(--agua2);font-weight:800}
+#nav :focus-visible{outline-color:#fff;outline-offset:-5px}
+#nav svg,.barra svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.connav .pant{padding-bottom:88px}
+.bt.borde{background:#fff;color:var(--hondo);box-shadow:inset 0 0 0 2px var(--hondo)}
+.bt.grande{width:100%;min-height:60px;font:700 1.7rem/1 var(--tit)}
+.seg{border:0;padding:0;margin:0 0 16px;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
+.seg legend,.temas legend{padding:0;margin-bottom:6px;font-weight:800}
+.seg label{position:relative;flex:1 1 auto;display:grid;place-items:center;min-height:46px;padding:6px 12px;border-radius:6px;background:var(--niebla);font-weight:600;text-align:center;line-height:1.15;cursor:pointer}
+.seg input,.temas input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg label:has(:checked),.temas label:has(:checked){background:var(--hondo);color:#fff}
+.seg label:has(:focus-visible),.temas label:has(:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
+.temas{border:0;padding:0;margin:0 0 16px;min-width:0}
+#listaTemas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.temas label{position:relative;display:grid;gap:4px;align-content:space-between;min-height:62px;padding:8px 12px;border-radius:6px;background:var(--niebla);font-weight:800;line-height:1.15}
+.temas small{font-weight:600;font-size:.82rem}
+.temas .av{display:block;height:5px;border-radius:3px;background:rgba(5,43,46,.18);overflow:hidden}
+.temas .av i{display:block;height:100%;background:var(--coral)}
+.temas label:has(:checked) .av{background:rgba(255,255,255,.35)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--agua2)}
+.fila1{flex-wrap:nowrap;align-items:center}
+.fila .bt.bmic,#bOir{flex:none}
+.omic{font-weight:800;line-height:1.2}
+.lnk.en{padding:0;min-height:0}
+.indice{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:4px 16px}
+.indice button{flex:none;min-height:44px;padding:6px 14px;border:0;border-radius:6px;background:var(--agua2);color:#fff;font-weight:800}
+.grupos{display:grid;gap:16px}
+.grupos .bloque{scroll-margin-top:12px}
+.grupos h2{margin-bottom:14px}
+.grupos h3{font-size:1.35rem;margin:6px 0 4px}
+.grupos ol{margin:0 0 14px;padding-left:22px;display:grid;gap:4px}
+.grupos .nota{margin-bottom:14px}
+#ajustes.sobre{position:fixed;inset:0;z-index:7;max-width:none;overflow:auto;background:var(--agua);padding:16px max(16px,calc((100vw - 1080px)/2)) 40px}
+#ajustes.sobre .cab{position:sticky;top:-16px;z-index:2;background:var(--agua);padding:12px 0;margin-bottom:4px}
+
+#ajustes.sobre #s_datos,#ajustes.sobre [data-a=s_datos],#ajustes.sobre .bmic{display:none}
+#nSobre{font-weight:600;margin-bottom:12px}
+
 /* inicio */
 #inicio{display:grid;gap:24px;align-content:start}
 .marca{position:relative;padding-top:12px}
 .marca h1{font-size:clamp(4rem,27vw,9.5rem);line-height:.78;color:#fff;text-transform:uppercase;letter-spacing:-.01em}
 .marca h1 span{display:block}
 .marca h1 .cae{display:inline-block;transform:rotate(5deg) translateY(.06em);transform-origin:0 0;color:var(--hondo)}
-.marca p{margin-top:26px;max-width:34ch;font-weight:600}
+.marca>p{margin-top:30px;max-width:34ch;font-weight:600}
 .bloque{background:#fff;border-radius:10px;padding:18px}
 .bloque h2{font-size:1.9rem;margin-bottom:6px}
 .bloque>p{margin-bottom:14px}
 .fila{display:flex;flex-wrap:wrap;gap:10px}
 .fila .bt{flex:1 1 150px}
 .pies{display:flex;flex-wrap:wrap;gap:4px 20px}
+.marca .marcador{margin-top:20px}
+.arma h2{margin-bottom:14px}
+.arma .bt.grande{margin:4px 0 12px}
+.pmic{margin:-6px 0 16px}
 .marcador{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600}
 .marcador b{font-family:var(--tit);font-size:1.5rem;font-weight:700;margin-right:6px}
 .nota{font-size:.92rem}
@@ -57,7 +102,8 @@ select{min-height:48px;width:100%;font-size:16px;padding:8px 12px;border:2px sol
 /* juego */
 #juego{display:flex;flex-direction:column;gap:10px;padding:8px 12px 24px}
 .barra{display:flex;align-items:center;gap:8px;color:var(--hondo)}
-.barra button{min-height:44px;min-width:44px;background:none;border:0;font-weight:800;padding:0 6px}
+.barra button{min-height:44px;min-width:44px;background:none;border:0;font-weight:800;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:5px}
+@media (max-width:640px){.barra button span{display:none}}
 .pozo{margin-left:auto;font-family:var(--tit);font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
 .pozo small{font:600 .8rem var(--txt);margin-right:6px}
 #tarjeta{background:#fff;border-radius:10px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
@@ -105,9 +151,6 @@ select{min-height:48px;width:100%;font-size:16px;padding:8px 12px;border:2px sol
 @keyframes boca{to{ry:3.4px}}
 #bTengo,#bSi{flex:1}
 .oyendo #cond{outline:4px solid var(--coral);border-radius:50%}
-.pmic{display:grid;gap:8px;margin-top:4px}
-.pmic .omic{font-weight:800;min-height:1.4em}
-#teleMas ol{margin:4px 0 14px;padding-left:22px;display:grid;gap:4px}
 
 /* escena */
 #escena{position:relative}
@@ -127,6 +170,7 @@ select{min-height:48px;width:100%;font-size:16px;padding:8px 12px;border:2px sol
 @keyframes cae{12%{transform:translateY(-8px)}100%{transform:translateY(190px) rotate(14deg)}}
 .ronda{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .riv{position:relative;overflow:hidden;min-width:0;border:0;border-radius:8px;background:var(--agua2);padding:8px 2px 0;color:#fff;font-weight:800;font-size:.8rem;line-height:1.1;height:122px;display:block;text-align:center}
+.riv .rt{position:absolute;z-index:1;left:2px;right:2px;top:7px;display:block}
 .riv svg{position:absolute;left:50%;bottom:12px;width:58px;height:78px;margin-left:-29px}
 .riv .piso{left:16%;right:16%;bottom:5px;height:8px}
 .riv.yo{background:var(--hondo)}
@@ -161,27 +205,44 @@ button.riv:disabled{cursor:default}
 #velo .bloque{max-width:420px;width:100%}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (min-width:860px){
- #inicio{grid-template-columns:1fr 1fr;column-gap:40px;padding-top:40px}
- .marca{grid-row:1/4}
- .pies,.legal{grid-column:1/-1}
- #juego{padding:16px 24px 40px;gap:16px}
- .mesa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
- #tarjeta{padding:22px;gap:16px}
- #preg{font-size:1.6rem}
- .l{height:46px;width:min(42px,calc((100cqw - (var(--n) - 1)*3px)/var(--n)));font-size:1.8rem}
- .puesto{height:300px}.puesto svg{width:150px;height:200px;margin-left:-75px}
- .riv{height:150px}.riv svg{width:70px;height:94px;margin-left:-35px}
+ #nav{position:static;display:flex;justify-content:center;gap:4px;background:none;padding:14px 16px 0}
+ #nav button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:6px;color:var(--hondo);font-weight:800;font-size:1rem}
+ #nav [aria-current]{background:var(--hondo);color:#fff}
+ #nav :focus-visible{outline-color:var(--hondo);outline-offset:2px}
+ .connav .pant{padding-bottom:40px}
+ #inicio{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:48px;padding-top:34px;align-items:center}
+ .legal{grid-column:1/-1}
+ .grupos{columns:2;column-gap:18px;display:block}
+ .grupos .bloque{break-inside:avoid;margin-bottom:18px}
+ .indice{margin:0 0 14px;padding:0}
+ #juego{max-width:1280px;padding:16px 24px 32px;gap:14px}
+ .mesa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch;min-height:min(70vh,620px)}
+ #tarjeta{padding:26px;align-content:center}
+ #pregunta{gap:16px!important}
+ #preg{font-size:1.75rem}
+ .quien{font-size:1.05rem}
+ .l{height:52px;width:min(46px,calc((100cqw - (var(--n) - 1)*3px)/var(--n)));font-size:2.05rem}
+ .tiempo{height:40px}.tiempo b{font-size:2rem;min-width:96px}
+ .opc button{min-height:84px;font-size:1.2rem}
+ #panel h2{font-size:3rem}#panel .cuerpo{gap:18px;font-size:1.15rem}
+ .duelo{height:100%;grid-template-rows:minmax(0,1fr)}
+ .puesto{height:auto;min-height:320px}.puesto svg{left:0;width:100%;height:70%;margin:0}
+ .puesto .nom{font-size:1.25rem}
+ .ronda{height:100%;grid-template-rows:repeat(2,minmax(0,1fr))}
+ .riv{height:auto;min-height:180px;font-size:.95rem}.riv svg{left:0;width:100%;height:68%;margin:0}
+ .riv em{font-size:.82rem}
  .sep.dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 }
 @media (max-width:859px){.mesa{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.riv .lug{display:none}}
 /* modo tele: medidas segun el alto de la pantalla */
 @media (orientation:landscape){
  .tele,.tele body{overflow:auto}
- .tele main{height:100%}
+ .tele.enjuego main{height:100%}
  .tele #juego{max-width:none;height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:1.5vh;padding:1.5vh 3vw 3vh}
  .tele #juego[hidden]{display:none}
  .tele .barra{font-size:clamp(14px,3.4vh,40px)}
  .tele .barra .nota{font-size:inherit}
+ .tele .barra svg{width:1.3em;height:1.3em}
  .tele .barra button{min-height:clamp(36px,7vh,80px)}
  .tele .pozo{font-size:clamp(22px,6vh,72px)}
  .tele .mesa{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:2vw;height:100%;min-height:0;align-items:stretch}
@@ -217,59 +278,55 @@ button.riv:disabled{cursor:default}
  .tele .riv svg{left:0;width:100%;height:62%;margin:0;bottom:2.6vh}
  .tele .riv .piso{height:1.6vh}
  .tele .riv .lug{display:none}
+ .tele .riv{min-height:0}.tele .puesto{min-height:0}
+ .tele .mesa{min-height:0}
  .tele .riv em{font-size:.85em}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
 </style>
 </head>
 <body>
+<nav id="nav" aria-label="Secciones">
+ <button type="button" data-ir="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Jugar</button>
+ <button type="button" data-ir="practicar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Practicar</button>
+ <button type="button" data-ir="reglas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Reglas</button>
+ <button type="button" data-ir="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Ajustes</button>
+</nav>
 <main id="app">
 
 <section class="pant" id="inicio">
  <div class="marca">
   <h1><span>Piso</span><span class="cae">falso</span></h1>
   <p>Práctica no oficial para el concurso Ahora Caigo de TVN. Responde antes de que se abra el piso.</p>
+  <div class="marcador" id="marcador"></div>
  </div>
+ <div class="bloque arma">
+  <h2>Arma tu partida</h2>
+  <fieldset class="seg" data-aj="rol" data-op="lider:Líder|rival:Rival|azar:Al azar"><legend>Partes como</legend></fieldset>
+  <fieldset class="seg" data-aj="nivel" data-op="a:Muy fácil|0:Fácil|1:Medio|2:Difícil|b:Experto|v:Variado"><legend>Nivel de los concursantes</legend></fieldset>
+  <fieldset class="seg" data-aj="respondo" data-op="escribir:Escribiendo|mic:Con micrófono|voz:Me corrijo yo"><legend>Cómo respondes</legend></fieldset>
+  <div class="pmic" hidden><div class="fila fila1"><button class="bt borde bmic" type="button">Probar micrófono</button><p class="omic" role="status"></p></div></div>
+  <fieldset class="seg" data-aj="tele" data-op="0:Normal|1:Tele, letra grande"><legend>Pantalla</legend></fieldset>
+  <p class="nota" id="notaTele" hidden>Para llevarla a la tele, mira los pasos en <button class="lnk en" type="button" data-ir="ajustes" data-a="s_pantalla">Ajustes, Pantalla</button>.</p>
+  <button class="bt grande" id="jEmpezar" type="button">Empezar</button>
+  <p class="nota">Diez duelos y el juego final. Dura entre 15 y 30 minutos si llegas al final.</p>
+ </div>
+ <p class="nota legal">Hecho para practicar. No tiene relación con TVN ni con el programa. Las preguntas son propias, no son las que salen al aire.</p>
+</section>
+
+<section class="pant" id="practicar" hidden>
+ <div class="cab"><h1>Practicar</h1></div>
  <div class="bloque">
-  <h2>Programa completo</h2>
-  <p>Diez rivales, diez duelos y el juego final de dos minutos. Dura entre 15 y 30 minutos si llegas al final.</p>
-  <div class="campo"><label for="i_nivel">Nivel de los concursantes</label><select id="i_nivel"><option value="a">Muy fácil</option><option value="0">Fácil</option><option value="1">Medio</option><option value="2">Difícil</option><option value="b">Experto</option><option value="v">Variado, cada uno distinto</option></select></div>
-  <div class="fila">
-   <button class="bt" id="jLider" type="button">Partir como líder</button>
-   <button class="bt claro" id="jRival" type="button" style="box-shadow:inset 0 0 0 2px var(--hondo)">Partir como rival</button>
-   <button class="bt claro" id="jAzar" type="button" style="box-shadow:inset 0 0 0 2px var(--hondo)">Al azar, como en la tele</button>
-  </div>
+  <fieldset class="seg" data-aj="ptipo" data-op="normal:Completar la palabra|desord:Letras desordenadas|entre3:Entre tres|adivina:Adivina|final:Juego final|malas:Mis falladas"><legend>Juego</legend></fieldset>
+  <p class="nota" id="pQue"></p>
+  <fieldset class="temas" id="temas"><legend>Tema</legend><div id="listaTemas"></div></fieldset>
+  <button class="bt grande" id="jPrac" type="button">Practicar</button>
+  <p class="nota" id="pMsg" role="status"></p>
  </div>
- <div class="bloque">
-  <h2>Verlo en la tele</h2>
-  <p>Letra grande, sin teclado. Respondes hablando y el teléfono queda como control remoto.</p>
-  <button class="bt" id="bTele" type="button" aria-pressed="false">Activar modo tele</button>
-  <div id="teleMas" hidden>
-   <div class="campo" style="margin-top:16px"><label for="t_respondo">Cómo respondes</label><select id="t_respondo"><option value="mic">Hablando, me escucha el micrófono</option><option value="voz">Hablando, y yo marco si acerté</option><option value="escribir">Escribiendo</option></select><div class="pmic" hidden><button class="bt claro bmic" type="button" style="box-shadow:inset 0 0 0 2px var(--hondo)">Probar micrófono</button><p class="omic nota" role="status"></p><p class="nota">El micrófono funciona en Chrome, no dentro de la app de Claude. Tu navegador o Claude convierten el audio en texto, y Piso Falso no lo guarda.</p></div></div>
-   <p class="et"><b>Desde el teléfono</b></p>
-   <ol><li>Conecta el teléfono y la tele al mismo wifi.</li><li>Baja el panel de ajustes rápidos y toca Smart View (Samsung) o Transmitir (otras marcas).</li><li>Elige tu tele y gira el teléfono de lado.</li></ol>
-   <p class="et"><b>Desde el computador</b></p>
-   <ol><li>Conéctalo con un cable HDMI, o abre esta página en Chrome.</li><li>En Chrome, entra al menú de tres puntos, «Transmitir, guardar y compartir», y luego Transmitir.</li><li>Elige tu tele. Con esa opción el sonido sale por ella.</li></ol>
-   <p class="nota">Si tu tele tiene navegador, también puedes probar abriendo ahí el enlace de esta página.</p>
-   <p class="nota" style="margin-top:8px">Si no te reconoce una palabra, toca «¡La tengo!» y marca tú si era. Teclas: espacio para «La tengo», P para paso, S o N para marcar, y 1, 2 o 3 en Entre tres.</p>
-  </div>
- </div>
- <div class="bloque">
-  <h2>Práctica rápida</h2>
-  <p>Diez preguntas seguidas, sin rivales y con el mismo reloj.</p>
-  <div class="campo"><label for="pTipo">Juego</label>
-   <select id="pTipo"><option value="normal">Completar la palabra (30 s)</option><option value="desord">Letras desordenadas (30 s)</option><option value="entre3">Entre tres (5 s)</option><option value="adivina">Adivina (pistas)</option><option value="final">Juego final (2 min)</option><option value="malas">Repasar mis falladas</option></select></div>
-  <div class="campo" id="pTemaC"><label for="pTema">Tema</label><select id="pTema"><option value="">Todos los temas</option></select></div>
-  <button class="bt" id="jPrac" type="button">Practicar</button>
-  <p class="nota" id="pMsg" role="status" style="margin:10px 0 0"></p>
- </div>
- <div class="marcador" id="marcador"></div>
- <div class="pies"><button class="lnk" id="vReglas" type="button">Reglas y cómo postular</button><button class="lnk" id="vAjustes" type="button">Ajustes</button></div>
- <p class="nota legal">Hecho para practicar en privado. No tiene relación con TVN ni con el programa. Las preguntas son propias, no son las que salen al aire.</p>
 </section>
 
 <section class="pant" id="juego" hidden>
- <div class="barra"><button id="bSalir" type="button">Salir</button><button id="bPausa" type="button">Pausa</button><button id="bLlena" type="button" hidden>Pantalla completa</button><span id="rotulo" class="nota" style="font-weight:600"></span><span class="pozo" id="pozo"></span></div>
+ <div class="barra"><button id="bSalir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Salir</span></button><button id="bPausa" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pausa</span></button><button id="bAj" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Ajustes</span></button><button id="bLlena" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla</span></button><span id="rotulo" class="nota" style="font-weight:600"></span><span class="pozo" id="pozo"></span></div>
  <div class="mesa">
   <div id="tarjeta">
    <div id="pregunta" class="sep" style="gap:10px">
@@ -292,7 +349,7 @@ button.riv:disabled{cursor:default}
 <section class="pant" id="fin" hidden></section>
 
 <section class="pant" id="reglas" hidden>
- <div class="cab"><h1>Reglas</h1><button class="bt claro volver" type="button">Volver</button></div>
+ <div class="cab"><h1>Reglas</h1></div>
  <div class="sep dos">
  <div class="bloque txt">
   <h2>Lo confirmado</h2>
@@ -319,6 +376,7 @@ button.riv:disabled{cursor:default}
   <p>No encontré estos datos, así que elegí un valor razonable. Los marcados con asterisco se cambian en Ajustes.</p>
   <ul>
    <li>El animador da su pista cuando quedan 15 segundos.*</li>
+   <li>Los quince temas se van turnando, y ninguno vuelve hasta que salieron todos. Con los juegos pasa lo mismo.</li>
    <li>El reloj parte cuando el conductor termina de leer la pregunta. En el juego final corre mientras lee.</li>
    <li>Con el micrófono vale cualquier frase que contenga la respuesta, y en Adivina puedes decir más de una palabra mientras haya tiempo.*</li>
    <li>Si respondes hablando sin micrófono, tú marcas si acertaste. Si dices que no, cuenta como fallo, porque ya viste la respuesta.*</li>
@@ -346,21 +404,47 @@ button.riv:disabled{cursor:default}
 </section>
 
 <section class="pant" id="ajustes" hidden>
- <div class="cab"><h1>Ajustes</h1><button class="bt claro volver" type="button">Volver</button></div>
- <div class="bloque" style="max-width:640px">
-  <div class="campo"><label for="a_narra">Voz del conductor</label><select id="a_narra"><option value="auto">Automática, la mejor disponible</option><option value="grabada">Grabada</option><option value="equipo">La de mi teléfono o computador</option><option value="no">Sin voz</option></select><small>La grabada es una voz sintética y funciona en todas partes.</small></div>
-  <div class="campo"><label for="a_musica">Música de fondo</label><select id="a_musica"><option value="0">Apagada</option><option value="1">Suave</option><option value="2">Más fuerte</option></select></div>
-  <div class="campo"><label for="a_respondo">Cómo respondes</label><select id="a_respondo"><option value="escribir">Escribiendo</option><option value="mic">Hablando, me escucha el micrófono</option><option value="voz">Hablando, y yo marco si acerté</option></select><div class="pmic" hidden><button class="bt claro bmic" type="button" style="box-shadow:inset 0 0 0 2px var(--hondo)">Probar micrófono</button><p class="omic nota" role="status"></p><p class="nota">El micrófono funciona en Chrome, no dentro de la app de Claude. Tu navegador o Claude convierten el audio en texto, y Piso Falso no lo guarda.</p></div></div>
-  <div class="campo"><label for="a_nivel">Nivel de los concursantes</label><select id="a_nivel"><option value="a">Muy fácil</option><option value="0">Fácil</option><option value="1">Medio</option><option value="2">Difícil</option><option value="b">Experto</option><option value="v">Variado, cada uno distinto</option></select><small>Cambia cuánto aciertan. En «Variado» ves el nivel de cada uno al elegir rival.</small></div>
-  <div class="campo"><label for="a_letras">Letras a la vista</label><select id="a_letras"><option value="0.2">Pocas</option><option value="0.33">Como en la tele</option><option value="0.5">Muchas</option></select></div>
-  <div class="campo"><label for="a_lectura">Tiempo para leer, si el conductor no habla</label><select id="a_lectura"><option value="0">Nada</option><option value="2">2 segundos</option><option value="4">4 segundos</option><option value="6">6 segundos</option></select></div>
-  <div class="campo"><label for="a_extra">Segundos extra para escribir en Adivina</label><select id="a_extra"><option value="0">Ninguno, 5 en total</option><option value="4">4 más, 9 en total</option><option value="8">8 más, 13 en total</option></select></div>
-  <div class="campo"><label for="a_final">Tiempo del juego final</label><select id="a_final"><option value="120">2 minutos, el real</option><option value="150">2 minutos y medio</option><option value="180">3 minutos</option></select></div>
-  <label class="check"><input type="checkbox" id="a_pista"><span><b>Pista del animador</b>Aparece cuando quedan 15 segundos.</span></label>
-  <label class="check"><input type="checkbox" id="a_sobres"><span><b>Sobres de los rivales</b>Inmune, cambio y bloqueo.</span></label>
-  <label class="check"><input type="checkbox" id="a_retiro"><span><b>Poder retirarse antes de la final</b>Te llevas la mitad del pozo. No está en las bases de 2026.</span></label>
-  <label class="check"><input type="checkbox" id="a_sonido"><span><b>Sonidos</b>Reloj, aciertos y caída.</span></label>
-  <p class="nota">Los ajustes y tus resultados quedan guardados solo en este dispositivo.</p>
+ <div class="cab"><h1>Ajustes</h1><button class="bt claro" id="bVuelve" type="button" hidden>Volver al juego</button></div>
+ <p class="nota" id="nSobre" hidden>El reloj está detenido. Los cambios en cómo respondes y en las letras rigen desde la próxima pregunta.</p>
+ <div class="indice"><button type="button" data-a="s_resp">Respuestas</button><button type="button" data-a="s_sonido">Sonido</button><button type="button" data-a="s_dif">Dificultad</button><button type="button" data-a="s_prog">Programa</button><button type="button" data-a="s_pantalla">Pantalla</button><button type="button" data-a="s_datos">Datos</button></div>
+ <div class="grupos">
+ <div class="bloque" id="s_resp"><h2>Respuestas</h2>
+  <fieldset class="seg" data-aj="respondo" data-op="escribir:Escribiendo|mic:Con micrófono|voz:Me corrijo yo"><legend>Cómo respondes</legend></fieldset>
+  <div class="pmic" hidden><div class="fila fila1"><button class="bt borde bmic" type="button">Probar micrófono</button><p class="omic" role="status"></p></div></div>
+  <p class="nota">El micrófono funciona en Chrome, no dentro de la app de Claude. Tu navegador o Claude convierten el audio en texto, y Piso Falso no lo guarda. Con «Me corrijo yo» respondes en voz alta y marcas si acertaste.</p>
+ </div>
+ <div class="bloque" id="s_sonido"><h2>Sonido</h2>
+  <div class="campo"><label for="a_narra">Voz del conductor</label><div class="fila fila1"><select id="a_narra" data-aj="narra"><option value="auto">Automática, la mejor disponible</option><option value="grabada">Grabada</option><option value="equipo">La de mi teléfono o computador</option><option value="no">Sin voz</option></select><button class="bt borde" id="bOir" type="button">Escuchar</button></div></div>
+  <div class="campo"><label for="r_volvoz">Volumen del conductor</label><input type="range" min="0" max="100" step="10" data-aj="volvoz" id="r_volvoz"></div>
+  <div class="campo"><label for="r_musica">Volumen de la música</label><input type="range" min="0" max="100" step="10" data-aj="musica" id="r_musica"></div>
+  <label class="check"><input type="checkbox" data-aj="sonido" id="c_sonido"><span><b>Efectos</b>Reloj, aciertos y caída.</span></label>
+ </div>
+ <div class="bloque" id="s_dif"><h2>Dificultad</h2>
+  <fieldset class="seg" data-aj="nivel" data-op="a:Muy fácil|0:Fácil|1:Medio|2:Difícil|b:Experto|v:Variado"><legend>Nivel de los concursantes</legend></fieldset>
+  <p class="nota">Cambia cuánto aciertan. En «Variado» cada uno tiene el suyo y lo ves al elegir rival.</p>
+  <fieldset class="seg" data-aj="letras" data-op="0.2:Pocas|0.33:Como en la tele|0.5:Muchas"><legend>Letras a la vista</legend></fieldset>
+  <label class="check"><input type="checkbox" data-aj="pista" id="c_pista"><span><b>Pista del conductor</b>Aparece cuando quedan 15 segundos.</span></label>
+  <fieldset class="seg" data-aj="extra" data-op="0:5 s|4:9 s|8:13 s"><legend>Tiempo por pista en Adivina, si escribes</legend></fieldset>
+  <fieldset class="seg" data-aj="final" data-op="120:2 min, el real|150:2 min y medio|180:3 min"><legend>Tiempo del juego final</legend></fieldset>
+  <fieldset class="seg" data-aj="lectura" data-op="0:Nada|2:2 s|4:4 s|6:6 s"><legend>Tiempo para leer, si el conductor no habla</legend></fieldset>
+ </div>
+ <div class="bloque" id="s_prog"><h2>Programa</h2>
+  <label class="check"><input type="checkbox" data-aj="sobres" id="c_sobres"><span><b>Sobres de los concursantes</b>Inmune, cambio y bloqueo. Rige desde la próxima partida.</span></label>
+  <label class="check"><input type="checkbox" data-aj="retiro" id="c_retiro"><span><b>Poder retirarse antes de la final</b>Te llevas la mitad del pozo. No está en las bases de 2026.</span></label>
+ </div>
+ <div class="bloque" id="s_pantalla"><h2>Pantalla</h2>
+  <fieldset class="seg" data-aj="tele" data-op="0:Normal|1:Tele, letra grande"><legend>Tamaño</legend></fieldset>
+  <h3>Llevarlo a la tele desde el teléfono</h3>
+  <ol><li>Conecta el teléfono y la tele al mismo wifi.</li><li>Baja el panel de ajustes rápidos y toca Smart View (Samsung) o Transmitir (otras marcas).</li><li>Elige tu tele y gira el teléfono de lado.</li></ol>
+  <h3>Desde el computador</h3>
+  <ol><li>Conéctalo con un cable HDMI, o abre esta página en Chrome.</li><li>En Chrome, entra al menú de tres puntos, «Transmitir, guardar y compartir», y luego Transmitir.</li><li>Elige tu tele. Con esa opción el sonido sale por ella.</li></ol>
+  <p class="nota">Teclas útiles: espacio para «¡La tengo!», P para paso, S o N para marcar, y 1, 2 o 3 en Entre tres.</p>
+ </div>
+ <div class="bloque" id="s_datos"><h2>Datos</h2>
+  <p id="dVistas"></p>
+  <div class="fila"><button class="bt borde" id="bFabrica" type="button">Restaurar ajustes</button><button class="bt borde" id="bBorra" type="button">Borrar mis resultados</button></div>
+  <p class="nota">Todo queda guardado solo en este dispositivo.</p>
+ </div>
  </div>
 </section>
 </main>

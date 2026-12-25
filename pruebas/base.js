@@ -22,16 +22,20 @@ function audio(w,au){const st={k:0};w.__au=st;st.dicho=[];st.clips=0;st.fallas=0
 process.on('unhandledRejection',e=>{console.log('UNHANDLED',e);});
 const esp=ms=>new Promise(r=>setTimeout(r,ms));
 const vis=e=>{for(let x=e;x&&x.nodeType===1;x=x.parentElement)if(x.hidden)return false;return !!e;};
+const ir=(d,x)=>d.querySelector('#nav [data-ir='+x+']').click();
+const pone=(w,d,k,v,z)=>{const e=[...(z||d).querySelectorAll('fieldset[data-aj='+k+'] input')].find(i=>i.value===v);e.checked=true;e.dispatchEvent(new w.Event('change',{bubbles:true}));};
 async function juega(inicio,estr,cfg={}){
  const X=abre(cfg.ls,cfg.au,cfg.mi),{w,d,errs}=X;if(cfg.g!==0)global.__d=d;const $=i=>d.getElementById(i),B=w.BANCO;
  const resp=new Map(B.P.map(p=>[p[0],p[1]]));const des=B.D.map(x=>x[0]).concat(B.P.map(p=>p[1]));const e3=new Map();B.E.forEach(e=>e.i.forEach(i=>e3.set(e.t+i[0],i[1])));
  const pist=new Map();B.A.forEach(a=>a.p.forEach(p=>pist.set(p,a.a)));
  const plano=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const fir=s=>[...plano(s).toUpperCase()].sort().join('');
- if(inicio.startsWith('p:')){const s=$('pTipo');s.value=inicio.slice(2);s.dispatchEvent(new w.Event('change'));$('jPrac').click();}else $(inicio).click();
+ if(inicio.startsWith('p:')){ir(d,'practicar');pone(w,d,'ptipo',inicio.slice(2));$('jPrac').click();}else{pone(w,d,'rol',{jLider:'lider',jRival:'rival',jAzar:'azar'}[inicio]);$('jEmpezar').click();}
+ if(cfg.alPartir)cfg.alPartir(X);
  const seen={tipos:{},avisos:[],n:0};let last='';const t0=Date.now();let lastAv='';
  while(!vis($('fin'))){ await esp(4);
   if(Date.now()-t0>(cfg.max||120000)){seen.stuck=$('panel').textContent.slice(0,200)+'|'+$('preg').textContent+'|'+$('voz').textContent;break;}
   if(errs.length)break;
+  if(cfg.cada)await cfg.cada(X);
   if(vis($('panel'))){const h=$('panel').querySelector('h2')?.textContent||'';if(h!==lastAv){lastAv=h;seen.avisos.push(h);}
    const b=[...$('panel').querySelectorAll('button')];if(b.length){(b[cfg.b&&b[1]&&/botaste/i.test(h)?1:cfg.salta&&b[1]&&/Cae/.test(h)?1:0]).click();continue;}
    const r=[...$('escena').querySelectorAll('button:not(:disabled)')];if(r.length)r[Math.floor(Math.random()*r.length)].click();continue;}
@@ -48,7 +52,7 @@ async function juega(inicio,estr,cfg={}){
   if(vis($('bTengo'))){const z=estr('t');if(z==='paso'&&vis($('bPaso')))$('bPaso').click();else if(z==='nada'||z==='mal')await esp(20);else $('bTengo').click();continue;}
   const i=$('inp');if(i.hidden||i.readOnly||!vis(i))continue;
   let q,a;if(vis($('pistas'))){q=$('pistas').lastElementChild.textContent;a=pist.get(q);seen.tipos.ad=(seen.tipos.ad||0)+1;}
-  else{q=$('preg').textContent;if(q==='Ordena las letras'){const f=fir([...$('letras').querySelectorAll('.l')].map(x=>x.textContent).join(''));a=des.find(x=>fir(x)===f);q+=f;if(!a)errs.push('des? '+f);}else a=resp.get(q);}
+  else{q=$('preg').textContent;(seen.qs=seen.qs||new Set()).add(q);if(q==='Ordena las letras'){const f=fir([...$('letras').querySelectorAll('.l')].map(x=>x.textContent).join(''));a=des.find(x=>fir(x)===f);q+=f;if(!a)errs.push('des? '+f);}else a=resp.get(q);}
   if(!a){errs.push('sin resp '+q);break;}
   const z=estr(vis($('pistas'))?'ad':'t');
   if(z==='paso'&&vis($('bPaso'))){$('bPaso').click();seen.pasos=(seen.pasos||0)+1;continue;}
@@ -60,7 +64,7 @@ async function juega(inicio,estr,cfg={}){
  }
  const fin=$('fin').textContent.replace(/\s+/g,' ').slice(0,260);
  return{fin,seen,errs,X};}
-module.exports={juega,abre,esp,vis};
+module.exports={ir,pone,juega,abre,esp,vis};
 if(require.main===module)(async()=>{
  const R=(n,r)=>console.log(n,'=>',r.fin,'| malas',r.X.d.querySelectorAll('.lista li').length,JSON.stringify(r.seen.tipos),'pasos',r.seen.pasos||0,'|',r.seen.stuck||'',r.errs.slice(0,2),'\n   ',r.seen.avisos.slice(0,14).join(' > '));
  const ok=()=>'ok',nada=()=>'nada',mal=()=>'mal';const mix=p=>()=>Math.random()<p?'ok':Math.random()<.3?'paso':Math.random()<.5?'mal':'nada';

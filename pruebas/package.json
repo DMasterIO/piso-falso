@@ -1,1 +1,1 @@
-{"private":true,"scripts":{"test":"node controles.js && node oido.js && node microfono.js && node partidas.js"},"devDependencies":{"jsdom":"^31.3.0"}}
+{"private":true,"scripts":{"test":"node controles.js && node reparto.js && node oido.js && node microfono.js && node partidas.js"},"devDependencies":{"jsdom":"^31.3.0"}}

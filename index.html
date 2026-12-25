@@ -104,8 +104,9 @@ select{min-height:48px;width:100%;font-size:16px;padding:8px 12px;border:2px sol
 #juego{display:flex;flex-direction:column;gap:10px;padding:8px 12px 24px}
 .barra{display:flex;align-items:center;gap:8px;color:var(--hondo)}
 .barra button{min-height:44px;min-width:44px;background:none;border:0;font-weight:800;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:5px}
-@media (max-width:640px){.barra button span{display:none}}
+@media (max-width:640px){.barra{gap:4px}.barra button{flex-direction:column;gap:1px;font-size:.78rem;padding:0 5px;min-width:52px}.barra svg{width:21px;height:21px}#bLlena{display:none}#rotulo{line-height:1.1;font-size:.85rem}}
 .pozo{margin-left:auto;font-family:var(--tit);font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.pozo{font-size:1.4rem;text-align:right}}
 .pozo small{font:600 .8rem var(--txt);margin-right:6px}
 #tarjeta{background:#fff;border-radius:10px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .quien{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:.95rem}

@@ -610,8 +610,8 @@ function velo(tit,txt,bots){const antes=pausado;pausado=true;mudo=true;SON.pausa
 $("bPausa").addEventListener("click",()=>velo("Pausa","El reloj está detenido.",[["Seguir jugando",enfoca],["Ajustes",abreSobre]]));
 $("bSalir").addEventListener("click",()=>velo("¿Salir?","Se pierde lo que llevas en esta partida.",[["Seguir jugando",()=>{}],["Salir",()=>{const a=$("rotulo").textContent==="Práctica"||/^(Pregunta|Adivina)/.test($("rotulo").textContent);cortar();ver(a?"practicar":"inicio");}]]));
 /* ajustes sin salir de la partida: el reloj queda detenido y la musica sigue, para oir los cambios */
-function abreSobre(){if(sobre)return;sobre=pausado=true;inp.blur();$("juego").inert=true;$("ajustes").classList.add("sobre");$("ajustes").hidden=false;$("bVuelve").hidden=$("nSobre").hidden=false;$("ajustes").scrollTop=0;$("bVuelve").focus({preventScroll:true});}
-function cierraSobre(){if(!sobre)return;finPrueba();sobre=pausado=false;$("juego").inert=false;$("ajustes").classList.remove("sobre");$("ajustes").hidden=true;$("bVuelve").hidden=$("nSobre").hidden=true;enfoca();}
+function abreSobre(){if(sobre)return;sobre=pausado=true;inp.blur();$("juego").inert=true;$("ajustes").classList.add("encima");$("ajustes").hidden=false;$("bVuelve").hidden=$("nSobre").hidden=false;$("ajustes").scrollTop=0;$("bVuelve").focus({preventScroll:true});}
+function cierraSobre(){if(!sobre)return;finPrueba();sobre=pausado=false;$("juego").inert=false;$("ajustes").classList.remove("encima");$("ajustes").hidden=true;$("bVuelve").hidden=$("nSobre").hidden=true;enfoca();}
 $("bAj").addEventListener("click",abreSobre);$("bVuelve").addEventListener("click",cierraSobre);
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("velo").hidden)$("velo").querySelector("button").click();else cierraSobre();});
 document.addEventListener("visibilitychange",()=>SON.pausar(document.hidden||mudo));

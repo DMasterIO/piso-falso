@@ -45,6 +45,7 @@ button{cursor:pointer;touch-action:manipulation}
 .seg input,.temas input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .seg label:has(:checked),.temas label:has(:checked){background:var(--hondo);color:#fff}
 .seg label:has(:focus-visible),.temas label:has(:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
+.seg[data-aj=nivel] label{flex-basis:30%}
 .temas{border:0;padding:0;margin:0 0 16px;min-width:0}
 #listaTemas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
 .temas label{position:relative;display:grid;gap:4px;align-content:space-between;min-height:62px;padding:8px 12px;border-radius:6px;background:var(--niebla);font-weight:800;line-height:1.15}
@@ -65,10 +66,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--agua2)}
 .grupos h3{font-size:1.35rem;margin:6px 0 4px}
 .grupos ol{margin:0 0 14px;padding-left:22px;display:grid;gap:4px}
 .grupos .nota{margin-bottom:14px}
-#ajustes.sobre{position:fixed;inset:0;z-index:7;max-width:none;overflow:auto;background:var(--agua);padding:16px max(16px,calc((100vw - 1080px)/2)) 40px}
-#ajustes.sobre .cab{position:sticky;top:-16px;z-index:2;background:var(--agua);padding:12px 0;margin-bottom:4px}
+#ajustes.encima{position:fixed;inset:0;z-index:7;max-width:none;overflow:auto;background:var(--agua);padding:16px max(16px,calc((100vw - 1080px)/2)) 40px}
+#ajustes.encima .cab{position:sticky;top:-16px;z-index:2;background:var(--agua);padding:12px 0;margin-bottom:4px}
 
-#ajustes.sobre #s_datos,#ajustes.sobre [data-a=s_datos],#ajustes.sobre .bmic{display:none}
+#ajustes.encima #s_datos,#ajustes.encima [data-a=s_datos],#ajustes.encima .bmic{display:none}
 #nSobre{font-weight:600;margin-bottom:12px}
 
 /* inicio */
@@ -179,7 +180,7 @@ select{min-height:48px;width:100%;font-size:16px;padding:8px 12px;border:2px sol
 .riv em{font-style:normal;font-weight:600;font-size:.75rem;display:block}
 button.riv:not(:disabled):hover{background:var(--hondo)}
 button.riv:not(:disabled){box-shadow:0 4px 0 var(--hondo)}
-button.riv:disabled{cursor:default}
+button.riv:disabled{cursor:default;opacity:.5}
 .crono{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-weight:600;font-size:.98rem}
 .huellas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .huellas button{min-height:96px;border:0;border-radius:8px;font:700 1.7rem/1.05 var(--tit);background:#fff;color:var(--hondo);border:3px solid var(--hondo)}
@@ -216,11 +217,12 @@ button.riv:disabled{cursor:default}
  .grupos .bloque{break-inside:avoid;margin-bottom:18px}
  .indice{margin:0 0 14px;padding:0}
  #juego{max-width:1280px;padding:16px 24px 32px;gap:14px}
- .mesa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch;min-height:min(70vh,620px)}
+ .mesa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch;min-height:min(calc(100vh - 116px),780px)}
  #tarjeta{padding:26px;align-content:center}
  #pregunta{gap:16px!important}
  #preg{font-size:1.75rem}
  .quien{font-size:1.05rem}
+ .dice svg{width:60px;height:60px}#voz{font-size:1.15rem}
  .l{height:52px;width:min(46px,calc((100cqw - (var(--n) - 1)*3px)/var(--n)));font-size:2.05rem}
  .tiempo{height:40px}.tiempo b{font-size:2rem;min-width:96px}
  .opc button{min-height:84px;font-size:1.2rem}
@@ -308,7 +310,7 @@ button.riv:disabled{cursor:default}
   <div class="pmic" hidden><div class="fila fila1"><button class="bt borde bmic" type="button">Probar micrófono</button><p class="omic" role="status"></p></div></div>
   <fieldset class="seg" data-aj="tele" data-op="0:Normal|1:Tele, letra grande"><legend>Pantalla</legend></fieldset>
   <p class="nota" id="notaTele" hidden>Para llevarla a la tele, mira los pasos en <button class="lnk en" type="button" data-ir="ajustes" data-a="s_pantalla">Ajustes, Pantalla</button>.</p>
-  <button class="bt grande" id="jEmpezar" type="button">Empezar</button>
+  <button class="bt grande coral" id="jEmpezar" type="button">Empezar</button>
   <p class="nota">Diez duelos y el juego final. Dura entre 15 y 30 minutos si llegas al final.</p>
  </div>
  <p class="nota legal">Hecho para practicar. No tiene relación con TVN ni con el programa. Las preguntas son propias, no son las que salen al aire.</p>
@@ -320,7 +322,7 @@ button.riv:disabled{cursor:default}
   <fieldset class="seg" data-aj="ptipo" data-op="normal:Completar la palabra|desord:Letras desordenadas|entre3:Entre tres|adivina:Adivina|final:Juego final|malas:Mis falladas"><legend>Juego</legend></fieldset>
   <p class="nota" id="pQue"></p>
   <fieldset class="temas" id="temas"><legend>Tema</legend><div id="listaTemas"></div></fieldset>
-  <button class="bt grande" id="jPrac" type="button">Practicar</button>
+  <button class="bt grande coral" id="jPrac" type="button">Practicar</button>
   <p class="nota" id="pMsg" role="status"></p>
  </div>
 </section>
@@ -411,7 +413,7 @@ button.riv:disabled{cursor:default}
  <div class="bloque" id="s_resp"><h2>Respuestas</h2>
   <fieldset class="seg" data-aj="respondo" data-op="escribir:Escribiendo|mic:Con micrófono|voz:Me corrijo yo"><legend>Cómo respondes</legend></fieldset>
   <div class="pmic" hidden><div class="fila fila1"><button class="bt borde bmic" type="button">Probar micrófono</button><p class="omic" role="status"></p></div></div>
-  <p class="nota">El micrófono funciona en Chrome, no dentro de la app de Claude. Tu navegador o Claude convierten el audio en texto, y Piso Falso no lo guarda. Con «Me corrijo yo» respondes en voz alta y marcas si acertaste.</p>
+  <p class="nota">El micrófono funciona en Chrome. Tu navegador o Claude convierten el audio en texto, y Piso Falso no lo guarda. Con «Me corrijo yo» respondes en voz alta y marcas si acertaste.</p>
  </div>
  <div class="bloque" id="s_sonido"><h2>Sonido</h2>
   <div class="campo"><label for="a_narra">Voz del conductor</label><div class="fila fila1"><select id="a_narra" data-aj="narra"><option value="auto">Automática, la mejor disponible</option><option value="grabada">Grabada</option><option value="equipo">La de mi teléfono o computador</option><option value="no">Sin voz</option></select><button class="bt borde" id="bOir" type="button">Escuchar</button></div></div>
@@ -449,11 +451,11 @@ button.riv:disabled{cursor:default}
 </section>
 </main>
 <div id="velo" hidden></div>
-<script>window.VER="?v=528b0e6d"</script>
-<script src="preguntas.js?v=528b0e6d"></script>
-<script src="guion.js?v=528b0e6d"></script>
-<script src="sonido.js?v=528b0e6d"></script>
-<script src="oido.js?v=528b0e6d"></script>
-<script src="juego.js?v=528b0e6d"></script>
+<script>window.VER="?v=1db4a638"</script>
+<script src="preguntas.js?v=1db4a638"></script>
+<script src="guion.js?v=1db4a638"></script>
+<script src="sonido.js?v=1db4a638"></script>
+<script src="oido.js?v=1db4a638"></script>
+<script src="juego.js?v=1db4a638"></script>
 </body>
 </html>

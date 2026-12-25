@@ -591,7 +591,7 @@ function pintaPractica(){const t=M.aj.ptipo,n=M.malas.length,con=t==="normal"||t
  $("jPrac").disabled=t==="malas"&&!n;$("pMsg").textContent="";
  if(!con)return;
  $("listaTemas").innerHTML=["",...TEMAS].map((x,i)=>{const e=M.tem[x],p=e&&e[1]?Math.round(e[0]/e[1]*100):-1;
-  return `<label><input type="radio" name="tema" value="${esc(x)}"${x===M.aj.ptema?" checked":""}><span>${x?esc(x):"Todos los temas"}</span>${x?`<small>${p<0?PORT[x].length+" preguntas":p+"% de "+e[1]+(e[1]===1?" respuesta":" respuestas")}</small>${p<0?"":`<span class="av"><i style="width:${p}%"></i></span>`}`:"<small>Uno por pregunta</small>"}</label>`;}).join("");}
+  return `<label><input type="radio" name="tema" value="${esc(x)}"${x===M.aj.ptema?" checked":""}><span>${x?esc(x):"Todos los temas"}</span>${x?`<small>${p<0?PORT[x].length+" preguntas":p+"% de "+e[1]+(e[1]===1?" respuesta":" respuestas")}</small>${p<0?"":`<span class="av"><i style="width:${p}%"></i></span>`}`:"<small>Una de cada uno</small>"}</label>`;}).join("");}
 $("listaTemas").addEventListener("change",e=>{M.aj.ptema=e.target.value;guardar();});
 
 /* ---------- arranque ---------- */

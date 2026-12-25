@@ -54,7 +54,7 @@ button{cursor:pointer;touch-action:manipulation}
 .temas .av i{display:block;height:100%;background:var(--coral)}
 .temas label:has(:checked) .av{background:rgba(255,255,255,.35)}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--agua2)}
-.fila1{flex-wrap:nowrap;align-items:center}
+.fila.fila1{flex-wrap:nowrap;align-items:center}
 .fila .bt.bmic,#bOir{flex:none}
 .omic{font-weight:800;line-height:1.2}
 .lnk.en{padding:0;min-height:0}
@@ -65,7 +65,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--agua2)}
 .grupos h2{margin-bottom:14px}
 .grupos h3{font-size:1.35rem;margin:6px 0 4px}
 .grupos ol{margin:0 0 14px;padding-left:22px;display:grid;gap:4px}
-.grupos .nota{margin-bottom:14px}
+.grupos .nota,.grupos .fila{margin-bottom:14px}
 #ajustes.encima{position:fixed;inset:0;z-index:7;max-width:none;overflow:auto;background:var(--agua);padding:16px max(16px,calc((100vw - 1080px)/2)) 40px}
 #ajustes.encima .cab{position:sticky;top:-16px;z-index:2;background:var(--agua);padding:12px 0;margin-bottom:4px}
 
@@ -235,7 +235,7 @@ button.riv:disabled{cursor:default;opacity:.5}
  .riv em{font-size:.82rem}
  .sep.dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 }
-@media (max-width:859px){.mesa{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.riv .lug{display:none}}
+@media (max-width:859px){#jPrac,#jEmpezar{position:sticky;z-index:2;bottom:calc(72px + env(safe-area-inset-bottom))}.seg[data-aj=ptipo] label{flex-basis:45%}#listaTemas{grid-template-columns:1fr 1fr}.temas label{min-height:54px;padding:6px 10px;gap:2px}#inicio{gap:16px}.marca{padding-top:4px}.marca h1{font-size:clamp(3rem,17vw,7rem);line-height:.9}.marca h1 span{display:inline-block;margin-right:.16em}.marca>p{margin-top:16px;max-width:none}.marca .marcador{margin-top:10px;gap:2px 16px;font-size:.92rem}.marca .marcador b{font-size:1.25rem;margin-right:4px}.mesa{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.riv .lug{display:none}}
 /* modo tele: medidas segun el alto de la pantalla */
 @media (orientation:landscape){
  .tele,.tele body{overflow:auto}
@@ -451,11 +451,11 @@ button.riv:disabled{cursor:default;opacity:.5}
 </section>
 </main>
 <div id="velo" hidden></div>
-<script>window.VER="?v=1db4a638"</script>
-<script src="preguntas.js?v=1db4a638"></script>
-<script src="guion.js?v=1db4a638"></script>
-<script src="sonido.js?v=1db4a638"></script>
-<script src="oido.js?v=1db4a638"></script>
-<script src="juego.js?v=1db4a638"></script>
+<script>window.VER="?v=7d73eed0"</script>
+<script src="preguntas.js?v=7d73eed0"></script>
+<script src="guion.js?v=7d73eed0"></script>
+<script src="sonido.js?v=7d73eed0"></script>
+<script src="oido.js?v=7d73eed0"></script>
+<script src="juego.js?v=7d73eed0"></script>
 </body>
 </html>

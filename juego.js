@@ -8,10 +8,10 @@ const P=B.P.map((x,i)=>({id:i,q:x[0],a:x[1],v:x[2],t:x[3],d:x[4],h:x[5]}));
 /* ---------- guardado ---------- */
 const CLAVE="pisofalso1";
 const base={aj:{nivel:"1",letras:"0.33",lectura:"2",extra:"4",final:"120",pista:true,sobres:true,retiro:false,sonido:true,narra:"auto",musica:"1",tele:false,respondo:"escribir"},
- n:P.length,vistos:{p:[],d:[],e:[],a:[]},malas:[],part:0,finales:0,ganadas:0,mejor:0,duelos:0};
+ n:P.length,vistos:{p:[],d:[],e:[],a:[]},malas:[],part:0,finales:0,ganadas:0,mejor:0,duelos:0,mic1:true};
 let M=JSON.parse(JSON.stringify(base));
 try{const g=JSON.parse(localStorage.getItem(CLAVE)||"null");
- if(g){M=Object.assign(M,g,{aj:Object.assign({},base.aj,g.aj)});if(g.n!==P.length){M.vistos={p:[],d:[],e:[],a:[]};M.n=P.length;}}}catch(e){}
+ if(g){if(!g.mic1&&g.aj&&g.aj.respondo==="voz")g.aj.respondo="mic";M=Object.assign(M,g,{mic1:true,aj:Object.assign({},base.aj,g.aj)});if(g.n!==P.length){M.vistos={p:[],d:[],e:[],a:[]};M.n=P.length;}}}catch(e){}
 const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(M));}catch(e){}};
 
 /* ---------- utiles ---------- */
@@ -42,7 +42,24 @@ const SON=window.crearSonido(()=>M.aj,b=>$("cond").classList.toggle("habla",b));
 const tono=SON.tono,callar=SON.callar,fr=SON.frase;
 const son={tic:()=>tono(880,.05,"square",.03),bien:()=>{tono(523,.12);setTimeout(()=>tono(784,.2),90);},mal:()=>tono(180,.22,"sawtooth",.06),
  cae:()=>tono(620,.8,"sawtooth",.1,60),plata:()=>{tono(660,.1);setTimeout(()=>tono(990,.18),80);}};
-const alta=()=>M.aj.respondo==="voz"; // responde en voz alta y se corrige solo
+const alta=()=>M.aj.respondo!=="escribir"; // responde hablando
+const OIDO=window.crearOido(b=>{document.documentElement.classList.toggle("oyendo",!!b);SON.escucha(!!b);});
+const mic=()=>M.aj.respondo==="mic"&&OIDO.sirve()!==false; // lo corrige el microfono; si no, se corrige solo
+/* compara como suena, porque el dictado puede escribir "caza" por "casa" */
+const suena=s=>norma(s).replace(/h/g,"").replace(/v/g,"b").replace(/z/g,"s").replace(/c(?=[ei])/g,"s").replace(/qu|c/g,"k").replace(/g(?=[ei])/g,"j").replace(/ll/g,"y").replace(/x/g,"s").replace(/([a-z])\1/g,"$1");
+function trozos(t,max){const w=t.trim().split(/\s+/),o=[];for(let i=0;i<w.length;i++)for(let k=1;k<=max&&i+k<=w.length;k++)o.push(w.slice(i,i+k).join(" "));return o;}
+function dicho(vs,lista,exacto){const max=Math.max(...lista.map(x=>x.split(/[\s-]+/).length))+1,son2=lista.map(suena);
+ return vs.some(v=>trozos(v,max).some(g=>acierta(g,lista,!exacto)||son2.includes(suena(g))));}
+const dicePaso=vs=>vs.some(v=>/^(yo )?(paso|pasapalabra|paso palabra|paso la pregunta)[.!]?$/.test(plano(v).trim()));
+const ROM={XVI:["dieciseis","16"],XIX:["diecinueve","19"],XX:["veinte","20"]};
+const alias=set=>set.o.map((o,i)=>{const ot=set.o.filter((_,k)=>k!==i).map(norma).join(" "),l=[o];for(const w of o.split(" ")){if(ROM[w])l.push(...ROM[w]);else if(w.length>3&&!set.o.some((x,k)=>k!==i&&x.split(" ").includes(w)))l.push(w);}return l;});
+/* abre el microfono; fn devuelve true si ya resolvio */
+function oye(fn){if(!mic())return()=>{};voz("Te escucho.");
+ return OIDO.abre((vs,fin)=>{if(pausado)return;if(!fn(vs,fin))voz("Escuché: "+vs[0]);});}
+/* el parlante no puede responder por ti: si lo que lee el conductor trae la respuesta, se ignora mientras habla */
+const delata=q=>SON.habla()&&dicho([q.q,q.h],q.ok);
+/* al acabarse el tiempo espera un momento si todavia hay voz por reconocer */
+function agota(fin){let ya=false;return()=>{if(ya)return;ya=true;if(mic()&&OIDO.reciente(1500))setTimeout(fin,1300);else fin();};}
 
 /* ---------- pantallas ---------- */
 const PANT=["inicio","juego","fin","reglas","ajustes"];
@@ -57,7 +74,7 @@ function pintaInicio(){
 const FUERA=Symbol("fuera");
 let S=null,pausado=false;
 function nueva(){if(S)cortar();S={viva:true,rech:new Set(),malas:[],resp:0,buenas:0};pausado=false;return S;}
-function cortar(){const s=S;S=null;if(!s)return;s.viva=false;callar();for(const r of [...s.rech])r(FUERA);s.rech.clear();}
+function cortar(){const s=S;S=null;OIDO.apaga();if(!s)return;s.viva=false;callar();for(const r of [...s.rech])r(FUERA);s.rech.clear();}
 function espera(monta){ // monta(resolver) devuelve limpieza
  const s=S;return new Promise((res,rej)=>{if(!s||!s.viva)return rej(FUERA);
   let limpia=null,listo=false;
@@ -73,6 +90,12 @@ function reloj(seg,cada){ // descuenta solo si se ve la pagina y no hay pausa
 // el conductor habla; sigue cuando termina y pasaron al menos ms
 async function dice(segs,ms){const p=SON.narra(segs);await Promise.all([pausa(ms||0),espera(ok=>{p.then(ok);return()=>{};})]);}
 const pausa=ms=>espera(ok=>reloj(ms/1000,q=>{if(q<=0)ok();}));
+
+/* ---------- nivel de los concursantes: [palabras, castigo por dificultad, entre tres, adivina] */
+const NIV={a:[.55,.1,.62,.24],0:[.72,.1,.8,.42],1:[.84,.09,.89,.6],2:[.93,.06,.95,.78],b:[.985,.02,.985,.93]};
+const NNIV={a:"muy fácil",0:"fácil",1:"medio",2:"difícil",b:"experto"};
+const nivelar=()=>M.aj.nivel==="v"?uno(["a","0","1","2","b"]):NIV[M.aj.nivel]?M.aj.nivel:"1";
+const niv=p=>NIV[p.niv]||NIV[1];
 
 /* ---------- eleccion de preguntas ---------- */
 function saca(k,lista,filtro){ // evita repetir hasta agotar
@@ -146,9 +169,11 @@ const COMO={normal:"Escribe la palabra completa. Puedes intentarlo las veces que
  entre3:"Las tres opciones son las mismas todo el duelo. Hay 5 segundos por respuesta y un solo intento.",
  adivina:"Se turnan las pistas. Tienes un solo intento por pista. Gana quien descubra la respuesta.",
  sinayuda:"Es igual que completar la palabra, pero el animador no da pistas."};
+const COMOM={normal:"Di la palabra en voz alta cuando termine la pregunta. Puedes intentarlo las veces que quieras. Para pasar, di «paso».",desord:"Ordena las letras y di la palabra en voz alta.",
+ entre3:"Di una de las tres opciones, o tócala. Hay 5 segundos por respuesta.",adivina:"Se turnan las pistas. Si la sabes, dila en voz alta. Gana quien descubra la respuesta."};
 const COMOV={normal:"Di la palabra en voz alta, toca «¡La tengo!» y marca si acertaste.",desord:"Ordena las letras, di la palabra en voz alta, toca «¡La tengo!» y marca si acertaste.",
  adivina:"Se turnan las pistas. Si la sabes, dila, toca «¡La tengo!» y marca si acertaste. Si no era, gana tu rival."};
-const como=t=>alta()&&COMOV[t==="sinayuda"?"normal":t]?COMOV[t==="sinayuda"?"normal":t]+(t==="sinayuda"?" El conductor no da pistas.":""):COMO[t];
+const como=t=>mic()&&COMOM[t==="sinayuda"?"normal":t]?COMOM[t==="sinayuda"?"normal":t]+(t==="sinayuda"?" El conductor no da pistas.":""):alta()&&COMOV[t==="sinayuda"?"normal":t]?COMOV[t==="sinayuda"?"normal":t]+(t==="sinayuda"?" El conductor no da pistas.":""):COMO[t];
 
 /* Una pregunta de texto. Devuelve {r:"ok"|"paso"|"tiempo"|"mal",dijo,seg}; "mal" solo en voz alta */
 async function preguntar(j,q,seg,o){
@@ -163,18 +188,18 @@ async function preguntar(j,q,seg,o){
   campo(true,"Escribe tu respuesta");enfoca();
   let ultimo="",t0=0;const lec=narra||o.rebote?0:+M.aj.lectura;
   const r=await espera(ok=>{
-   let stop=null,pi=false,ant=99,arr=null;
-   const arranca=()=>{arr=null;stop=reloj(seg,x=>{t0=seg-x;pintaTiempo(x,seg);
+   let stop=null,pi=false,ant=99,arr=null,cierra=null;const agotado=agota(()=>ok({r:"tiempo"}));
+   const arranca=()=>{arr=null;cierra=oye(vs=>{if(delata(q))return;ultimo=vs[0];if(dicho(vs,q.ok)){ok({r:"ok"});return true;}if(o.paso&&dicePaso(vs)){ok({r:"paso"});return true;}});stop=reloj(seg,x=>{t0=seg-x;pintaTiempo(x,seg);
      if(x<=10&&Math.ceil(x)<ant&&x>0){if(ant===99)SON.tension(true);ant=Math.ceil(x);son.tic();}
      if(!pi&&o.pista&&x<=15&&M.aj.pista){pi=true;voz("Pista: "+q.h);SON.narra([fr("pista"),q.kh]);}
-     if(x<=0)ok({r:"tiempo"});});};
+     if(x<=0)agotado();});};
    if(lec||!leido){if(lec)$("seg").textContent="Lee";arr=reloj(lec,x=>{if(x<=0&&leido){arr();arranca();}});}else arranca();
    const prueba=enter=>{const t=inp.value;if(t.trim())ultimo=t.trim();
      if(acierta(t,q.ok,enter))ok({r:"ok"});
      else if(enter&&t.trim()){voz(q.tipo==="desord"&&juego_letras(t)===juego_letras(q.a)?"«"+t.trim()+"» usa las mismas letras, pero buscamos otra.":"«"+t.trim()+"» no es. Sigue intentando.","no");son.mal();sacude();if(!SON.habla())SON.narra([fr("noes")]);inp.value="";eco("");}};
    const e1=()=>{eco(inp.value);prueba(false);},e2=e=>{e.preventDefault();prueba(true);inp.focus({preventScroll:true});},e3=()=>ok({r:"paso"}),e4=()=>ok({r:"tengo"});
    inp.addEventListener("input",e1);$("form").addEventListener("submit",e2);$("bPaso").addEventListener("click",e3);$("bTengo").addEventListener("click",e4);
-   return()=>{if(arr)arr();if(stop)stop();inp.removeEventListener("input",e1);$("form").removeEventListener("submit",e2);$("bPaso").removeEventListener("click",e3);$("bTengo").removeEventListener("click",e4);};});
+   return()=>{if(cierra)cierra();if(arr)arr();if(stop)stop();inp.removeEventListener("input",e1);$("form").removeEventListener("submit",e2);$("bPaso").removeEventListener("click",e3);$("bTengo").removeEventListener("click",e4);};});
   r.dijo=ultimo;r.seg=t0;callar();SON.tension(false);
   if(r.r==="tengo"){revela(q,true);r.r=await juzga(q.ka)?"ok":"mal";}
   campo(false);$("bPaso").hidden=true;
@@ -182,7 +207,7 @@ async function preguntar(j,q,seg,o){
   return r;}
  // rival simulado
  campo(false,"Responde "+j.nom);
- const p=Math.max(.15,[.72,.84,.93][+M.aj.nivel]-(q.d-1)*.09-(o.n||0)*.012-(o.rebote?.25:0));
+ const N=niv(j),p=Math.max(.12,N[0]-(q.d-1)*N[1]-(o.n||0)*N[1]/8-(o.rebote?N[1]*2.6:0));
  const sabe=Math.random()<p,cuando=sabe?2+Math.random()*Math.min(9,seg-4):seg;
  const r=await espera(ok=>{const fin=()=>ok({r:sabe?"ok":"tiempo"});let stop=null,arr=null;
   const arranca=()=>{arr=null;stop=reloj(seg,x=>{pintaTiempo(x,seg);if(seg-x>=cuando||x<=0)fin();});};
@@ -202,14 +227,15 @@ async function tres(j,set,it,seg,o){
  $("opc").innerHTML=set.o.map((x,i)=>`<button type="button" data-i="${i}" ${j.human?"":"disabled"}>${esc(x)}</button>`).join("");
  const bs=[...$("opc").children];let t0=0,leido=!!o.rebote||SON.modo()==="no";pintaTiempo(seg,seg);
  if(!leido){$("seg").textContent="Escucha";SON.narra([o.solo?null:fr(j.human?"turno_tu":"turno",j.nom),{k:"e"+set.id+"."+set.i.indexOf(it),t:it[0]+"."}]).then(()=>{leido=true;});}
- const p=[.8,.89,.95][+M.aj.nivel],sabe=Math.random()<p,cuando=1.2+Math.random()*2.4;
+ const p=niv(j)[2],sabe=Math.random()<p,cuando=1.2+Math.random()*2.4;
  const r=await espera(ok=>{
-  let stop=null,arr=null;const arranca=()=>{arr=null;stop=reloj(seg,x=>{t0=seg-x;pintaTiempo(x,seg);if(!j.human&&t0>=cuando)ia();else if(x<=0)ok({r:"tiempo",i:-1});});};
+  let stop=null,arr=null,cierra=null;const al=alias(set),agotado=agota(()=>ok({r:"tiempo",i:-1}));
+  const arranca=()=>{arr=null;if(j.human)cierra=oye(vs=>{for(const v of vs){const c=al.map((l,i)=>dicho([v],l,true)?i:-1).filter(i=>i>=0);if(c.length===1){ok({r:c[0]===it[1]?"ok":"mal",i:c[0]});return true;}}});stop=reloj(seg,x=>{t0=seg-x;pintaTiempo(x,seg);if(!j.human&&t0>=cuando)ia();else if(x<=0)agotado();});};
   if(leido)arranca();else arr=reloj(0,()=>{if(leido){arr();arranca();}});
   const ia=()=>ok(sabe?{r:"ok",i:it[1]}:{r:"mal",i:(it[1]+1+az(2))%3});
   const cl=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const i=+b.dataset.i;ok({r:i===it[1]?"ok":"mal",i});};
   $("opc").addEventListener("click",cl);if(!j.human)$("bAde").addEventListener("click",ia);
-  return()=>{if(arr)arr();if(stop)stop();$("opc").removeEventListener("click",cl);$("bAde").removeEventListener("click",ia);};});
+  return()=>{if(cierra)cierra();if(arr)arr();if(stop)stop();$("opc").removeEventListener("click",cl);$("bAde").removeEventListener("click",ia);};});
  $("bAde").hidden=true;callar();bs.forEach((b,i)=>{b.disabled=true;if(i===r.i&&r.r!=="ok")b.classList.add("mal");});
  if(r.r==="ok"||!o.oculta)bs[it[1]].classList.add("bien");
  if(j.human){S.resp++;if(r.r==="ok"){S.buenas++;S.tsum=(S.tsum||0)+t0;}else S.malas.push({q:set.t+" "+it[0],a:set.o[it[1]],dijo:r.i>=0?set.o[r.i]:"",r:r.r});}
@@ -223,19 +249,19 @@ async function unaPista(j,A,k,seg){
  turno(j);$("bPaso").hidden=true;$("bAde").hidden=!!j.human;const lista=[A.a,...A.v];let leido=SON.modo()==="no";
  const s=j.human&&!alta()?seg+ +M.aj.extra:seg;pintaTiempo(s,s);
  if(!leido){$("seg").textContent="Escucha";SON.narra([{k:"ap"+A.id+"."+k,t:A.p[k]+"."}]).then(()=>{leido=true;});}
- const conReloj=cada=>{let stop=null,arr=null;const va=()=>{arr=null;stop=reloj(s,cada);};if(leido)va();else arr=reloj(0,()=>{if(leido){arr();va();}});return()=>{if(arr)arr();if(stop)stop();};};
+ const conReloj=(cada,al)=>{let stop=null,arr=null;const va=()=>{arr=null;if(al)al();stop=reloj(s,cada);};if(leido)va();else arr=reloj(0,()=>{if(leido){arr();va();}});return()=>{if(arr)arr();if(stop)stop();};};
  if(j.human){campo(true,"Un solo intento");enfoca();voz("");
-  const r=await espera(ok=>{let ant=99;
-   const stop=conReloj(x=>{pintaTiempo(x,s);if(x<=3&&Math.ceil(x)<ant&&x>0){ant=Math.ceil(x);son.tic();}if(x<=0)ok({r:acierta(inp.value,lista,true)?"ok":"tiempo",dijo:inp.value.trim()});});
+  const r=await espera(ok=>{let ant=99,cierra=null,oido="";const agotado=agota(()=>ok({r:acierta(inp.value,lista,true)?"ok":"tiempo",dijo:inp.value.trim()||oido}));
+   const stop=conReloj(x=>{pintaTiempo(x,s);if(x<=3&&Math.ceil(x)<ant&&x>0){ant=Math.ceil(x);son.tic();}if(x<=0)agotado();},()=>{cierra=oye(vs=>{oido=vs[0];if(dicho(vs,lista)){ok({r:"ok",dijo:oido});return true;}});});
    const e1=()=>{if(acierta(inp.value,lista,false))ok({r:"ok",dijo:inp.value});};
    const e2=e=>{e.preventDefault();const t=inp.value.trim();if(t)ok({r:acierta(t,lista,true)?"ok":"mal",dijo:t});};
    const e4=()=>ok({r:"tengo",dijo:""});
    inp.addEventListener("input",e1);$("form").addEventListener("submit",e2);$("bTengo").addEventListener("click",e4);
-   return()=>{stop();inp.removeEventListener("input",e1);$("form").removeEventListener("submit",e2);$("bTengo").removeEventListener("click",e4);};});
+   return()=>{if(cierra)cierra();stop();inp.removeEventListener("input",e1);$("form").removeEventListener("submit",e2);$("bTengo").removeEventListener("click",e4);};});
   callar();if(r.r==="tengo")r.r=await juzga({k:"ar"+A.id,t:A.a+"."})?"ok":"quema";
   campo(false);return r;}
  campo(false,"Responde "+j.nom);
- const f=(k+1)/A.p.length,p=[.42,.6,.78][+M.aj.nivel]*f*f,sabe=Math.random()<p,cuando=1.5+Math.random()*2.5;
+ const f=(k+1)/A.p.length,p=niv(j)[3]*f*f,sabe=Math.random()<p,cuando=1.5+Math.random()*2.5;
  const r=await espera(ok=>{const fin=()=>ok({r:sabe?"ok":"mal"});const stop=conReloj(x=>{pintaTiempo(x,seg);if(seg-x>=cuando)fin();});
   $("bAde").addEventListener("click",fin);return()=>{stop();$("bAde").removeEventListener("click",fin);};});
  $("bAde").hidden=true;callar();return r;}
@@ -267,7 +293,7 @@ function refrescaVidas(){if(D)D.forEach(p=>{const e=puesto(p);if(e)e.querySelect
 async function caer(p){inp.blur();refrescaVidas();const e=puesto(p);if(e){e.classList.add("turno","cae");try{e.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(x){}}son.cae();await dice([fr(p.human?"cae_tu":"cae",p.nom)],1100);}
 function escenaRonda(G,elegibles,alTocar){
  $("escena").innerHTML='<div class="ronda">'+G.puestos.map(p=>{
-  const el=elegibles&&elegibles.includes(p),l=p===G.lider,et=p.cayo?"cayó":l?"líder":p.inmune?"inmune":p.vidas?"con vida":p.lugar;
+  const el=elegibles&&elegibles.includes(p),l=p===G.lider,et=p.cayo?"cayó":l?"líder":p.inmune?"inmune":p.vidas?"con vida":M.aj.nivel==="v"&&!p.human?NNIV[p.niv]:p.lugar;
   return `<${elegibles?"button type=\"button\"":"div"} class="riv${p.human?" yo":""}${p.cayo?" caido":""}" data-id="${p.id}" ${elegibles&&!el?"disabled":""}>${esc(p.human?"Tú":p.nom)}<em${et===p.lugar?' class="lug"':""}>${esc(et)}</em>${dibujo(p)}${PISO}</${elegibles?"button":"div"}>`;}).join("")+"</div>";
  if(alTocar)$("escena").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>alTocar(G.puestos.find(p=>String(p.id)===b.dataset.id))));}
 
@@ -371,7 +397,7 @@ async function programa(inicio){
  nueva();const yoLider=inicio==="lider"||(inicio==="azar"&&az(11)===0);
  M.part++;guardar();
  const g=mezcla(GENTE.map((x,i)=>i)).slice(0,10),yo={id:99,nom:"Tú",human:true,lugar:"tú",vidas:0,f:facha(12)};
- const ia=g.map(i=>({id:i,nom:GENTE[i][0],lugar:GENTE[i][1],vidas:0,f:facha(i)}));
+ const ia=g.map(i=>({id:i,nom:GENTE[i][0],lugar:GENTE[i][1],vidas:0,f:facha(i),niv:nivelar()}));
  const G={pozo:0,duelos:0,mios:0,lider:null,puestos:null};
  let rivales;if(yoLider){G.lider=yo;rivales=ia;}else{G.lider=ia.pop();rivales=mezcla([...ia,yo]);}
  G.puestos=rivales.slice();G.lider.vidas=3;
@@ -413,10 +439,10 @@ async function programa(inicio){
   if(l.human||r.human){
    if(r.human&&!l.human){escenaRonda(G);await aviso("Te toca a ti",esc(l.nom)+" tiene "+l.vidas+(l.vidas===1?" vida":" vidas")+". Si ganas, pasas a ser líder y heredas "+plata(G.pozo)+".","Voy",null,[fr("te_eligen",l.nom)]);salta=false;}
    escenaDuelo(l,r);
-   await aviso(NTIPO[tipo],(ult?"Es el último duelo y se juega sin ayuda. ":"")+como(tipo)+(r.human?" La primera es para ti.":" La primera es para "+esc(r.nom)+".")+(l.human&&l.vidas>0&&tipo!=="entre3"&&tipo!=="adivina"?" Si no la sabes, toca «Paso» y gastas una vida.":""),"Listo",null,[ult?fr("ultimo"):l.human?fr("rival",r.nom):null,fr("com_"+tipo)]);SON.musica("duelo");
+   await aviso(NTIPO[tipo],(ult?"Es el último duelo y se juega sin ayuda. ":"")+como(tipo)+(r.human?" La primera es para ti.":" La primera es para "+esc(r.nom)+".")+(l.human&&l.vidas>0&&tipo!=="entre3"&&tipo!=="adivina"?(mic()?" Decir «paso» te cuesta una vida.":" Si no la sabes, toca «Paso» y gastas una vida."):""),"Listo",null,[ult?fr("ultimo"):l.human?fr("rival",r.nom):null,fr("com_"+tipo)]);SON.musica("duelo");
    ganaL=tipo==="entre3"?await dueloTres(G,l,r):tipo==="adivina"?await dueloAdivina(G,l,r):await dueloTexto(G,l,r,tipo);
    inp.blur();SON.musica("sala");
-  }else ganaL=Math.random()<.55+Math.min(l.vidas,3)*.07;
+  }else ganaL=Math.random()<Math.max(.08,Math.min(.94,.55+Math.min(l.vidas,3)*.07+(niv(l)[0]-niv(r)[0])*.9));
   G.duelos++;const cae=ganaL?r:l;cae.cayo=true;
   if(cae.human)return fin(G,"cayo",{ante:ganaL?l.nom:r.nom,tipo});
   if(ganaL){r.abierta=true;}
@@ -450,15 +476,16 @@ async function finalDiez(seg,tema){
   $("diez").innerHTML=est.map((x,i)=>`<i class="${i===act&&x!=="v"?"a":x}"></i>`).join("");};
  voz("");turnoSolo();pinta();
  await espera(ok=>{let ant=99,juez=false;
-  let queda=seg,stop=null;const anda=()=>{stop=reloj(queda,x=>{queda=x;pintaTiempo(x,seg);if(x<=10&&Math.ceil(x)<ant&&x>0){ant=Math.ceil(x);son.tic();}if(x<=0)ok();});};anda();
+  let queda=seg,stop=null;const anda=()=>{stop=reloj(queda,x=>{queda=x;pintaTiempo(x,seg);if(x<=10&&Math.ceil(x)<ant&&x>0){ant=Math.ceil(x);son.tic();}if(x<=0)agotado();});};const agotado=agota(()=>ok());anda();
   const bien=()=>{est[act]="v";cola.shift();son.bien();voz("¡Sí! "+qs[act].a+".","ok");if(!cola.length)return ok();pinta();};
   const prueba=en=>{const t=inp.value.trim();if(t)ult[act]=t;if(acierta(t,qs[act].ok,en))bien();else if(en&&t){voz("«"+t+"» no es.","no");son.mal();sacude();inp.value="";eco("");}};
   const e1=()=>{eco(inp.value);prueba(false);},e2=e=>{e.preventDefault();prueba(true);inp.focus({preventScroll:true});},e3=()=>{est[act]="p";cola.push(cola.shift());voz(cola.length>1?"Vuelve al final.":"Es la última que queda.");pinta();};
+  const cierra=oye(vs=>{if(juez||!cola.length)return true;if(delata(qs[act]))return;ult[act]=vs[0];if(dicho(vs,qs[act].ok)){OIDO.marca();bien();return true;}if(dicePaso(vs)){OIDO.marca();e3();return true;}});
   const e4=async()=>{if(juez)return;juez=true;stop();callar();const q=qs[act];revela(q,true);let b;try{b=await juzga(q.ka);}catch(e){return;}juez=false;
    if(b)bien();else{est[act]="x";cola.shift();son.mal();voz("Esa no cuenta.","no");if(!cola.length)return ok();pinta();}
    if(cola.length)anda();};$("bTengo").addEventListener("click",e4);
   inp.addEventListener("input",e1);$("form").addEventListener("submit",e2);$("bPaso").addEventListener("click",e3);
-  return()=>{stop();inp.removeEventListener("input",e1);$("form").removeEventListener("submit",e2);$("bPaso").removeEventListener("click",e3);$("bTengo").removeEventListener("click",e4);};});
+  return()=>{cierra();stop();inp.removeEventListener("input",e1);$("form").removeEventListener("submit",e2);$("bPaso").removeEventListener("click",e3);$("bTengo").removeEventListener("click",e4);};});
  callar();campo(false);$("bPaso").hidden=true;const n=est.filter(x=>x==="v").length;S.resp+=10;S.buenas+=n;
  qs.forEach((q,i)=>{if(est[i]!=="v")anota(q,{r:"tiempo",dijo:ult[i]});});
  $("diez").innerHTML=est.map(x=>`<i class="${x}"></i>`).join("");$("qTurno").textContent=n+" de 10";
@@ -511,7 +538,7 @@ function fin(G,como,o){
 function finPractica(n,t){pintaFin(n+" de "+t,n===t?"Todas buenas. Prueba con un programa completo.":"Abajo están las respuestas. Las de completar la palabra quedan guardadas para repasarlas.",medio());}
 
 /* ---------- arranque ---------- */
-const lanza=f=>{SON.inicia();despierta();otra=()=>{Promise.resolve(f()).catch(e=>{if(e!==FUERA)throw e;});};otra();};
+const lanza=f=>{SON.inicia();despierta();if(M.aj.respondo==="mic")OIDO.prepara().then(b=>{if(!b)voz(OIDO.porque());});otra=()=>{Promise.resolve(f()).catch(e=>{if(e!==FUERA)throw e;});};otra();};
 $("jLider").addEventListener("click",()=>lanza(()=>programa("lider")));
 $("jRival").addEventListener("click",()=>lanza(()=>programa("rival")));
 $("jAzar").addEventListener("click",()=>lanza(()=>programa("azar")));
@@ -542,11 +569,26 @@ document.addEventListener("keydown",e=>{
 let vela=null;
 async function despierta(){try{if(M.aj.tele&&!vela&&navigator.wakeLock){vela=await navigator.wakeLock.request("screen");vela.addEventListener("release",()=>{vela=null;});}}catch(e){}}
 function aplicaTele(){const t=!!M.aj.tele;document.documentElement.classList.toggle("tele",t);$("bTele").textContent=t?"Salir del modo tele":"Activar modo tele";$("bTele").setAttribute("aria-pressed",t);$("teleMas").hidden=!t;
- for(const k of["a_respondo","t_respondo"])$(k).value=M.aj.respondo;$("bLlena").hidden=!t||!document.fullscreenEnabled;}
+ for(const k of["a_respondo","t_respondo"])$(k).value=M.aj.respondo;$("i_nivel").value=$("a_nivel").value=M.aj.nivel;pintaMic();$("bLlena").hidden=!t||!document.fullscreenEnabled;}
 async function llena(){try{if(document.fullscreenElement){await document.exitFullscreen();return;}await document.documentElement.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock("landscape");}catch(e){}}
-$("bTele").addEventListener("click",()=>{M.aj.tele=!M.aj.tele;M.aj.respondo=M.aj.tele?"voz":"escribir";guardar();aplicaTele();if(M.aj.tele&&document.fullscreenEnabled&&!document.fullscreenElement)llena();else if(!M.aj.tele&&document.fullscreenElement)llena();});
+$("bTele").addEventListener("click",()=>{M.aj.tele=!M.aj.tele;M.aj.respondo=M.aj.tele?"mic":"escribir";if(M.aj.tele)OIDO.prepara().then(pintaMic);guardar();aplicaTele();if(M.aj.tele&&document.fullscreenEnabled&&!document.fullscreenElement)llena();else if(!M.aj.tele&&document.fullscreenElement)llena();});
 $("t_respondo").addEventListener("change",()=>{M.aj.respondo=$("t_respondo").value;guardar();aplicaTele();});
 $("bLlena").addEventListener("click",llena);
+$("i_nivel").addEventListener("change",()=>{M.aj.nivel=$("i_nivel").value;guardar();aplicaTele();});
+/* prueba del microfono */
+let cierraPrueba=null;
+function pintaMic(){const m=M.aj.respondo==="mic";document.querySelectorAll(".pmic").forEach(e=>{e.hidden=!m;});if(m&&OIDO.sirve()===false&&!cierraPrueba)document.querySelectorAll(".omic").forEach(e=>{e.textContent=OIDO.porque();});}
+function finPrueba(t){if(cierraPrueba){cierraPrueba();cierraPrueba=null;if(!S)OIDO.apaga();}document.querySelectorAll(".bmic").forEach(b=>{b.textContent="Probar micrófono";});if(t)document.querySelectorAll(".omic").forEach(e=>{e.textContent=t;});}
+document.querySelectorAll(".bmic").forEach(b=>b.addEventListener("click",async()=>{
+ if(cierraPrueba)return finPrueba("");
+ const o=t=>document.querySelectorAll(".omic").forEach(e=>{e.textContent=t;});o("Pidiendo permiso…");
+ const va=await OIDO.prepara();if(!va)return o(OIDO.porque()||"No se pudo abrir el micrófono. Intenta otra vez.");
+ let algo=false;setTimeout(()=>{o("Di algo, por ejemplo «Valparaíso».");document.querySelectorAll(".bmic").forEach(x=>{x.textContent="Terminar prueba";});
+  const c=cierraPrueba=OIDO.abre(vs=>{algo=true;o("Escuché: "+vs[0]);});
+  setTimeout(()=>{if(cierraPrueba===c)finPrueba(algo?"":"No escuché nada. Revisa el permiso y el volumen del micrófono.");},9000);},250);}));
+/* el dictado de Claude se puede cortar solo; cualquier toque en el juego lo retoma */
+document.addEventListener("click",()=>{if(!$("juego").hidden&&mic()&&OIDO.motor()==="dictado"&&!OIDO.activo())OIDO.prepara();});
+OIDO.listo.then(pintaMic);
 aplicaTele();
 ver("inicio");
 }

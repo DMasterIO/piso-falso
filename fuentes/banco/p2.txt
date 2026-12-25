@@ -3,7 +3,7 @@
 1;Imperio que construyó Machu Picchu;Inca|Incas;Su capital era Cusco
 1;Antiguos reyes de Egipto;Faraones|Faraón;Los enterraban en pirámides
 1;Primer hombre en pisar la Luna;Neil Armstrong|Armstrong;Se llama como un trompetista de jazz
-2;Presidente de Estados Unidos asesinado en Dallas en 1963;Kennedy|John Kennedy|John F. Kennedy|JFK;Le decían JFK
+2;Presidente de Estados Unidos asesinado en Dallas en 1963;Kennedy|John Kennedy|John F. Kennedy|JFK;Su esposa era Jacqueline
 2;Transatlántico que se hundió en 1912;Titanic|El Titanic;Chocó con un iceberg
 2;Ciudad que quedó dividida por un muro hasta 1989;Berlín;Es una capital
 2;Emperador francés derrotado en Waterloo;Napoleón|Napoleón Bonaparte|Bonaparte;Murió en Santa Elena
@@ -152,7 +152,7 @@
 1;Fruta favorita de los monos en los dibujos animados;Plátano|Banana;Es amarillo y se pela
 1;Rey de la selva;León;Tiene melena
 2;Animal más grande del planeta;Ballena azul|Ballena;Es un mamífero marino
-2;Animal terrestre más rápido del mundo;Guepardo|Chita;También le dicen chita
+2;Animal terrestre más rápido del mundo;Guepardo|Chita;Tiene manchas y vive en la sabana
 2;Único mamífero que puede volar;Murciélago;Duerme cabeza abajo
 2;Es uno de los ciervos más pequeños del mundo y vive en el sur de Chile;Pudú;Cuatro letras
 2;Felino más grande de Chile;Puma;También es marca de zapatillas

@@ -22,8 +22,8 @@ function archivo(a){if(!archivos.has(a))archivos.set(a,baja(a).then(b=>b?deco(b.
 
 /* musica */
 const LARGO={sala:20,duelo:120/7,final:160/11};
-let suena=null,quiero=null,hablando=false;
-const volumen=()=>(NIVEL[aj().musica]||0)*(hablando?.38:1);
+let suena=null,quiero=null,hablando=false,oyendo=false;
+const volumen=()=>(NIVEL[aj().musica]||0)*(hablando?.38:oyendo?.3:1);
 function ajusta(t){if(ac)bus.mus.gain.setTargetAtTime(volumen(),ac.currentTime,t||.15);}
 function apaga(s,t){if(!s)return;s.g.gain.setTargetAtTime(0,ac.currentTime,t/3);try{s.n.stop(ac.currentTime+t*2);}catch(e){}}
 async function musica(n){
@@ -82,7 +82,7 @@ function narra(segs){
 function frase(k,n){const v=G[k];if(!v)return null;const i=Math.floor(Math.random()*v.length),t=v[i];
  return t.includes("{n}")?{k:k+"."+i+"."+n,t:t.replace("{n}",n)}:{k:k+"."+i,t};}
 function pausar(b){detenido=b;try{if(ac){b?ac.suspend():ac.resume();}}catch(e){}try{const s=sint();if(s&&corta)b?s.pause():s.resume();}catch(e){}}
-return{inicia,musica,tension,cortina,tono,narra,callar,frase,pausar,modo,habla:()=>hablando,
+return{escucha:b=>{oyendo=b;ajusta(.2);},inicia,musica,tension,cortina,tono,narra,callar,frase,pausar,modo,habla:()=>hablando,
  trae:k=>{const m=mapa.get(k);if(m&&modo()==="grabada")baja(m[0]);},
  cambio:()=>{const q=quiero;ajusta();if(q&&(!suena)!==!NIVEL[aj().musica]){quiero=null;musica(q);}}};
 };

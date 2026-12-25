@@ -17,10 +17,15 @@ Luego abre http://localhost:8000.
 - `index.html`: pantallas y estilos, incluido el modo tele.
 - `juego.js`: reglas, rivales, reloj y controles.
 - `sonido.js`: conductor, música y efectos.
+- `oido.js`: respuestas por micrófono.
 - `preguntas.js` y `guion.js`: archivos generados, no se editan a mano.
 - `voz/`: frases del conductor y música en MP3.
 - `fuentes/`: textos de las preguntas, guion del conductor y programas que generan lo anterior.
 - `pruebas/`: partidas simuladas con el reloj acelerado.
+
+## Micrófono
+
+En Ajustes, o en «Verlo en la tele», elige «Hablando, me escucha el micrófono». Usa el reconocimiento de voz del navegador, que funciona en Chrome y necesita `https` o `localhost`. Chrome puede enviar el audio a Google para convertirlo en texto. Piso Falso no lo guarda. Si el micrófono no está disponible, la partida sigue y marcas tú si acertaste.
 
 ## Cambiar preguntas
 

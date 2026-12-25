@@ -30,7 +30,7 @@
 2;Es sinónimo de comienzo;Inicio;También es la página principal
 2;Dícese de quien gasta demasiado dinero;Derrochador|Derrochadora;No sabe ahorrar
 2;Es la persona que conduce un avión;Piloto;Va en la cabina
-2;Así se le dice a quien no tiene pelo;Calvo|Calva|Pelado|Pelada;En Chile le decimos pelado
+2;Así se le dice a quien no tiene pelo;Calvo|Calva|Pelado|Pelada;Le brilla la cabeza
 2;Lugar donde se guardan los aviones;Hangar;Queda en el aeropuerto
 2;Persona que no come carne;Vegetariano|Vegetariana;Prefiere las verduras
 2;Lugar donde se entierra a los muertos;Cementerio;Se llena el 1 de noviembre
@@ -182,7 +182,7 @@
 1;Bebida chilena con trigo y durazno deshidratado;Mote con huesillo|Mote con huesillos;Empieza con mote
 1;En México le dicen elote;Choclo|Maíz;Es amarillo y tiene granos
 1;Se hace con huevo batido en la sartén y se dobla;Omelette|Omelet|Tortilla;Tiene nombre francés
-2;Pan chileno que se parte en cuatro;Marraqueta|Pan batido|Pan francés;En Valparaíso le dicen pan batido
+2;Pan chileno que se parte en cuatro;Marraqueta|Pan batido|Pan francés;No falta en la mesa a la hora de once
 2;Pan chileno redondo y plano;Hallulla;Tiene doble ele dos veces
 2;Sándwich chileno de carne con queso derretido;Barros Luco;Lleva el apellido de un presidente
 2;Plato de Chiloé que se cocina en un hoyo con piedras calientes;Curanto;Lleva mariscos, carne y papas

@@ -45,8 +45,8 @@
 2;Sinónimo de flojo;Perezoso|Holgazán;También es un animal muy lento
 2;Es cambiar un texto de un idioma a otro;Traducir;Lo hace el traductor
 2;Partes en que se paga una compra grande con la tarjeta;Cuotas;Tres, seis o doce
-3;Casarse por segunda vez es casarse en segundas...;Nupcias;De ahí viene la palabra nupcial
-2;Es quitarle el agua a algo;Deshidratar;Lo contrario de hidratar
+3;Casarse por segunda vez es casarse en segundas...;Nupcias;Es otra forma de decir boda
+2;Es quitarle el agua a algo;Deshidratar;Se le hace a la fruta para guardarla más tiempo
 2;Es ponerse de rodillas;Arrodillarse|Hincarse;Se hace para pedir matrimonio
 2;Es respirar muy fuerte al dormir;Roncar;Molesta al que duerme al lado
 2;Es hablar en voz muy baja;Susurrar|Murmurar;Al oído

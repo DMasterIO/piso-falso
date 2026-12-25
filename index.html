@@ -58,8 +58,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--agua2)}
 .fila .bt.bmic,#bOir{flex:none}
 .omic{font-weight:800;line-height:1.2}
 .lnk.en{padding:0;min-height:0}
-.indice{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:4px 16px}
-.indice button{flex:none;min-height:44px;padding:6px 14px;border:0;border-radius:6px;background:var(--agua2);color:#fff;font-weight:800}
+.indice{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.indice button{flex:1 1 30%;min-height:44px;padding:6px 14px;border:0;border-radius:6px;background:var(--agua2);color:#fff;font-weight:800}
 .grupos{display:grid;gap:16px}
 .grupos .bloque{scroll-margin-top:12px}
 .grupos h2{margin-bottom:14px}
@@ -216,7 +216,7 @@ button.riv:disabled{cursor:default;opacity:.5}
  .legal{grid-column:1/-1}
  .grupos{columns:2;column-gap:18px;display:block}
  .grupos .bloque{break-inside:avoid;margin-bottom:18px}
- .indice{margin:0 0 14px;padding:0}
+ .indice button{flex:none}
  #juego{max-width:1280px;padding:16px 24px 32px;gap:14px}
  .mesa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch;min-height:min(calc(100vh - 116px),780px)}
  #tarjeta{padding:26px;align-content:center}

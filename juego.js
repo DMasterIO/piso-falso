@@ -7,7 +7,7 @@ const P=B.P.map((x,i)=>({id:i,q:x[0],a:x[1],v:x[2],t:x[3],d:x[4],h:x[5],x:!!x[6]
 
 /* ---------- guardado ---------- */
 const CLAVE="pisofalso1";
-const base={aj:{nivel:"1",letras:"0.33",lectura:"2",extra:"4",final:"120",pista:true,sobres:true,retiro:false,sonido:true,narra:"auto",musica:"50",volvoz:"100",tele:"0",respondo:"escribir",rol:"lider",ptipo:"normal",ptema:""},
+const base={aj:{nivel:"1",letras:"0.33",lectura:"2",extra:"4",final:"120",pista:true,sobres:true,retiro:false,sonido:true,narra:"auto",musica:"50",volvoz:"100",charla:"2",tele:"0",respondo:"escribir",rol:"lider",ptipo:"normal",ptema:""},
  v:2,n:P.length,vistos:{p:[],d:[],e:[],a:[]},mazo:[],tipos:[],tem:{},malas:[],part:0,finales:0,ganadas:0,mejor:0,duelos:0,mic1:true};
 const copia=x=>JSON.parse(JSON.stringify(x));
 let M=copia(base);
@@ -178,10 +178,14 @@ function pintaTiempo(q,tot){
 /* los concursantes hablan: globo sobre su cabeza y voz con su propio tono */
 function globo(p,t){document.querySelectorAll(".globo").forEach(e=>e.remove());const e=p&&t&&puesto(p);if(!e)return;const g=document.createElement("span");g.className="globo";g.textContent=t;e.append(g);}
 const largo=t=>SON.modo()==="no"?500+45*t.length:Math.min(900,200+20*t.length); // lo minimo que se queda en pantalla
-async function habla(p,seg,ms){if(!seg)return;globo(p,seg.t);await dice([seg],Math.max(ms||0,largo(seg.t)),p.tono);}
+async function habla(p,seg,ms){if(!seg)return;globo(p,seg.t.replace(/^[a-zñáéíóú]/,c=>c.toUpperCase()));await dice([seg],Math.max(ms||0,largo(seg.t)),p.tono);}
 async function comenta(seg,ms){if(!seg)return;voz(seg.t);await dice([seg],Math.max(ms||0,largo(seg.t)));}
 const azar=x=>Math.random()<x;
-const quiza=(x,f)=>azar(x)?f():Promise.resolve();
+/* cuanto conversan los concursantes: 1 poco, 2 harto, 3 sin parar */
+const ganas=()=>({1:.4,2:1,3:1.5})[M.aj.charla]||1;
+const quiza=(x,f)=>azar(Math.min(.97,x*ganas()))?f():Promise.resolve();
+const alguien=(k,l,x)=>{const c=l.filter(p=>p&&!p.human);return c.length&&azar(Math.min(.97,x*ganas()))?[c[az(c.length)],k]:null;}; // [persona, clave]
+const dichoPor=a=>a?[a[0],cr(a[1])]:[null,null];
 const cr=(k,p)=>fr("r_"+k+(k==="piensa"?"_"+(p.genio||"t"):""));
 /* conversacion mientras hay un aviso en pantalla: [persona o null, frase]. Se corta al tocar el boton */
 let turnoCharla=0;
@@ -224,10 +228,11 @@ async function preguntar(j,q,seg,o){
   campo(true,"Escribe tu respuesta");enfoca();
   let ultimo="",t0=0;const lec=narra||o.rebote?0:+M.aj.lectura;
   const r=await espera(ok=>{
-   let stop=null,pi=false,ani=azar(mic()?.15:.4),apu=azar(mic()?.4:.7),ant=99,arr=null,cierra=null;const agotado=agota(()=>ok({r:"tiempo"}));
+   let stop=null,pi=false,ani=azar(mic()?.15:.4),pica=!o.solo&&azar(.6*ganas())?9+Math.random()*4:0,apu=azar(mic()?.4:.7),ant=99,arr=null,cierra=null;const agotado=agota(()=>ok({r:"tiempo"}));
    const arranca=()=>{arr=null;cierra=oye(vs=>{if(delata(q))return;ultimo=vs[0];if(dicho(vs,q.ok,q.x)){ok({r:"ok"});return true;}if(o.paso&&dicePaso(vs)){ok({r:"paso"});return true;}});stop=reloj(seg,x=>{t0=seg-x;pintaTiempo(x,seg);
      if(x<=10&&Math.ceil(x)<ant&&x>0){if(ant===99)SON.tension(true);ant=Math.ceil(x);son.tic();}
      if(ani&&x<seg-8){ani=false;if(x>17&&!SON.habla())SON.narra([fr("anima")]);}
+     if(pica&&seg-x>=pica&&!SON.habla()){pica=0;const ot=D&&D.find(p=>p!==j&&!p.human);if(ot){const f=cr("pica");globo(ot,f.t);if(!mic())SON.narra([f],ot.tono);setTimeout(()=>{const g=document.querySelector(".globo");if(g&&g.textContent===f.t)globo();},3500);}}
      if(apu&&x<=9.8){apu=false;if(!SON.habla())SON.narra([fr("apura_tu")]);}
      if(!pi&&o.pista&&x<=15&&M.aj.pista){pi=true;voz("Pista: "+q.h);SON.narra([fr("pista"),q.kh]);}
      if(x<=0)agotado();});};
@@ -246,27 +251,27 @@ async function preguntar(j,q,seg,o){
  // rival simulado: piensa en voz alta, prueba, conversa y el conductor lo apura
  campo(false,"Responde "+j.nom);
  const N=niv(j),p=Math.max(.12,N[0]-(q.d-1)*N[1]-(o.n||0)*N[1]/8-(o.rebote?N[1]*2.6:0));
- const sabe=Math.random()<p,malas=q.p?equivocadas(q.p):[];let t=sabe?2.5+Math.random()*Math.min(11,seg-6):seg;
+ const sabe=Math.random()<p,malas=q.p?equivocadas(q.p):[];const G1=ganas(),t=sabe?(G1<1?2.5:4.5)+Math.random()*Math.min(G1<1?11:12,seg-8):seg;
  const plan=[],pon=(x,f,r)=>plan.push({t:x,f,r});
  const prueba=async()=>{const w=malas.pop();
-  if(w){if(azar(.5))await habla(j,cr("duda"));eco(w.t);await habla(j,w,500);son.mal();await comenta(azar(.6)?fr("noes_n",j.nom):fr("noes"));eco("");await quiza(.4,()=>habla(j,cr("fallo")));}
+  if(w){if(azar(.5))await habla(j,cr("duda"));eco(w.t);await habla(j,w,500);son.mal();await comenta(azar(.6)?fr("noes_n",j.nom):fr("noes"));eco("");await quiza(.65,()=>habla(j,cr("fallo")));}
   else{await habla(j,cr("duda"));}};
- const conversa=async()=>{const d=cr("di_r");await habla(j,d);await comenta(fr("di_c",null,d.i));};
+ const conversa=async()=>{const d=cr("di_r");await habla(j,d);await comenta(fr("di_c",null,d.i));await quiza(.35,()=>habla(j,cr("ret")));};
  const apura=()=>comenta(fr("apura",j.nom));
  pon(.8+Math.random(),()=>habla(j,cr("piensa",j)));
- if(sabe){if(t>7)pon(4,malas.length&&azar(.6)?prueba:azar(j.genio==="h"?.8:.45)?conversa:apura);
-  pon(t,async()=>{if(azar(.35))await habla(j,cr("sabe"));eco(q.a);await habla(j,q.ka,500);},"ok");}
- else if(o.paso){const x=6+Math.random()*7;if(azar(.6))pon(4,azar(.5)&&malas.length?prueba:conversa);pon(x,()=>habla(j,cr("paso")),"paso");}
- else{pon(4+Math.random()*2,malas.length?prueba:conversa);pon(seg*.36,apura);
+ if(sabe){if(t>6){const a=azar(j.genio==="h"?.75:.5)?conversa:malas.length?prueba:conversa;pon(3.2,azar(G1)?a:apura);if(t>12)pon(8.5,a===conversa&&malas.length?prueba:conversa);}
+  pon(t,async()=>{await quiza(.55,()=>habla(j,cr("sabe")));eco(q.a);await habla(j,q.ka,500);},"ok");}
+ else if(o.paso){const x=6+Math.random()*7;if(azar(.85*G1))pon(3.5,azar(.5)&&malas.length?prueba:conversa);pon(x,()=>habla(j,cr("paso")),"paso");}
+ else{pon(3+Math.random()*2,malas.length?prueba:conversa);pon(seg*.33,G1<1?apura:conversa);pon(seg*.42,apura);
   if(o.pista&&M.aj.pista)pon(seg-15,()=>{voz("Pista: "+q.h);return dice([fr("pista"),q.kh],largo(q.h));});
   if(seg>25)pon(seg-10,malas.length?prueba:azar(.5)?conversa:()=>habla(j,cr("nose")));pon(seg-4,()=>habla(j,cr("nose")));}
- const r=await actua(seg,()=>leido,plan,sabe?"ok":"tiempo",()=>azar(.7)?habla(j,cr("mmm")):apura());
+ const r=await actua(seg,()=>leido,plan,sabe?"ok":"tiempo",()=>azar(.5)?habla(j,cr("mmm")):azar(.6)?habla(j,cr("piensa",j)):apura());
  $("bAde").hidden=true;callar();return r;}
 /* lleva el turno de un concursante: hace cada cosa del plan cuando le toca y no deja silencios largos. Devuelve {r, dijo: si alcanzo a decir la respuesta} */
 function actua(seg,leido,plan,final,relleno){plan.sort((a,b)=>a.t-b.t);
  return espera(ok=>{let stop=null,arr=null,ocupado=false,ult=0;const salta=()=>ok({r:final});
   const arranca=()=>{arr=null;stop=reloj(seg,x=>{pintaTiempo(x,seg);const t=seg-x;if(ocupado){ult=t;return;}
-    if(relleno&&t-ult>4.2&&x>3&&!(plan.length&&plan[0].t-t<1.6))plan.unshift({t,f:relleno});
+    if(relleno&&t-ult>(ganas()<1?4.5:ganas()>1?1.6:2.6)&&x>3&&!(plan.length&&plan[0].t-t<1.6))plan.unshift({t,f:relleno});
     if(plan.length&&seg-x>=plan[0].t){const e=plan.shift();ocupado=true;if(e.r&&stop){stop();}
      e.f().then(()=>{ocupado=false;if(e.r)ok({r:e.r,dijo:true});},err=>{if(err!==FUERA)throw err;});}
     else if(x<=0)ok({r:final});});};
@@ -297,7 +302,7 @@ async function tres(j,set,it,seg,o){
  const bs=[...$("opc").children];let t0=0,leido=!!o.rebote||SON.modo()==="no";pintaTiempo(seg,seg);
  if(!leido){$("seg").textContent="Escucha";SON.narra([o.solo?null:fr(j.human?"turno_tu":"turno",j.nom),{k:"e"+set.id+"."+set.i.indexOf(it),t:it[0]+"."}]).then(()=>{leido=true;});}
  const p=niv(j)[2],sabe=Math.random()<p;let r;
- if(!j.human){const i=sabe?it[1]:(it[1]+1+az(2))%3;r=await actua(seg,()=>leido,[{t:.9+Math.random()*2,r:sabe?"ok":"mal",f:async()=>{bs[i].classList.add("elige");await habla(j,eoK(set,i),400);}}],sabe?"ok":"mal");r.i=i;}
+ if(!j.human){const i=sabe?it[1]:(it[1]+1+az(2))%3;r=await actua(seg,()=>leido,[{t:.9+Math.random()*2,r:sabe?"ok":"mal",f:async()=>{await quiza(.5,()=>habla(j,cr("rapido")));bs[i].classList.add("elige");await habla(j,eoK(set,i),400);}}],sabe?"ok":"mal");r.i=i;}
  else r=await espera(ok=>{
   let stop=null,arr=null,cierra=null;const al=alias(set),agotado=agota(()=>ok({r:"tiempo",i:-1}));
   const arranca=()=>{arr=null;cierra=oye(vs=>{for(const v of vs){const c=al.map((l,i)=>dicho([v],l,true)?i:-1).filter(i=>i>=0);if(c.length===1){ok({r:c[0]===it[1]?"ok":"mal",i:c[0]});return true;}}});stop=reloj(seg,x=>{t0=seg-x;pintaTiempo(x,seg);if(x<=0)agotado();});};
@@ -332,7 +337,7 @@ async function unaPista(j,A,k,seg){
   campo(false);return r;}
  campo(false,"Responde "+j.nom);
  const f=(k+1)/A.p.length,p=niv(j)[3]*f*f,sabe=Math.random()<p,otra=B.A.filter(x=>x.c===A.c&&x!==A&&!A.p.slice(0,k+1).some(y=>plano(y).includes(plano(x.a)))),w=!sabe&&azar(.45)&&otra.length?uno(otra):null;
- const r=await actua(seg,()=>leido,[{t:1+Math.random()*2,r:sabe?"ok":"mal",f:async()=>{if(sabe){await quiza(.4,()=>habla(j,cr("sabe")));await habla(j,{k:"ar"+A.id,t:A.a+"."},400);}
+ const r=await actua(seg,()=>leido,[{t:1+Math.random()*2,r:sabe?"ok":"mal",f:async()=>{if(sabe){await quiza(.6,()=>habla(j,cr("sabe")));await habla(j,{k:"ar"+A.id,t:A.a+"."},400);}
    else if(w){await habla(j,{k:"ar"+w.id,t:"¿"+w.a+"?"},400);await comenta(fr("noes"));}else await habla(j,cr("noad"),500);}}],sabe?"ok":"mal");
  $("bAde").hidden=true;callar();return r;}
 
@@ -368,7 +373,7 @@ const puesto=p=>document.querySelector(`.puesto[data-id="${p.id}"]`);
 function turno(p){globo();document.querySelectorAll(".puesto").forEach(e=>{e.classList.toggle("turno",e.dataset.id===String(p.id));e.querySelector(".piso").style.setProperty("--ab",0);});}
 function refrescaVidas(){if(D)D.forEach(p=>{const e=puesto(p);if(e)e.querySelector(".vd").innerHTML=puntos(p.vidas);});}
 async function caer(p){inp.blur();refrescaVidas();const e=puesto(p);if(e){e.classList.add("turno");try{e.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(x){}}
- const ot=D&&D.find(x=>x!==p);if(p.human){if(ot)await quiza(.6,()=>habla(ot,cr("gane")));}else await habla(p,cr("adios"));
+ const ot=D&&D.find(x=>x!==p);if(p.human){if(ot)await quiza(.85,()=>habla(ot,cr("gane")));}else await habla(p,cr("adios"));
  const d=dice([fr(p.human?"cae_tu":"cae",p.nom)],1500);await Promise.all([d,pausa(500).then(()=>{globo();if(e)e.classList.add("cae");son.cae();})]);}
 function escenaRonda(G,elegibles,alTocar){
  $("escena").innerHTML='<div class="ronda">'+G.puestos.map(p=>{
@@ -399,14 +404,14 @@ async function dueloTexto(G,l,r,tipo){
   const q=tipo==="desord"?pregDes(n):pregNormal(n);
   const o={rotulo:rot,n,dice:txt,pista:tipo!=="sinayuda",primera:n===0};txt="";
   const res=await preguntar(t,q,30,Object.assign({paso:t===l&&l.vidas>0},o));
-  if(res.r==="ok"){revela(q,true);voz(t.human?"¡Correcto! Es "+q.a+".":t.nom+" responde bien: "+q.a+".","ok");son.bien();if(t.human){await dice([elogio(res,30)],1100);await quiza(.22,()=>habla(t===l?r:l,cr("admira")));}else{await dice(res.dijo?[fr("bien",t.nom)]:[q.ka,fr("bien",t.nom)],1000);await quiza(.35,()=>habla(t,cr("celebra")));}t=t===l?r:l;}
+  if(res.r==="ok"){revela(q,true);voz(t.human?"¡Correcto! Es "+q.a+".":t.nom+" responde bien: "+q.a+".","ok");son.bien();if(t.human){await dice([elogio(res,30)],1100);await quiza(.5,()=>habla(t===l?r:l,cr("admira")));}else{await dice(res.dijo?[fr("bien",t.nom)]:[q.ka,fr("bien",t.nom)],1000);await quiza(.65,()=>habla(t,cr("celebra")));}t=t===l?r:l;}
   else if(t===l&&l.vidas>0&&res.r!=="mal"){ // paso
    l.vidas--;refrescaVidas();son.mal();
    voz((l.human?"Usaste una vida. ":l.nom+" pasa. ")+(r.human?"Ahora te toca a ti.":"Responde "+r.nom+"."));
    await dice(res.r==="paso"||!l.human?[l.human?fr("paso_tu",r.nom):fr("paso_ia",l.nom)]:[fr("tiempo"),fr("falla_tu",r.nom)],1400);
    const r2=await preguntar(r,q,20,{rotulo:rot,n,rebote:true,pista:tipo!=="sinayuda",dice:r.human?"Si aciertas, te quedas con la vida.":""});
    revela(q,r2.r==="ok");
-   if(r2.r==="ok"){r.vidas++;refrescaVidas();voz((r.human?"¡Correcto! Te quedas con la vida.":r.nom+" acierta y se queda con la vida.")+" Era "+q.a+".","ok");son.bien();if(r.human)await dice([fr("roba_tu")],1500);else{await dice(r2.dijo?[fr("roba",r.nom)]:[q.ka,fr("roba",r.nom)],1500);await quiza(.6,()=>habla(r,cr("robo")));}t=l;}
+   if(r2.r==="ok"){r.vidas++;refrescaVidas();voz((r.human?"¡Correcto! Te quedas con la vida.":r.nom+" acierta y se queda con la vida.")+" Era "+q.a+".","ok");son.bien();if(r.human)await dice([fr("roba_tu")],1500);else{await dice(r2.dijo?[fr("roba",r.nom)]:[q.ka,fr("roba",r.nom)],1500);await quiza(.9,()=>habla(r,cr("robo")));}t=l;}
    else{voz("Era "+q.a+".","no");await dice(r2.r==="mal"?[]:[fr("era"),q.ka],1500);if(await golpe(r))return true;voz((r.human?"Pierdes la vida que tenías.":r.nom+" pierde una vida.")+" Era "+q.a+".","no");await dice([fr(r.human?"pierde_tu":"pierde",r.nom)],1500);t=l;}
   }else{revela(q,false);voz((res.r==="mal"?"Era ":"Tiempo. Era ")+q.a+".","no");await dice(res.r==="mal"?[]:[fr("tiempo"),fr("era"),q.ka],1500);
    if(await golpe(t))return t===r;
@@ -421,7 +426,7 @@ async function dueloTres(G,l,r){
   if(!items.length){set=B.E[saca("e",B.E.map((_,i)=>i))];items=mezcla(set.i);voz("Cambian las opciones: "+set.t);await dice([fr("cambian"),etK()],2000);}
   const it=items.pop(),rebota=t===l&&l.vidas>0,sol=()=>eoK(set,it[1]);
   const res=await tres(t,set,it,5,{oculta:rebota});
-  if(res.r==="ok"){voz(t.human?"¡Correcto!":"Correcto para "+t.nom+".","ok");son.bien();await dice(t.human?[elogio(res)]:res.dijo?[fr("bien",t.nom)]:[sol(),fr("bien",t.nom)],800);if(!t.human)await quiza(.2,()=>habla(t,cr("celebra")));t=t===l?r:l;continue;}
+  if(res.r==="ok"){voz(t.human?"¡Correcto!":"Correcto para "+t.nom+".","ok");son.bien();await dice(t.human?[elogio(res)]:res.dijo?[fr("bien",t.nom)]:[sol(),fr("bien",t.nom)],800);await quiza(t.human?.2:.4,()=>habla(t.human?(t===l?r:l):t,cr(t.human?"admira":"celebra")));t=t===l?r:l;continue;}
   if(rebota){l.vidas--;refrescaVidas();son.mal();voz((l.human?"Pierdes una vida. ":l.nom+" falla. ")+(r.human?"Ahora te toca a ti.":"Responde "+r.nom+"."),"no");await dice([l.human?fr("falla_tu",r.nom):fr("falla_ia",l.nom)],1500);
    const r2=await tres(r,set,it,5,{rebote:true});
    if(r2.r==="ok"){r.vidas++;refrescaVidas();voz(r.human?"¡Correcto! Te quedas con la vida.":r.nom+" se queda con la vida.","ok");son.bien();await dice(r.human?[fr("roba_tu")]:r2.dijo?[fr("roba",r.nom)]:[sol(),fr("roba",r.nom)],1300);t=l;continue;}
@@ -445,7 +450,7 @@ async function dueloAdivina(G,l,r){
   if(yo){S.resp++;if(gana===yo)S.buenas++;else S.racha=0,S.malas.push({q:"Adivina ("+A.c.toLowerCase()+"): "+A.p.slice(-3).join(". ")+".",a:A.a,dijo,r:"mal"});}
   parte=parte===l?r:l;
   if(!gana){voz("Nadie acertó. Era "+A.a+". Vamos con otra.");await dice([fr("nadie"),fr("era"),arK],2200);continue;}
-  voz((gana.human?"¡Correcto! Es ":"Punto para "+gana.nom+". Es ")+A.a+".",gana.human?"ok":"no");son.bien();await dice(gana.human?[elogio()]:vista?[]:lo?[fr("bien",gana.nom)]:[arK,fr("bien",gana.nom)],1500);if(!gana.human)await quiza(.4,()=>habla(gana,cr("celebra")));
+  voz((gana.human?"¡Correcto! Es ":"Punto para "+gana.nom+". Es ")+A.a+".",gana.human?"ok":"no");son.bien();await dice(gana.human?[elogio()]:vista?[]:lo?[fr("bien",gana.nom)]:[arK,fr("bien",gana.nom)],1500);await quiza(gana.human?.5:.7,()=>habla(gana.human?(gana===l?r:l):gana,cr(gana.human?"admira":"celebra")));
   const p=gana===l?r:l,tenia=p.vidas>0;
   if(await golpe(p))return p===r;
   if(tenia&&gana===r){r.vidas++;refrescaVidas();}
@@ -466,7 +471,7 @@ async function huella(G,de){
  const antes=G.pozo;aplica(G,par[i],l);if(par[i]==="cero"||par[i]==="d2")son.mal();else son.plata();
  const malo=["cero","d2","x2","vida"].filter(x=>quedan.includes(x)).map(x=>rotM(x).toLowerCase());
  await aviso(rotM(par[i]),par[i]==="vida"?`Ahora tienes ${l.vidas} ${l.vidas===1?"vida":"vidas"}.`:`Tu pozo pasa de ${plata(antes)} a <b>${plata(G.pozo)}</b>.`,"Seguir",
-  `<p class="nota">En la otra estaba: ${rotM(par[1-i]).toLowerCase()}.${malo.length?" Siguen en juego: "+malo.join(", ")+".":""}</p>`,[fr("m"+par[i])]);
+  `<p class="nota">En la otra estaba: ${rotM(par[1-i]).toLowerCase()}.${malo.length?" Siguen en juego: "+malo.join(", ")+".":""}</p>`,null,[[null,fr("m"+par[i])],dichoPor(alguien("publico",G.puestos.filter(p=>!p.cayo),.75))]);
  return par[i];}
 
 /* ---------- programa completo ---------- */
@@ -477,8 +482,8 @@ const SOBRE={inmune:["Inmune","va directo al último duelo"],cambio:["Cambio","e
 const DSOBRE='<svg class="sobre" viewBox="0 0 150 90" aria-hidden="true"><path d="M4 26 75 4l71 22v60H4z" fill="#087B76"/><path d="M20 14h110v44H20z" fill="#fff"/><path d="M34 26h82M34 38h56" stroke="#052B2E" stroke-width="5"/><path d="M4 26l71 40 71-40v60H4z" fill="#0E9F98" stroke="#052B2E" stroke-width="3" stroke-linejoin="round"/></svg>';
 
 /* lo que se dice al empezar un duelo: presentacion, a veces una pregunta del conductor, y las reglas */
-function presenta(l,r,tipo,ult){const x=l.human?r:l,c=azar(.7)?fr("cong",x.nom):null;for(const n of[r,l])if(!n.human)SON.trae("bien.0."+n.nom);SON.trae("r_piensa_t.0");
- return[[null,ult?fr("ultimo"):l.human?fr("rival",r.nom):null],...(!l.human?[[x,cr("reto")]]:c?[[null,c],[x,fr("r_cona",null,c.i)]]:[]),[null,fr("com_"+tipo)]];}
+function presenta(l,r,tipo,ult){const x=l.human?r:l,c=azar(Math.min(1,.9*ganas()))?fr("cong",x.nom):null,c2=c&&azar(.45*ganas())?fr("cong",x.nom):null;for(const n of[r,l])if(!n.human)SON.trae("bien.0."+n.nom);SON.trae("r_piensa_t.0");
+ return[[null,ult?fr("ultimo"):l.human?fr("rival",r.nom):null],...(!l.human?[[x,cr("reto")]]:[...(c?[[null,c],[x,fr("r_cona",null,c.i)]]:[]),...(c2?[[null,c2],[x,fr("r_cona",null,c2.i)]]:[])]),[null,fr("com_"+tipo)]];}
 async function programa(inicio){
  nueva();const yoLider=inicio==="lider"||(inicio==="azar"&&az(11)===0);
  M.part++;barajaTemas();guardar();
@@ -490,7 +495,7 @@ async function programa(inicio){
  const pares=mezcla(PARES),sob=mezcla(["inmune","cambio","bloqueo",..."nnnnnnn"].map(x=>x==="n"?"nada":x));
  rivales.forEach((p,i)=>{p.par=pares[i];p.sobre=M.aj.sobres?sob[i]:"nada";});
  ver("juego");$("rotulo").textContent="";pintaPozo(G);escenaRonda(G);SON.cortina("entrada");SON.musica("sala");
- await aviso(yoLider?"Eres el líder":"Parte "+G.lider.nom,yoLider?"Tienes tres vidas y diez rivales por delante. La primera pregunta de cada duelo es para tu rival.":"Estás entre los diez rivales. Espera a que te elijan, gana tu duelo y pasas a ser líder.",yoLider?"Empezar":"Mirar los duelos",null,[yoLider?fr("intro_lider"):fr("intro_rival",G.lider.nom)]);
+ await aviso(yoLider?"Eres el líder":"Parte "+G.lider.nom,yoLider?"Tienes tres vidas y diez rivales por delante. La primera pregunta de cada duelo es para tu rival.":"Estás entre los diez rivales. Espera a que te elijan, gana tu duelo y pasas a ser líder.",yoLider?"Empezar":"Mirar los duelos",null,null,[[null,yoLider?fr("intro_lider"):fr("intro_rival",G.lider.nom)],...mezcla(ia).slice(0,ganas()<1?0:2).map(p=>[p,cr("hola")])]);
  let salta=false;
  for(;;){
   const viv=rivales.filter(p=>!p.cayo);if(!viv.length)break;
@@ -503,22 +508,22 @@ async function programa(inicio){
    let c;
    if(l.human){
     if(ult)c=viv[0];
-    else{panel(`<h2>Elige a tu rival</h2><div class="cuerpo"><p>El tablero marca: <b>${NTIPO[tipo]}</b>.</p><p class="nota">Te ${l.vidas===1?"queda":"quedan"} ${l.vidas} ${l.vidas===1?"vida":"vidas"}.</p></div>`);SON.narra([vetado?null:fr("tab_"+tipo),fr("elige")]);c=await elegir(G,cand);callar();}
+    else{panel(`<h2>Elige a tu rival</h2><div class="cuerpo"><p>El tablero marca: <b>${NTIPO[tipo]}</b>.</p><p class="nota">Te ${l.vidas===1?"queda":"quedan"} ${l.vidas} ${l.vidas===1?"vida":"vidas"}.</p><p class="dial" id="dial" role="status"></p></div>`);charla([[null,vetado?null:fr("tab_"+tipo)],[null,fr("elige")],dichoPor(alguien("elige",cand,.9)),dichoPor(alguien("elige",cand,.5))]);c=await elegir(G,cand);turnoCharla++;callar();}
    }else c=cand[az(cand.length)];
    let s=c.abierto||ult?null:c.sobre;c.abierto=true;
    const otros=libre().filter(p=>p!==c);
    if(s&&s!=="nada"&&!otros.length)s=null;
    if(!s||s==="nada"){
-    if(M.aj.sobres&&s==="nada"&&(l.human||c.human)){escenaRonda(G);await aviso("Confía en ti",(c.human?l.nom+" te eligió. Tu sobre":"El sobre de "+esc(c.nom))+" no cambia nada. A jugar.","Seguir",DSOBRE,[c.human?fr("te_eligen",l.nom):null,fr("s_nada")]);}
+    if(M.aj.sobres&&s==="nada"&&(l.human||c.human)){escenaRonda(G);await aviso("Confía en ti",(c.human?l.nom+" te eligió. Tu sobre":"El sobre de "+esc(c.nom))+" no cambia nada. A jugar.","Seguir",DSOBRE,null,[[null,c.human?fr("te_eligen",l.nom):null],[null,fr("s_nada")],dichoPor(alguien("elegido",[c],.85))]);}
     r=c;break;}
    const visible=l.human||c.human,tx=SOBRE[s];
    cro.push(nom(c)+" abre su sobre: "+tx[0].toLowerCase());
    if(s==="inmune")c.inmune=true;
    if(s==="bloqueo")vetado=c;
-   if(visible){escenaRonda(G);await aviso(tx[0],(c.human?l.nom+" te eligió, pero tu sobre te salva. Se llama «"+tx[0].toLowerCase()+"»: "+tx[1]+".":"El sobre de "+esc(c.nom)+" dice «"+tx[0].toLowerCase()+"»: "+tx[1]+"."),"Seguir",DSOBRE,[c.human?fr("te_eligen",l.nom):null,fr("s_"+s)]);}
+   if(visible){escenaRonda(G);await aviso(tx[0],(c.human?l.nom+" te eligió, pero tu sobre te salva. Se llama «"+tx[0].toLowerCase()+"»: "+tx[1]+".":"El sobre de "+esc(c.nom)+" dice «"+tx[0].toLowerCase()+"»: "+tx[1]+"."),"Seguir",DSOBRE,null,[[null,c.human?fr("te_eligen",l.nom):null],[null,fr("s_"+s)],dichoPor(alguien("salvado",[c],.85))]);}
    if(s==="cambio"){
     if(c.human){panel('<h2>Elige quién va por ti</h2><div class="cuerpo"><p>Esa persona juega este duelo en tu lugar.</p></div>');r=await elegir(G,otros);}
-    else{r=uno(otros);if(visible||r.human){escenaRonda(G);await aviso(r.human?"Te toca a ti":"Entra "+r.nom,esc(c.nom)+(r.human?" te eligió para jugar en su lugar.":" eligió a "+esc(r.nom)+"."),"Seguir",null,[r.human?fr("entra_tu"):fr("entra",r.nom)]);}}
+    else{r=uno(otros);if(visible||r.human){escenaRonda(G);await aviso(r.human?"Te toca a ti":"Entra "+r.nom,esc(c.nom)+(r.human?" te eligió para jugar en su lugar.":" eligió a "+esc(r.nom)+"."),"Seguir",null,null,[[null,r.human?fr("entra_tu"):fr("entra",r.nom)],dichoPor(alguien("entro",[r],.85))]);}}
     r.abierto=true;}
   }
   let ganaL;

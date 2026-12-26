@@ -1,4 +1,4 @@
-// Banco de preguntas propio. No son preguntas emitidas en el programa.
+// Banco de preguntas de Piso Falso. Se genera con fuentes/banco/build.py.
 window.BANCO={
 P:[
 ["Es lo contrario de barato","Caro",[],"Lenguaje",1,"Te duele en el bolsillo"],
@@ -76,7 +76,7 @@ P:[
 ["Ojos que no ven, corazón que no...","Siente",[],"Dichos y refranes",2,"Viene de sentir"],
 ["El que ríe último ríe...","Mejor",[],"Dichos y refranes",2,"Lo contrario de peor"],
 ["Dime con quién andas y te diré quién...","Eres",[],"Dichos y refranes",2,"Del verbo ser"],
-["A quien madruga Dios lo...","Ayuda",[],"Dichos y refranes",2,"Lo que hace el animador en este juego"],
+["A quien madruga Dios lo...","Ayuda",[],"Dichos y refranes",2,"Lo que hace el conductor en este juego"],
 ["No por mucho madrugar amanece más...","Temprano",[],"Dichos y refranes",2,"Lo contrario de tarde"],
 ["Cría cuervos y te sacarán los...","Ojos",[],"Dichos y refranes",2,"Son dos y ven"],
 ["Aunque la mona se vista de seda, mona se...","Queda",[],"Dichos y refranes",2,"Del verbo quedar"],
@@ -420,7 +420,7 @@ P:[
 ["Director de E.T. y Tiburón","Steven Spielberg",["Spielberg"],"Música, cine y TV",2,"También hizo Jurassic Park"],
 ["Actor de Titanic junto a Kate Winslet","Leonardo DiCaprio",["DiCaprio","Di Caprio"],"Música, cine y TV",2,"Se llama como un pintor genio"],
 ["Villano de La guerra de las galaxias que es padre de Luke","Darth Vader",["Vader"],"Música, cine y TV",2,"Respira fuerte"],
-["Teleserie de TVN en que un alcalde quería inaugurar el cementerio","Sucupira",[],"Música, cine y TV",2,"El alcalde era Federico Valdivieso"],
+["Teleserie chilena en que un alcalde quería inaugurar el cementerio","Sucupira",[],"Música, cine y TV",2,"El alcalde era Federico Valdivieso"],
 ["Autor de la historieta Condorito","Pepo",["René Ríos"],"Música, cine y TV",3,"Un apodo de cuatro letras"],
 ["Película de Andrés Wood sobre dos niños de 1973","Machuca",[],"Música, cine y TV",3,"Es el apellido de uno de ellos"],
 ["Bolerista chileno nacido en Rancagua","Lucho Gatica",["Gatica"],"Música, cine y TV",3,"Le decían el Rey del Bolero"],

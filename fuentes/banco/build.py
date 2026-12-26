@@ -95,5 +95,5 @@ def exacta(x): return x['t'] in('Palabras y verbos','Números y cálculo') or bo
 # gemelas.txt: otras palabras que salen con las mismas letras y tambien valen en 'letras desordenadas'
 GEM={k:v.split(',') for k,v in (l.strip().split(':') for l in open('gemelas.txt') if ':' in l)}
 def j(o): return json.dumps(o,ensure_ascii=False,separators=(',',':'))
-o='// Banco de preguntas propio. No son preguntas emitidas en el programa.\nwindow.BANCO={\nP:[\n'+',\n'.join(j([x['q'],x['a'],x['v'],x['t'],x['d'],x['h']]+([1] if exacta(x) else [])) for x in Q)+'\n],\nE:[\n'+',\n'.join(j(e) for e in E3)+'\n],\nA:[\n'+',\n'.join(j(a) for a in AD)+'\n],\nD:[\n'+',\n'.join(j(d) for d in D)+'\n],\nG:'+j(GEM)+'};\n'
+o='// Banco de preguntas de Piso Falso. Se genera con fuentes/banco/build.py.\nwindow.BANCO={\nP:[\n'+',\n'.join(j([x['q'],x['a'],x['v'],x['t'],x['d'],x['h']]+([1] if exacta(x) else [])) for x in Q)+'\n],\nE:[\n'+',\n'.join(j(e) for e in E3)+'\n],\nA:[\n'+',\n'.join(j(a) for a in AD)+'\n],\nD:[\n'+',\n'.join(j(d) for d in D)+'\n],\nG:'+j(GEM)+'};\n'
 open('../../preguntas.js','w').write(o)

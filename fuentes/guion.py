@@ -90,7 +90,7 @@ G={
 "mitad_pr":["Vamos en la mitad.", "Ya llevas la mitad. ¡Dale!"],
 "ultima_pr":["Esta es la última.", "La última, y descansamos."],
 "animo":["No pasa nada, a la próxima.", "Esa queda para repasar.", "Ahora ya la sabes.", "Equivocarse también es practicar.", "Anótala, que puede volver.", "Era difícil esa."],
-"pr_todas":["¡Todas buenas! Ya estás para el programa de verdad.", "¡Perfecto! No fallaste ninguna."],
+"pr_todas":["¡Todas buenas! Ya estás para una partida completa.", "¡Perfecto! No fallaste ninguna."],
 "pr_bien":["Muy buena práctica. Vas por buen camino.", "Buen resultado. Un par de detalles, y listo."],
 "pr_medio":["Nada mal, pero se puede más. Mira las que fallaste.", "Más o menos la mitad. Repasa y vuelve."],
 "pr_mal":["Hoy costó. Mira las respuestas y dale otra vez.", "Para eso es la práctica. Repasa, y vamos de nuevo."],

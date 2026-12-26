@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Piso Falso</title>
-<meta name="claude:search" content="Simulador no oficial para practicar el concurso Ahora Caigo de TVN en Chile. Incluye partidas completas contra diez rivales simulados, reloj de 30 segundos, vidas, sobres, huellas con dinero y juego final. También tiene práctica rápida por tema, un repaso de las falladas, un conductor con voz, música y un modo tele para verlo en pantalla grande y responder hablando al micrófono.">
+<meta name="claude:search" content="Juego de preguntas en español con duelos sobre un piso que se abre. Incluye partidas completas contra diez rivales simulados, reloj de 30 segundos, vidas, sobres, huellas con dinero y juego final. También tiene práctica rápida por tema, un repaso de las falladas, un conductor con voz, música y un modo tele para verlo en pantalla grande y responder hablando al micrófono.">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -308,7 +308,7 @@ button.riv:disabled{cursor:default;opacity:.5}
 <section class="pant" id="inicio">
  <div class="marca">
   <h1><span>Piso</span><span class="cae">falso</span></h1>
-  <p>Práctica no oficial para el concurso Ahora Caigo de TVN. Responde antes de que se abra el piso.</p>
+  <p>Diez rivales, treinta segundos y un piso que se abre. Responde antes de caer.</p>
   <div class="marcador" id="marcador"></div>
  </div>
  <div class="bloque arma">
@@ -322,7 +322,6 @@ button.riv:disabled{cursor:default;opacity:.5}
   <button class="bt grande coral" id="jEmpezar" type="button">Empezar</button>
   <p class="nota">Diez duelos y el juego final. Dura entre 15 y 30 minutos si llegas al final.</p>
  </div>
- <p class="nota legal">Hecho para practicar. No tiene relación con TVN ni con el programa. Las preguntas son propias, no son las que salen al aire.</p>
 </section>
 
 <section class="pant" id="practicar" hidden>
@@ -363,53 +362,43 @@ button.riv:disabled{cursor:default;opacity:.5}
  <div class="cab"><h1>Reglas</h1></div>
  <div class="sep dos">
  <div class="bloque txt">
-  <h2>Lo confirmado</h2>
-  <p>Sale de las bases de TVN, versión del 15 de mayo de 2026, y de dos capítulos de 2026 leídos en transcripción: el del 21 de mayo y el del 14 de septiembre.</p>
+  <h2>La partida</h2>
   <ul>
-   <li>Un líder se enfrenta a diez rivales, de a uno. El primer líder sale al azar.</li>
+   <li>Un líder se enfrenta a diez rivales, de a uno. Puedes partir como líder, como rival o al azar.</li>
    <li>La primera pregunta de cada duelo siempre es para el rival. Después se alternan.</li>
    <li>Hay 30 segundos por respuesta y equivocarse no descuenta. Cae quien se queda sin tiempo y sin vidas.</li>
    <li>El líder parte con tres vidas. Si dice «paso», el rival tiene 20 segundos para esa pregunta. Si acierta, se queda con la vida. Si falla, cae.</li>
+   <li>Si al líder se le acaba el tiempo y tiene vidas, cuenta como «paso».</li>
    <li>Un rival que tiene una vida robada la pierde en vez de caer.</li>
    <li>Si gana el rival, pasa a ser líder. Hereda el pozo y conserva solo las vidas que robó.</li>
    <li>Al ganar un duelo, el líder abre una de las dos huellas de ese rival. Hay montos de $50.000 a $700.000, multiplica por dos, divide por dos, pierde todo y vida extra.</li>
-   <li><b>Letras desordenadas:</b> 30 segundos para ordenar una palabra.</li>
-   <li><b>Entre tres:</b> tres opciones fijas y 5 segundos por respuesta.</li>
-   <li><b>Adivina:</b> se turnan las pistas, con 5 segundos y un solo intento por pista.</li>
-   <li><b>Sin ayuda:</b> el animador no da pistas. El último duelo se juega así.</li>
-   <li><b>Sobres:</b> inmune (va directo al último duelo), cambio (elige a quien lo reemplaza), bloqueo (el líder busca a otro) y confía en ti (no pasa nada).</li>
-   <li><b>Juego final:</b> diez preguntas en dos minutos, más 5 segundos por cada vida guardada. Con las diez se duplica el pozo. Si no, hay un premio de participación de $500.000.</li>
+   <li><b>Sobres:</b> inmune (va directo al último duelo), cambio (elige a quien lo reemplaza), bloqueo (el líder busca a otro) y confía en ti (no pasa nada). Hay uno de cada tipo especial y siete sin efecto.*</li>
+   <li><b>Juego final:</b> diez preguntas en dos minutos, más 5 segundos por cada vida guardada. Con las diez se duplica el pozo. Si no, hay un premio de participación de $500.000.*</li>
+   <li>Si lo activas, puedes retirarte antes del juego final con la mitad del pozo.*</li>
   </ul>
  </div>
  <div class="sep">
  <div class="bloque txt">
-  <h2>Lo que supuse</h2>
-  <p>No encontré estos datos, así que elegí un valor razonable. Los marcados con asterisco se cambian en Ajustes.</p>
+  <h2>Los juegos</h2>
   <ul>
-   <li>El animador da su pista cuando quedan 15 segundos.*</li>
-   <li>Los quince temas se van turnando, y ninguno vuelve hasta que salieron todos. Con los juegos pasa lo mismo.</li>
-   <li>El reloj parte cuando el conductor termina de leer la pregunta. En el juego final corre mientras lee.</li>
-   <li>Con el micrófono vale cualquier frase que contenga la respuesta, y en Adivina puedes decir más de una palabra mientras haya tiempo.*</li>
-   <li>Si respondes hablando sin micrófono, tú marcas si acertaste. Si dices que no, cuenta como fallo, porque ya viste la respuesta.*</li>
-   <li>El conductor, los concursantes, lo que dicen y la música son inventados. No imitan a nadie del programa.</li>
-   <li>Se ve cerca de una de cada tres letras, como en los videos que revisé.*</li>
-   <li>En Adivina hay 4 segundos extra, porque escribir es más lento que hablar.*</li>
-   <li>Si al líder se le acaba el tiempo y tiene vidas, cuenta como «paso».</li>
-   <li>En el juego final también se ven algunas letras.</li>
-   <li>Hay tres sobres especiales (uno de cada tipo) y siete sin efecto, como en septiembre. En el capítulo de mayo no hubo sobres.*</li>
-   <li>El nivel de los rivales es inventado.*</li>
-   <li>Una nota antigua de TVN habla de retirarse antes de la final con la mitad del pozo. No está en las bases de 2026, por eso viene apagado.*</li>
+   <li><b>Completar la palabra:</b> ves algunas letras de la respuesta, cerca de una de cada tres.*</li>
+   <li><b>Letras desordenadas:</b> 30 segundos para ordenar una palabra.</li>
+   <li><b>Entre tres:</b> tres opciones fijas y 5 segundos por respuesta.</li>
+   <li><b>Adivina:</b> se turnan las pistas, con 5 segundos y un solo intento por pista. Si escribes, tienes 4 segundos más.*</li>
+   <li><b>Sin ayuda:</b> el conductor no da pistas. El último duelo se juega así.</li>
   </ul>
  </div>
  <div class="bloque txt">
-  <h2>Cómo postular</h2>
-  <p>Según las bases, se puede postular todo el año con el formulario del llamado a casting que está en el sitio de TVN, o en los castings masivos que anuncie el canal.</p>
+  <h2>Bueno saber</h2>
   <ul>
-   <li>Hay que ser mayor de edad y vivir en Chile.</li>
-   <li>Tu salud tiene que permitirte la caída.</li>
-   <li>Si tienes más de 60 años, debes ir con un adulto menor de 60 que caiga por ti.</li>
+   <li>El reloj parte cuando el conductor termina de leer la pregunta. En el juego final corre mientras lee.</li>
+   <li>El conductor da su pista cuando quedan 15 segundos.*</li>
+   <li>Los quince temas se van turnando, y ninguno vuelve hasta que salieron todos. Con los juegos pasa lo mismo.</li>
+   <li>Con el micrófono vale cualquier frase que contenga la respuesta, y en Adivina puedes decir más de una palabra mientras haya tiempo.*</li>
+   <li>Si respondes hablando sin micrófono, tú marcas si acertaste. Si dices que no, cuenta como fallo, porque ya viste la respuesta.*</li>
+   <li>Tú eliges el nivel de los rivales y cuánto conversan.*</li>
   </ul>
-  <p>Revisa las bases vigentes antes de postular, porque TVN las cambia de vez en cuando.</p>
+  <p class="nota">Lo marcado con asterisco se cambia en Ajustes.</p>
  </div>
  </div></div>
 </section>
@@ -417,7 +406,7 @@ button.riv:disabled{cursor:default;opacity:.5}
 <section class="pant" id="ajustes" hidden>
  <div class="cab"><h1>Ajustes</h1><button class="bt claro" id="bVuelve" type="button" hidden>Volver al juego</button></div>
  <p class="nota" id="nSobre" hidden>El reloj está detenido. Los cambios en cómo respondes y en las letras rigen desde la próxima pregunta.</p>
- <div class="indice"><button type="button" data-a="s_resp">Respuestas</button><button type="button" data-a="s_sonido">Sonido</button><button type="button" data-a="s_dif">Dificultad</button><button type="button" data-a="s_prog">Programa</button><button type="button" data-a="s_pantalla">Pantalla</button><button type="button" data-a="s_datos">Datos</button></div>
+ <div class="indice"><button type="button" data-a="s_resp">Respuestas</button><button type="button" data-a="s_sonido">Sonido</button><button type="button" data-a="s_dif">Dificultad</button><button type="button" data-a="s_prog">Partida</button><button type="button" data-a="s_pantalla">Pantalla</button><button type="button" data-a="s_datos">Datos</button></div>
  <div class="grupos">
  <div class="bloque" id="s_resp"><h2>Respuestas</h2>
   <fieldset class="seg" data-aj="respondo" data-op="escribir:Escribiendo|mic:Con micrófono|voz:Me corrijo yo"><legend>Cómo respondes</legend></fieldset>
@@ -434,15 +423,15 @@ button.riv:disabled{cursor:default;opacity:.5}
  <div class="bloque" id="s_dif"><h2>Dificultad</h2>
   <fieldset class="seg" data-aj="nivel" data-op="a:Muy fácil|0:Fácil|1:Medio|2:Difícil|b:Experto|v:Variado"><legend>Nivel de los concursantes</legend></fieldset>
   <p class="nota">Cambia cuánto aciertan. En «Variado» cada uno tiene el suyo y lo ves al elegir rival.</p>
-  <fieldset class="seg" data-aj="letras" data-op="0.2:Pocas|0.33:Como en la tele|0.5:Muchas"><legend>Letras a la vista</legend></fieldset>
+  <fieldset class="seg" data-aj="letras" data-op="0.2:Pocas|0.33:Normal|0.5:Muchas"><legend>Letras a la vista</legend></fieldset>
   <label class="check"><input type="checkbox" data-aj="pista" id="c_pista"><span><b>Pista del conductor</b>Aparece cuando quedan 15 segundos.</span></label>
   <fieldset class="seg" data-aj="extra" data-op="0:5 s|4:9 s|8:13 s"><legend>Tiempo por pista en Adivina, si escribes</legend></fieldset>
-  <fieldset class="seg" data-aj="final" data-op="120:2 min, el real|150:2 min y medio|180:3 min"><legend>Tiempo del juego final</legend></fieldset>
+  <fieldset class="seg" data-aj="final" data-op="120:2 min|150:2 min y medio|180:3 min"><legend>Tiempo del juego final</legend></fieldset>
   <fieldset class="seg" data-aj="lectura" data-op="0:Nada|2:2 s|4:4 s|6:6 s"><legend>Tiempo para leer, si el conductor no habla</legend></fieldset>
  </div>
- <div class="bloque" id="s_prog"><h2>Programa</h2>
+ <div class="bloque" id="s_prog"><h2>Partida</h2>
   <label class="check"><input type="checkbox" data-aj="sobres" id="c_sobres"><span><b>Sobres de los concursantes</b>Inmune, cambio y bloqueo. Rige desde la próxima partida.</span></label>
-  <label class="check"><input type="checkbox" data-aj="retiro" id="c_retiro"><span><b>Poder retirarse antes de la final</b>Te llevas la mitad del pozo. No está en las bases de 2026.</span></label>
+  <label class="check"><input type="checkbox" data-aj="retiro" id="c_retiro"><span><b>Poder retirarse antes de la final</b>Te llevas la mitad del pozo.</span></label>
  </div>
  <div class="bloque" id="s_pantalla"><h2>Pantalla</h2>
   <fieldset class="seg" data-aj="tele" data-op="0:Normal|1:Tele, letra grande"><legend>Tamaño</legend></fieldset>
@@ -461,11 +450,11 @@ button.riv:disabled{cursor:default;opacity:.5}
 </section>
 </main>
 <div id="velo" hidden></div>
-<script>window.VER="?v=c503c8b4"</script>
-<script src="preguntas.js?v=c503c8b4"></script>
-<script src="guion.js?v=c503c8b4"></script>
-<script src="sonido.js?v=c503c8b4"></script>
-<script src="oido.js?v=c503c8b4"></script>
-<script src="juego.js?v=c503c8b4"></script>
+<script>window.VER="?v=d57fc551"</script>
+<script src="preguntas.js?v=d57fc551"></script>
+<script src="guion.js?v=d57fc551"></script>
+<script src="sonido.js?v=d57fc551"></script>
+<script src="oido.js?v=d57fc551"></script>
+<script src="juego.js?v=d57fc551"></script>
 </body>
 </html>

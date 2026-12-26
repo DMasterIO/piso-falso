@@ -1,6 +1,6 @@
 # Piso Falso
 
-Simulador no oficial para practicar la dinámica del concurso Ahora Caigo de TVN (Chile): duelos contra diez rivales, reloj, vidas, sobres, huellas y juego final. No tiene relación con TVN ni con el programa. Las preguntas, la música, el conductor y los dibujos son propios.
+Juego de preguntas en español: duelos contra diez rivales, reloj, vidas, sobres, huellas y un juego final, sobre un piso que se abre. Las preguntas, la música, el conductor y los dibujos son propios.
 
 ## Cómo abrirlo
 

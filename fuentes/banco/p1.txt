@@ -75,7 +75,7 @@
 2;Ojos que no ven, corazón que no...;Siente;Viene de sentir
 2;El que ríe último ríe...;Mejor;Lo contrario de peor
 2;Dime con quién andas y te diré quién...;Eres;Del verbo ser
-2;A quien madruga Dios lo...;Ayuda;Lo que hace el animador en este juego
+2;A quien madruga Dios lo...;Ayuda;Lo que hace el conductor en este juego
 2;No por mucho madrugar amanece más...;Temprano;Lo contrario de tarde
 2;Cría cuervos y te sacarán los...;Ojos;Son dos y ven
 2;Aunque la mona se vista de seda, mona se...;Queda;Del verbo quedar

@@ -78,7 +78,7 @@ function ver(id){for(const p of PANT)$(p).hidden=p!==id;const R=document.documen
  if(id!=="juego"&&id!=="fin"&&!S)SON.musica(null);
  if(id==="inicio")pintaInicio();if(id==="practicar")pintaPractica();if(id==="ajustes")pintaDatos();}
 function pintaInicio(){
- $("marcador").innerHTML=M.part?`<span><b>${M.part}</b>${M.part===1?"programa jugado":"programas jugados"}</span><span><b>${M.duelos}</b>${M.duelos===1?"duelo ganado":"duelos ganados"}</span><span><b>${M.finales}</b>${M.finales===1?"final":"finales"}</span><span><b>${plata(M.mejor)}</b>mejor premio</span>`:"";
+ $("marcador").innerHTML=M.part?`<span><b>${M.part}</b>${M.part===1?"partida jugada":"partidas jugadas"}</span><span><b>${M.duelos}</b>${M.duelos===1?"duelo ganado":"duelos ganados"}</span><span><b>${M.finales}</b>${M.finales===1?"final":"finales"}</span><span><b>${plata(M.mejor)}</b>mejor premio</span>`:"";
 }
 
 /* ---------- sesion cancelable y pausa ---------- */
@@ -208,7 +208,7 @@ const COMO={normal:"Escribe la palabra completa. Puedes intentarlo las veces que
  desord:"Ordena las letras y escribe la palabra. Puedes intentarlo las veces que quieras.",
  entre3:"Las tres opciones son las mismas todo el duelo. Hay 5 segundos por respuesta y un solo intento.",
  adivina:"Se turnan las pistas. Tienes un solo intento por pista. Gana quien descubra la respuesta.",
- sinayuda:"Es igual que completar la palabra, pero el animador no da pistas."};
+ sinayuda:"Es igual que completar la palabra, pero el conductor no da pistas."};
 const COMOM={normal:"Di la palabra en voz alta cuando termine la pregunta. Puedes intentarlo las veces que quieras. Para pasar, di «paso».",desord:"Ordena las letras y di la palabra en voz alta.",
  entre3:"Di una de las tres opciones, o tócala. Hay 5 segundos por respuesta.",adivina:"Se turnan las pistas. Si la sabes, dila en voz alta. Gana quien descubra la respuesta."};
 const COMOV={normal:"Di la palabra en voz alta, toca «¡La tengo!» y marca si acertaste.",desord:"Ordena las letras, di la palabra en voz alta, toca «¡La tengo!» y marca si acertaste.",
@@ -626,7 +626,7 @@ function fin(G,como,o){
  else if(como==="retiro")pintaFin(plata(pr),"Te retiraste antes de la final con la mitad del pozo.",d);
  else if(como==="final")pintaFin(o.n+" de 10",`No alcanzó para duplicar el pozo de ${plata(G.pozo)}. Te llevas el premio de participación de ${plata(pr)}.`,d);
  else pintaFin(plata(pr),"¡Ganaste! Botaste a los rivales, respondiste las diez y duplicaste el pozo.",d);}
-function finPractica(n,t){practicando=true;pintaFin(n+" de "+t,n===t?"Todas buenas. Prueba con un programa completo.":"Abajo están las respuestas. Las de completar la palabra quedan guardadas para repasarlas.",medio(),fr(n===t?"pr_todas":n/t>=.7?"pr_bien":n/t>=.4?"pr_medio":"pr_mal"));}
+function finPractica(n,t){practicando=true;pintaFin(n+" de "+t,n===t?"Todas buenas. Prueba con una partida completa.":"Abajo están las respuestas. Las de completar la palabra quedan guardadas para repasarlas.",medio(),fr(n===t?"pr_todas":n/t>=.7?"pr_bien":n/t>=.4?"pr_medio":"pr_mal"));}
 
 /* ---------- ajustes: cada control lleva data-aj y se repite donde haga falta ---------- */
 let sobre=false; // ajustes abiertos encima del juego

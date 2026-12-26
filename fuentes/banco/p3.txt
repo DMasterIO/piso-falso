@@ -38,7 +38,7 @@
 2;Director de E.T. y Tiburón;Steven Spielberg|Spielberg;También hizo Jurassic Park
 2;Actor de Titanic junto a Kate Winslet;Leonardo DiCaprio|DiCaprio|Di Caprio;Se llama como un pintor genio
 2;Villano de La guerra de las galaxias que es padre de Luke;Darth Vader|Vader;Respira fuerte
-2;Teleserie de TVN en que un alcalde quería inaugurar el cementerio;Sucupira;El alcalde era Federico Valdivieso
+2;Teleserie chilena en que un alcalde quería inaugurar el cementerio;Sucupira;El alcalde era Federico Valdivieso
 3;Autor de la historieta Condorito;Pepo|René Ríos;Un apodo de cuatro letras
 3;Película de Andrés Wood sobre dos niños de 1973;Machuca;Es el apellido de uno de ellos
 3;Bolerista chileno nacido en Rancagua;Lucho Gatica|Gatica;Le decían el Rey del Bolero

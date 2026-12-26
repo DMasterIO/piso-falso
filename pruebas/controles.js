@@ -1,6 +1,6 @@
 const {abre,esp,vis,ir,pone}=require('./base.js');const fs=require('fs');
 const src=fs.readFileSync(__dirname+'/../juego.js','utf8');global.window={};eval(fs.readFileSync(__dirname+'/../guion.js','utf8'));const G=window.GUION;
-const ks=new Set([...src.matchAll(/fr\(([^)]*?)[,)]/g)].flatMap(m=>[...m[1].matchAll(/"([^"]+)"/g)].map(x=>x[1])));console.log('claves sin guion:',[...ks].filter(k=>!G[k]).join(' '));
+const ks=new Set([...src.matchAll(/(?:fr|cr)\(([^)]*?)[,)]/g)].flatMap(m=>[...m[1].matchAll(/"([^"]+)"/g)].map(x=>x[1])));console.log('claves sin guion:',[...ks].filter(k=>!G[k]).join(' '));
 (async()=>{const X=abre({n:640,aj:{respondo:'voz'}},'si'),{w,d,errs}=X,$=i=>d.getElementById(i),key=k=>d.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true}));
 ir(d,'practicar');console.log('temas',d.querySelectorAll('#listaTemas label').length,$('pQue').textContent);pone(w,d,'tele','1',$('inicio'));console.log('tele',d.documentElement.className,vis($('notaTele')));
 $('jPrac').click();await esp(15);$('panel').querySelector('button').click();await esp(8);console.log('narrando',$('seg').textContent,'nav',$('nav').hidden);await esp(8);

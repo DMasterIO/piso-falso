@@ -1,17 +1,16 @@
 import re,json,subprocess,os,sys,hashlib
 from concurrent.futures import ThreadPoolExecutor
 AQUI=os.path.dirname(os.path.abspath(__file__));RAIZ=os.path.dirname(AQUI);TMP=os.environ.get('VOZ_TMP','/tmp/voz-piso-falso');os.makedirs(TMP,exist_ok=True)
-from guion import N,G
+from guion import N,G,R as DIALOGO
 js="global.window={};require('vm').runInThisContext(require('fs').readFileSync('preguntas.js','utf8'));console.log(JSON.stringify(window.BANCO))"
 B=json.loads(subprocess.check_output(['node','-e',js],cwd=RAIZ))
 packs=[]  # (nombre,[(clave,texto)])
-c=[]
-for k,v in G.items():
-    for i,t in enumerate(v):
-        if '{n}' in t:
-            for n in N:c.append((f'{k}.{i}.{n}',t.replace('{n}',n)))
-        else:c.append((f'{k}.{i}',t))
+c=[(f'{k}.{i}',t) for k,v in G.items() for i,t in enumerate(v) if '{n}' not in t]
 packs.append(('g',c))
+# un paquete por nombre, para bajar solo los de quienes juegan
+for x,n in enumerate(N):packs.append((f'n{x}',[(f'{k}.{i}.{n}',t.replace('{n}',n)) for k,v in G.items() for i,t in enumerate(v) if '{n}' in t]))
+# los concursantes usan esta misma voz, y la pagina les cambia el tono
+packs.append(('r',[(f'r_{k}.{i}',t) for k,v in DIALOGO.items() for i,t in enumerate(v)]))
 P=B['P']
 cortes=[(s,min(s+20,len(P))) for s in range(0,640,20)]+[(s,min(s+30,len(P))) for s in range(640,len(P),30)]
 for num,(a,b) in enumerate(cortes):
@@ -59,5 +58,5 @@ if __name__=='__main__':
     # manifiesto compacto: por paquete, claves y largos
     man={};
     for name,l in packs:man[name]=[[k for k,_ in l],[m[k][2] for k,_ in l]]
-    open(RAIZ+'/guion.js','w').write('// Guion del conductor y mapa de la voz grabada (sintetica, SVOX Pico).\nwindow.GUION='+json.dumps(G,ensure_ascii=False,indent=0)+';\nwindow.VOZ='+json.dumps(man,ensure_ascii=False,separators=(',',':'))+';\n')
+    open(RAIZ+'/guion.js','w').write('// Guion del conductor y mapa de la voz grabada (sintetica, SVOX Pico).\nwindow.GUION='+json.dumps({**G,**{'r_'+k:v for k,v in DIALOGO.items()}},ensure_ascii=False,indent=0)+';\nwindow.VOZ='+json.dumps(man,ensure_ascii=False,separators=(',',':'))+';\n')
     print(len(m),'clips',len(packs),'paquetes',tot/1e6,'MB')

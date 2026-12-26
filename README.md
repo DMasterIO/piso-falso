@@ -27,6 +27,10 @@ Luego abre http://localhost:8000.
 
 Los quince temas se turnan y ninguno vuelve hasta que salieron todos. Dentro de cada tema salen primero las que el jugador no ha visto y, cuando se acaban, las que vio hace más tiempo. Los tipos de duelo también se turnan de a cuatro.
 
+## Lo que dicen
+
+`fuentes/guion.py` tiene dos listas: `G`, lo que dice el conductor, y `R`, lo que dicen los concursantes. Agrega variantes al final de cada una y vuelve a grabar. Los concursantes usan la misma voz grabada, y la página les cambia el tono (`VOCES` en `juego.js`). `node pruebas/dialogos.js` muestra en texto lo que se dice en una partida.
+
 ## Micrófono
 
 En el inicio o en Ajustes, en «Cómo respondes», elige «Con micrófono». Usa el reconocimiento de voz del navegador, que funciona en Chrome y necesita `https` o `localhost`. Chrome puede enviar el audio a Google para convertirlo en texto. Piso Falso no lo guarda. Si el micrófono no está disponible, la partida sigue y marcas tú si acertaste.

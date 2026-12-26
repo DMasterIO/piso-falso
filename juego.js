@@ -63,7 +63,7 @@ const ROM={XVI:["dieciseis","16"],XIX:["diecinueve","19"],XX:["veinte","20"]};
 const alias=set=>set.o.map((o,i)=>{const ot=set.o.filter((_,k)=>k!==i).map(norma).join(" "),l=[o];for(const w of o.split(" ")){if(ROM[w])l.push(...ROM[w]);else if(w.length>3&&!set.o.some((x,k)=>k!==i&&plano(x).split(" ").includes(plano(w))))l.push(w);}return l;});
 /* abre el microfono; fn devuelve true si ya resolvio */
 function oye(fn){if(!mic())return()=>{};voz("Te escucho.");
- return OIDO.abre((vs,fin)=>{if(pausado)return;if(!fn(vs,fin))voz("Escuché: "+vs[0]);});}
+ return OIDO.abre((vs,fin)=>{if(pausado)return;if(!fn(vs,fin)){if(SON.habla())return;voz("Escuché: "+vs[0]);if(fin&&vs[0].trim().split(/\s+/).length<4&&Math.random()<.4)SON.narra([fr("noes")]);}});}
 /* el parlante no puede responder por ti: si lo que lee el conductor trae la respuesta, se ignora mientras habla */
 const delata=q=>SON.habla()&&dicho([q.q,q.h],q.ok,q.x);
 /* al acabarse el tiempo espera un momento si todavia hay voz por reconocer */
@@ -84,7 +84,7 @@ function pintaInicio(){
 /* ---------- sesion cancelable y pausa ---------- */
 const FUERA=Symbol("fuera");
 function nueva(){if(S)cortar();S={viva:true,rech:new Set(),malas:[],resp:0,buenas:0};pausado=false;return S;}
-function cortar(){const s=S;S=null;OIDO.apaga();if(!s)return;s.viva=false;callar();for(const r of [...s.rech])r(FUERA);s.rech.clear();}
+function cortar(){const s=S;S=null;turnoCharla++;OIDO.apaga();if(!s)return;s.viva=false;callar();for(const r of [...s.rech])r(FUERA);s.rech.clear();}
 function espera(monta){ // monta(resolver) devuelve limpieza
  const s=S;return new Promise((res,rej)=>{if(!s||!s.viva)return rej(FUERA);
   let limpia=null,listo=false;
@@ -98,7 +98,7 @@ function reloj(seg,cada){ // descuenta solo si se ve la pagina y no hay pausa
   queda=Math.max(0,queda-d);cada(queda/1000);},50);
  return()=>clearInterval(id);}
 // el conductor habla; sigue cuando termina y pasaron al menos ms
-async function dice(segs,ms){const p=SON.narra(segs);await Promise.all([pausa(ms||0),espera(ok=>{p.then(ok);return()=>{};})]);}
+async function dice(segs,ms,tono){const p=SON.narra(segs,tono);await Promise.all([pausa(ms||0),espera(ok=>{p.then(ok);return()=>{};})]);}
 const pausa=ms=>espera(ok=>reloj(ms/1000,q=>{if(q<=0)ok();}));
 
 /* ---------- nivel de los concursantes: [palabras, castigo por dificultad, entre tres, adivina] */
@@ -175,6 +175,18 @@ function pintaTiempo(q,tot){
  $("seg").textContent=q>=60?Math.floor(q/60)+":"+String(Math.floor(q%60)).padStart(2,"0"):q>=10?Math.ceil(q):q.toFixed(1).replace(".",",");
  $("tiempo").classList.toggle("poco",f<.34);
  const t=document.querySelector(".puesto.turno .piso");if(t)t.style.setProperty("--ab",1-f);}
+/* los concursantes hablan: globo sobre su cabeza y voz con su propio tono */
+function globo(p,t){document.querySelectorAll(".globo").forEach(e=>e.remove());const e=p&&t&&puesto(p);if(!e)return;const g=document.createElement("span");g.className="globo";g.textContent=t;e.append(g);}
+const largo=t=>SON.modo()==="no"?500+45*t.length:Math.min(900,200+20*t.length); // lo minimo que se queda en pantalla
+async function habla(p,seg,ms){if(!seg)return;globo(p,seg.t);await dice([seg],Math.max(ms||0,largo(seg.t)),p.tono);}
+async function comenta(seg,ms){if(!seg)return;voz(seg.t);await dice([seg],Math.max(ms||0,largo(seg.t)));}
+const azar=x=>Math.random()<x;
+const quiza=(x,f)=>azar(x)?f():Promise.resolve();
+const cr=(k,p)=>fr("r_"+k+(k==="piensa"?"_"+(p.genio||"t"):""));
+/* conversacion mientras hay un aviso en pantalla: [persona o null, frase]. Se corta al tocar el boton */
+let turnoCharla=0;
+function charla(l){const yo=++turnoCharla;(async()=>{for(const [p,seg] of l){if(yo!==turnoCharla)return;if(!seg)continue;const d=$("dial");
+  if(d)d.innerHTML=`<b>${p?esc(p.nom):"Conductor"}:</b> ${esc(seg.t)}`;if(p)await habla(p,seg);else await dice([seg],SON.modo()==="no"&&d?largo(seg.t):0);}})().catch(e=>{if(e!==FUERA)throw e;});}
 function voz(t,c){const v=$("voz");v.textContent=t||"";v.className=c||"";}
 function modo(m){$("pregunta").hidden=m!=="p";$("panel").hidden=m!=="x";}
 const inp=$("inp");
@@ -207,37 +219,69 @@ async function preguntar(j,q,seg,o){
  $("preg").textContent=q.q;pintaLetras(q);voz(o.dice||"");pintaTiempo(seg,seg);turno(j);
  $("bPaso").hidden=!(j.human&&o.paso);$("bAde").hidden=!!j.human;SON.tension(false);
  const narra=SON.modo()!=="no"&&!o.rebote;let leido=o.rebote||!narra;
- if(narra){$("seg").textContent="Escucha";SON.narra([o.solo?null:o.primera?fr(j.human?"primera_tu":"primera",j.nom):fr(j.human?"turno_tu":"turno",j.nom),q.kq]).then(()=>{leido=true;});}
+ if(narra){$("seg").textContent="Escucha";SON.narra([o.solo?o.intro||null:o.primera?fr(j.human?"primera_tu":"primera",j.nom):fr(j.human?"turno_tu":"turno",j.nom),q.kq]).then(()=>{leido=true;});}
  if(j.human){
   campo(true,"Escribe tu respuesta");enfoca();
   let ultimo="",t0=0;const lec=narra||o.rebote?0:+M.aj.lectura;
   const r=await espera(ok=>{
-   let stop=null,pi=false,ant=99,arr=null,cierra=null;const agotado=agota(()=>ok({r:"tiempo"}));
+   let stop=null,pi=false,ani=azar(mic()?.15:.4),apu=azar(mic()?.4:.7),ant=99,arr=null,cierra=null;const agotado=agota(()=>ok({r:"tiempo"}));
    const arranca=()=>{arr=null;cierra=oye(vs=>{if(delata(q))return;ultimo=vs[0];if(dicho(vs,q.ok,q.x)){ok({r:"ok"});return true;}if(o.paso&&dicePaso(vs)){ok({r:"paso"});return true;}});stop=reloj(seg,x=>{t0=seg-x;pintaTiempo(x,seg);
      if(x<=10&&Math.ceil(x)<ant&&x>0){if(ant===99)SON.tension(true);ant=Math.ceil(x);son.tic();}
+     if(ani&&x<seg-8){ani=false;if(x>17&&!SON.habla())SON.narra([fr("anima")]);}
+     if(apu&&x<=9.8){apu=false;if(!SON.habla())SON.narra([fr("apura_tu")]);}
      if(!pi&&o.pista&&x<=15&&M.aj.pista){pi=true;voz("Pista: "+q.h);SON.narra([fr("pista"),q.kh]);}
      if(x<=0)agotado();});};
    if(lec||!leido){if(lec)$("seg").textContent="Lee";arr=reloj(lec,x=>{if(x<=0&&leido){arr();arranca();}});}else arranca();
    const prueba=enter=>{const t=inp.value;if(t.trim())ultimo=t.trim();
      if(acierta(t,q.ok,enter&&!q.x))ok({r:"ok"});
-     else if(enter&&t.trim()){voz(q.tipo==="desord"&&juego_letras(t)===juego_letras(q.a)?"«"+t.trim()+"» usa las mismas letras, pero buscamos otra.":"«"+t.trim()+"» no es. Sigue intentando.","no");son.mal();sacude();if(!SON.habla())SON.narra([fr("noes")]);inp.value="";eco("");}};
+     else if(enter&&t.trim()){voz(q.tipo==="desord"&&juego_letras(t)===juego_letras(q.a)?"«"+t.trim()+"» usa las mismas letras, pero buscamos otra.":"«"+t.trim()+"» no es. Sigue intentando.","no");son.mal();sacude();if(!SON.habla())SON.narra([fr(cerca(t,q.ok)?"casi":"noes")]);inp.value="";eco("");}};
    const e1=()=>{eco(inp.value);prueba(false);},e2=e=>{e.preventDefault();prueba(true);inp.focus({preventScroll:true});},e3=()=>ok({r:"paso"}),e4=()=>ok({r:"tengo"});
    inp.addEventListener("input",e1);$("form").addEventListener("submit",e2);$("bPaso").addEventListener("click",e3);$("bTengo").addEventListener("click",e4);
    return()=>{if(cierra)cierra();if(arr)arr();if(stop)stop();inp.removeEventListener("input",e1);$("form").removeEventListener("submit",e2);$("bPaso").removeEventListener("click",e3);$("bTengo").removeEventListener("click",e4);};});
   r.dijo=ultimo;r.seg=t0;callar();SON.tension(false);
   if(r.r==="tengo"){revela(q,true);r.r=await juzga(q.ka)?"ok":"mal";}
   campo(false);$("bPaso").hidden=true;
-  S.resp++;cuenta(q,r.r==="ok");if(r.r==="ok"){S.buenas++;S.tsum=(S.tsum||0)+t0;guardar();}else anota(q,r);
+  S.resp++;cuenta(q,r.r==="ok");if(r.r==="ok"){S.buenas++;S.tsum=(S.tsum||0)+t0;guardar();}else{S.racha=0;anota(q,r);}
   return r;}
- // rival simulado
+ // rival simulado: piensa en voz alta, prueba, conversa y el conductor lo apura
  campo(false,"Responde "+j.nom);
  const N=niv(j),p=Math.max(.12,N[0]-(q.d-1)*N[1]-(o.n||0)*N[1]/8-(o.rebote?N[1]*2.6:0));
- const sabe=Math.random()<p,cuando=sabe?2+Math.random()*Math.min(9,seg-4):seg;
- const r=await espera(ok=>{const fin=()=>ok({r:sabe?"ok":"tiempo"});let stop=null,arr=null;
-  const arranca=()=>{arr=null;stop=reloj(seg,x=>{pintaTiempo(x,seg);if(seg-x>=cuando||x<=0)fin();});};
-  if(leido)arranca();else arr=reloj(0,()=>{if(leido){arr();arranca();}});
-  $("bAde").addEventListener("click",fin);return()=>{if(arr)arr();if(stop)stop();$("bAde").removeEventListener("click",fin);};});
+ const sabe=Math.random()<p,malas=q.p?equivocadas(q.p):[];let t=sabe?2.5+Math.random()*Math.min(11,seg-6):seg;
+ const plan=[],pon=(x,f,r)=>plan.push({t:x,f,r});
+ const prueba=async()=>{const w=malas.pop();
+  if(w){if(azar(.5))await habla(j,cr("duda"));eco(w.t);await habla(j,w,500);son.mal();await comenta(azar(.6)?fr("noes_n",j.nom):fr("noes"));eco("");await quiza(.4,()=>habla(j,cr("fallo")));}
+  else{await habla(j,cr("duda"));}};
+ const conversa=async()=>{const d=cr("di_r");await habla(j,d);await comenta(fr("di_c",null,d.i));};
+ const apura=()=>comenta(fr("apura",j.nom));
+ pon(.8+Math.random(),()=>habla(j,cr("piensa",j)));
+ if(sabe){if(t>7)pon(4,malas.length&&azar(.6)?prueba:azar(j.genio==="h"?.8:.45)?conversa:apura);
+  pon(t,async()=>{if(azar(.35))await habla(j,cr("sabe"));eco(q.a);await habla(j,q.ka,500);},"ok");}
+ else if(o.paso){const x=6+Math.random()*7;if(azar(.6))pon(4,azar(.5)&&malas.length?prueba:conversa);pon(x,()=>habla(j,cr("paso")),"paso");}
+ else{pon(4+Math.random()*2,malas.length?prueba:conversa);pon(seg*.36,apura);
+  if(o.pista&&M.aj.pista)pon(seg-15,()=>{voz("Pista: "+q.h);return dice([fr("pista"),q.kh],largo(q.h));});
+  if(seg>25)pon(seg-10,malas.length?prueba:azar(.5)?conversa:()=>habla(j,cr("nose")));pon(seg-4,()=>habla(j,cr("nose")));}
+ const r=await actua(seg,()=>leido,plan,sabe?"ok":"tiempo",()=>azar(.7)?habla(j,cr("mmm")):apura());
  $("bAde").hidden=true;callar();return r;}
+/* lleva el turno de un concursante: hace cada cosa del plan cuando le toca y no deja silencios largos. Devuelve {r, dijo: si alcanzo a decir la respuesta} */
+function actua(seg,leido,plan,final,relleno){plan.sort((a,b)=>a.t-b.t);
+ return espera(ok=>{let stop=null,arr=null,ocupado=false,ult=0;const salta=()=>ok({r:final});
+  const arranca=()=>{arr=null;stop=reloj(seg,x=>{pintaTiempo(x,seg);const t=seg-x;if(ocupado){ult=t;return;}
+    if(relleno&&t-ult>4.2&&x>3&&!(plan.length&&plan[0].t-t<1.6))plan.unshift({t,f:relleno});
+    if(plan.length&&seg-x>=plan[0].t){const e=plan.shift();ocupado=true;if(e.r&&stop){stop();}
+     e.f().then(()=>{ocupado=false;if(e.r)ok({r:e.r,dijo:true});},err=>{if(err!==FUERA)throw err;});}
+    else if(x<=0)ok({r:final});});};
+  if(leido())arranca();else arr=reloj(0,()=>{if(leido()){arr();arranca();}});
+  $("bAde").addEventListener("click",salta);return()=>{if(arr)arr();if(stop)stop();$("bAde").removeEventListener("click",salta);};});}
+/* respuestas equivocadas creibles: de preguntas que piden lo mismo ("Es la capital de", "Autor de", "Resultado de") */
+const MISMA=/^es la (capital|moneda|ciencia)|^es el (elemento|lugar)|^resultado de|^cantidad de|^es la persona/;
+const PARECE={};{for(const x of P){const l=plano(x.q),k=MISMA.test(l)?x.c+(/^(resultado|cantidad)/.test(l)?"#":""):x.x||x.c!==x.t||/^es /.test(l)?"":x.t+l.split(" ")[0];if(k&&!/\.\.\.$/.test(x.q)){(PARECE[k]=PARECE[k]||[]).push(x);x.k=k;}}}
+const COMUN=/^(el|la|los|las|en|un|una|lo|se|dos|que|es|asi|a|al|por|si|le)$/;
+function equivocadas(x){const g=x.k&&!COMUN.test(plano(x.q).split(" ")[0].replace(/^es$/,""))?PARECE[x.k]:null;if(!g)return[];
+ const L=norma(x.a).length,ok=[x.a,...x.v],c=g.filter(y=>y!==x&&y.a.length<24&&!dicho([y.a],ok)&&!dicho([x.a],[y.a,...y.v])&&!plano(x.q).includes(plano(y.a)));
+ c.sort((a,b)=>Math.abs(norma(a.a).length-L)-Math.abs(norma(b.a).length-L));const v=new Set(),u=[];for(const y of mezcla(c.slice(0,10)))if(!v.has(norma(y.a))){v.add(norma(y.a));u.push({k:"a"+y.id,t:y.a+"."});}return u.slice(0,3);}
+/* como celebra el conductor un acierto tuyo */
+function elogio(r,seg){const n=S.racha=(S.racha||0)+1;if([3,5,8].includes(n))return fr("racha"+n);if(r&&seg&&r.seg>seg-3.5)return fr("justo");if(r&&r.seg>0&&r.seg<3.5&&azar(.6))return fr("rapido");return fr("bien_tu");}
+const cerca=(t,l)=>l.some(x=>{const a=norma(t),b=norma(x);if(b.length<5||Math.abs(a.length-b.length)>2)return false;const m=Array.from({length:a.length+1},(_,i)=>[i]);for(let k=1;k<=b.length;k++)m[0][k]=k;for(let i=1;i<=a.length;i++)for(let k=1;k<=b.length;k++)m[i][k]=Math.min(m[i-1][k]+1,m[i][k-1]+1,m[i-1][k-1]+(a[i-1]===b[k-1]?0:1));return m[a.length][b.length]<=2;});
 function sacude(){const c=$("form");c.classList.remove("tiembla");void c.offsetWidth;c.classList.add("tiembla");}
 function anota(q,r){S.malas.push({q:q.tipo==="desord"?"Letras desordenadas: "+q.letras.join(" "):q.q,a:q.a,dijo:r.dijo||"",r:r.r});
  if(q.p){M.malas=M.malas.filter(x=>x!==q.q);M.malas.push(q.q);if(M.malas.length>150)M.malas.shift();guardar();}}
@@ -252,18 +296,18 @@ async function tres(j,set,it,seg,o){
  $("opc").innerHTML=set.o.map((x,i)=>`<button type="button" data-i="${i}" ${j.human?"":"disabled"}>${esc(x)}</button>`).join("");
  const bs=[...$("opc").children];let t0=0,leido=!!o.rebote||SON.modo()==="no";pintaTiempo(seg,seg);
  if(!leido){$("seg").textContent="Escucha";SON.narra([o.solo?null:fr(j.human?"turno_tu":"turno",j.nom),{k:"e"+set.id+"."+set.i.indexOf(it),t:it[0]+"."}]).then(()=>{leido=true;});}
- const p=niv(j)[2],sabe=Math.random()<p,cuando=1.2+Math.random()*2.4;
- const r=await espera(ok=>{
+ const p=niv(j)[2],sabe=Math.random()<p;let r;
+ if(!j.human){const i=sabe?it[1]:(it[1]+1+az(2))%3;r=await actua(seg,()=>leido,[{t:.9+Math.random()*2,r:sabe?"ok":"mal",f:async()=>{bs[i].classList.add("elige");await habla(j,eoK(set,i),400);}}],sabe?"ok":"mal");r.i=i;}
+ else r=await espera(ok=>{
   let stop=null,arr=null,cierra=null;const al=alias(set),agotado=agota(()=>ok({r:"tiempo",i:-1}));
-  const arranca=()=>{arr=null;if(j.human)cierra=oye(vs=>{for(const v of vs){const c=al.map((l,i)=>dicho([v],l,true)?i:-1).filter(i=>i>=0);if(c.length===1){ok({r:c[0]===it[1]?"ok":"mal",i:c[0]});return true;}}});stop=reloj(seg,x=>{t0=seg-x;pintaTiempo(x,seg);if(!j.human&&t0>=cuando)ia();else if(x<=0)agotado();});};
+  const arranca=()=>{arr=null;cierra=oye(vs=>{for(const v of vs){const c=al.map((l,i)=>dicho([v],l,true)?i:-1).filter(i=>i>=0);if(c.length===1){ok({r:c[0]===it[1]?"ok":"mal",i:c[0]});return true;}}});stop=reloj(seg,x=>{t0=seg-x;pintaTiempo(x,seg);if(x<=0)agotado();});};
   if(leido)arranca();else arr=reloj(0,()=>{if(leido){arr();arranca();}});
-  const ia=()=>ok(sabe?{r:"ok",i:it[1]}:{r:"mal",i:(it[1]+1+az(2))%3});
   const cl=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const i=+b.dataset.i;ok({r:i===it[1]?"ok":"mal",i});};
-  $("opc").addEventListener("click",cl);if(!j.human)$("bAde").addEventListener("click",ia);
-  return()=>{if(cierra)cierra();if(arr)arr();if(stop)stop();$("opc").removeEventListener("click",cl);$("bAde").removeEventListener("click",ia);};});
+  $("opc").addEventListener("click",cl);
+  return()=>{if(cierra)cierra();if(arr)arr();if(stop)stop();$("opc").removeEventListener("click",cl);};});
  $("bAde").hidden=true;callar();bs.forEach((b,i)=>{b.disabled=true;if(i===r.i&&r.r!=="ok")b.classList.add("mal");});
  if(r.r==="ok"||!o.oculta)bs[it[1]].classList.add("bien");
- if(j.human){S.resp++;if(r.r==="ok"){S.buenas++;S.tsum=(S.tsum||0)+t0;}else S.malas.push({q:set.t+" "+it[0],a:set.o[it[1]],dijo:r.i>=0?set.o[r.i]:"",r:r.r});}
+ if(j.human){S.resp++;r.seg=t0;if(r.r==="ok"){S.buenas++;S.tsum=(S.tsum||0)+t0;}else S.racha=0,S.malas.push({q:set.t+" "+it[0],a:set.o[it[1]],dijo:r.i>=0?set.o[r.i]:"",r:r.r});}
  return r;}
 
 /* Adivina: una pista. "quema": en voz alta, pidio la respuesta y no era */
@@ -287,9 +331,9 @@ async function unaPista(j,A,k,seg){
   callar();if(r.r==="tengo")r.r=await juzga({k:"ar"+A.id,t:A.a+"."})?"ok":"quema";
   campo(false);return r;}
  campo(false,"Responde "+j.nom);
- const f=(k+1)/A.p.length,p=niv(j)[3]*f*f,sabe=Math.random()<p,cuando=1.5+Math.random()*2.5;
- const r=await espera(ok=>{const fin=()=>ok({r:sabe?"ok":"mal"});const stop=conReloj(x=>{pintaTiempo(x,seg);if(seg-x>=cuando)fin();});
-  $("bAde").addEventListener("click",fin);return()=>{stop();$("bAde").removeEventListener("click",fin);};});
+ const f=(k+1)/A.p.length,p=niv(j)[3]*f*f,sabe=Math.random()<p,otra=B.A.filter(x=>x.c===A.c&&x!==A&&!A.p.slice(0,k+1).some(y=>plano(y).includes(plano(x.a)))),w=!sabe&&azar(.45)&&otra.length?uno(otra):null;
+ const r=await actua(seg,()=>leido,[{t:1+Math.random()*2,r:sabe?"ok":"mal",f:async()=>{if(sabe){await quiza(.4,()=>habla(j,cr("sabe")));await habla(j,{k:"ar"+A.id,t:A.a+"."},400);}
+   else if(w){await habla(j,{k:"ar"+w.id,t:"¿"+w.a+"?"},400);await comenta(fr("noes"));}else await habla(j,cr("noad"),500);}}],sabe?"ok":"mal");
  $("bAde").hidden=true;callar();return r;}
 
 /* ---------- personas ---------- */
@@ -308,6 +352,8 @@ function dibujo(p){
   `<g fill="${pe}">${rulo([[27,18,7],[34,13,7],[42,12,7],[50,15,7],[55,21,6],[24,24,6]])}</g>`][es];
  const extra=(p.f.ba?`<path d="M23 38q17 9 34 0 0 16-17 16t-17-16z" fill="${pe}"/><path d="M34 45q6 4 12 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`:"")+(p.f.le?`<path d="M28 32h9v7h-9zM43 32h9v7h-9zM37 35h6" fill="none" stroke="#052B2E" stroke-width="2"/>`:"");
  return `<svg viewBox="0 0 80 108" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${atras}<path d="M28 82h10v26H27zM42 82h10l1 26H42z" fill="#052B2E"/><path d="M18 62q2-8 14-9h16q12 1 14 9l4 26-9 1-2-10v7H25v-7l-2 10-9-1z" fill="${ro}"/><path d="M35 46h10v9q-5 5-10 0z" fill="${pi}"/><ellipse cx="40" cy="34" rx="17" ry="19" fill="${pi}"/>${p.f.ba?extra+cab:cab+extra}<circle cx="33" cy="36" r="2" fill="#052B2E"/><circle cx="47" cy="36" r="2" fill="#052B2E"/>${p.f.ba?"":'<path d="M35 45q5 4 10 0" fill="none" stroke="#052B2E" stroke-width="2" stroke-linecap="round"/>'}</svg>`;}
+/* voz y genio de cada concursante: mas de 1 es mas agudo que el conductor; n nervioso, c confiado, h conversador, t tranquilo */
+const VOCES=[[1.14,"h"],[.9,"c"],[1.2,"n"],[.94,"t"],[1.22,"c"],[.88,"t"],[1.16,"h"],[1.06,"n"],[1.1,"h"],[.92,"n"],[1.18,"t"],[.86,"h"],[1.13,"c"],[1.05,"c"],[1.17,"n"],[.89,"h"]];
 const facha=i=>{const g=GENTE[i];return{pi:PIEL[g[2]],pe:PELO[g[3]],ro:ROPA[g[4]],es:g[5],le:g[6],ba:g[7]};};
 const MIA={pi:PIEL[0],pe:PELO[0],ro:ROPA[1],es:0,le:0,ba:0};
 const PISO='<span class="piso"><i></i><i></i></span>';
@@ -319,9 +365,11 @@ function escenaDuelo(l,r){D=[l,r];const c=(p,rol)=>`<div class="puesto" data-id=
  $("escena").innerHTML=`<div class="duelo">${c(l,"líder")}${c(r,"rival")}</div>`;}
 function escenaSolo(p){D=null;$("escena").innerHTML=`<div class="duelo" style="grid-template-columns:1fr"><div class="puesto turno" data-id="${p.id}"><div class="nom">Tú</div><div class="vd">${puntos(p.vidas||0)}</div>${dibujo(p)}${PISO}</div></div>`;}
 const puesto=p=>document.querySelector(`.puesto[data-id="${p.id}"]`);
-function turno(p){document.querySelectorAll(".puesto").forEach(e=>{e.classList.toggle("turno",e.dataset.id===String(p.id));e.querySelector(".piso").style.setProperty("--ab",0);});}
+function turno(p){globo();document.querySelectorAll(".puesto").forEach(e=>{e.classList.toggle("turno",e.dataset.id===String(p.id));e.querySelector(".piso").style.setProperty("--ab",0);});}
 function refrescaVidas(){if(D)D.forEach(p=>{const e=puesto(p);if(e)e.querySelector(".vd").innerHTML=puntos(p.vidas);});}
-async function caer(p){inp.blur();refrescaVidas();const e=puesto(p);if(e){e.classList.add("turno","cae");try{e.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(x){}}son.cae();await dice([fr(p.human?"cae_tu":"cae",p.nom)],1100);}
+async function caer(p){inp.blur();refrescaVidas();const e=puesto(p);if(e){e.classList.add("turno");try{e.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(x){}}
+ const ot=D&&D.find(x=>x!==p);if(p.human){if(ot)await quiza(.6,()=>habla(ot,cr("gane")));}else await habla(p,cr("adios"));
+ const d=dice([fr(p.human?"cae_tu":"cae",p.nom)],1500);await Promise.all([d,pausa(500).then(()=>{globo();if(e)e.classList.add("cae");son.cae();})]);}
 function escenaRonda(G,elegibles,alTocar){
  $("escena").innerHTML='<div class="ronda">'+G.puestos.map(p=>{
   const el=elegibles&&elegibles.includes(p),l=p===G.lider,et=p.cayo?"cayó":l?"líder":p.inmune?"inmune":p.vidas?"con vida":M.aj.nivel==="v"&&!p.human?NNIV[p.niv]:p.lugar;
@@ -330,11 +378,12 @@ function escenaRonda(G,elegibles,alTocar){
 
 /* ---------- panel ---------- */
 function panel(html){modo("x");$("panel").innerHTML=html;}
-function aviso(tit,txt,bot,extra,segs){
+function aviso(tit,txt,bot,extra,segs,lineas){
  if(S)S.mr=null;
  if(segs)SON.narra(segs);
- panel(`<h2>${esc(tit)}</h2><div class="cuerpo"><p>${txt}</p>${extra||""}<div class="fila">${[].concat(bot||"Seguir").map((b,i)=>`<button type="button" class="bt${i?" borde":""}" data-b="${i}">${esc(b)}</button>`).join("")}</div></div>`);
- return espera(ok=>{const h=e=>{const b=e.target.closest("[data-b]");if(b){callar();ok(+b.dataset.b);}};$("panel").addEventListener("click",h);const f=$("panel").querySelector("[data-b]");try{f.focus({preventScroll:true});}catch(x){}
+ panel(`<h2>${esc(tit)}</h2><div class="cuerpo"><p>${txt}</p>${extra||""}<p class="dial" id="dial" role="status"></p><div class="fila">${[].concat(bot||"Seguir").map((b,i)=>`<button type="button" class="bt${i?" borde":""}" data-b="${i}">${esc(b)}</button>`).join("")}</div></div>`);
+ if(lineas)charla(lineas);
+ return espera(ok=>{const h=e=>{const b=e.target.closest("[data-b]");if(b){turnoCharla++;callar();ok(+b.dataset.b);}};$("panel").addEventListener("click",h);const f=$("panel").querySelector("[data-b]");try{f.focus({preventScroll:true});}catch(x){}
   return()=>$("panel").removeEventListener("click",h);});}
 const elegir=(G,lista)=>espera(ok=>{escenaRonda(G,lista,ok);});
 
@@ -350,14 +399,14 @@ async function dueloTexto(G,l,r,tipo){
   const q=tipo==="desord"?pregDes(n):pregNormal(n);
   const o={rotulo:rot,n,dice:txt,pista:tipo!=="sinayuda",primera:n===0};txt="";
   const res=await preguntar(t,q,30,Object.assign({paso:t===l&&l.vidas>0},o));
-  if(res.r==="ok"){revela(q,true);voz(t.human?"¡Correcto! Es "+q.a+".":t.nom+" responde bien: "+q.a+".","ok");son.bien();await dice(t.human?[fr("bien_tu")]:[q.ka,fr("bien",t.nom)],1300);t=t===l?r:l;}
+  if(res.r==="ok"){revela(q,true);voz(t.human?"¡Correcto! Es "+q.a+".":t.nom+" responde bien: "+q.a+".","ok");son.bien();if(t.human){await dice([elogio(res,30)],1100);await quiza(.22,()=>habla(t===l?r:l,cr("admira")));}else{await dice(res.dijo?[fr("bien",t.nom)]:[q.ka,fr("bien",t.nom)],1000);await quiza(.35,()=>habla(t,cr("celebra")));}t=t===l?r:l;}
   else if(t===l&&l.vidas>0&&res.r!=="mal"){ // paso
    l.vidas--;refrescaVidas();son.mal();
    voz((l.human?"Usaste una vida. ":l.nom+" pasa. ")+(r.human?"Ahora te toca a ti.":"Responde "+r.nom+"."));
    await dice(res.r==="paso"||!l.human?[l.human?fr("paso_tu",r.nom):fr("paso_ia",l.nom)]:[fr("tiempo"),fr("falla_tu",r.nom)],1400);
    const r2=await preguntar(r,q,20,{rotulo:rot,n,rebote:true,pista:tipo!=="sinayuda",dice:r.human?"Si aciertas, te quedas con la vida.":""});
    revela(q,r2.r==="ok");
-   if(r2.r==="ok"){r.vidas++;refrescaVidas();voz((r.human?"¡Correcto! Te quedas con la vida.":r.nom+" acierta y se queda con la vida.")+" Era "+q.a+".","ok");son.bien();await dice(r.human?[fr("roba_tu")]:[q.ka,fr("roba",r.nom)],1700);t=l;}
+   if(r2.r==="ok"){r.vidas++;refrescaVidas();voz((r.human?"¡Correcto! Te quedas con la vida.":r.nom+" acierta y se queda con la vida.")+" Era "+q.a+".","ok");son.bien();if(r.human)await dice([fr("roba_tu")],1500);else{await dice(r2.dijo?[fr("roba",r.nom)]:[q.ka,fr("roba",r.nom)],1500);await quiza(.6,()=>habla(r,cr("robo")));}t=l;}
    else{voz("Era "+q.a+".","no");await dice(r2.r==="mal"?[]:[fr("era"),q.ka],1500);if(await golpe(r))return true;voz((r.human?"Pierdes la vida que tenías.":r.nom+" pierde una vida.")+" Era "+q.a+".","no");await dice([fr(r.human?"pierde_tu":"pierde",r.nom)],1500);t=l;}
   }else{revela(q,false);voz((res.r==="mal"?"Era ":"Tiempo. Era ")+q.a+".","no");await dice(res.r==="mal"?[]:[fr("tiempo"),fr("era"),q.ka],1500);
    if(await golpe(t))return t===r;
@@ -372,10 +421,10 @@ async function dueloTres(G,l,r){
   if(!items.length){set=B.E[saca("e",B.E.map((_,i)=>i))];items=mezcla(set.i);voz("Cambian las opciones: "+set.t);await dice([fr("cambian"),etK()],2000);}
   const it=items.pop(),rebota=t===l&&l.vidas>0,sol=()=>eoK(set,it[1]);
   const res=await tres(t,set,it,5,{oculta:rebota});
-  if(res.r==="ok"){voz(t.human?"¡Correcto!":"Correcto para "+t.nom+".","ok");son.bien();await dice(t.human?[fr("bien_tu")]:[sol(),fr("bien",t.nom)],900);t=t===l?r:l;continue;}
+  if(res.r==="ok"){voz(t.human?"¡Correcto!":"Correcto para "+t.nom+".","ok");son.bien();await dice(t.human?[elogio(res)]:res.dijo?[fr("bien",t.nom)]:[sol(),fr("bien",t.nom)],800);if(!t.human)await quiza(.2,()=>habla(t,cr("celebra")));t=t===l?r:l;continue;}
   if(rebota){l.vidas--;refrescaVidas();son.mal();voz((l.human?"Pierdes una vida. ":l.nom+" falla. ")+(r.human?"Ahora te toca a ti.":"Responde "+r.nom+"."),"no");await dice([l.human?fr("falla_tu",r.nom):fr("falla_ia",l.nom)],1500);
    const r2=await tres(r,set,it,5,{rebote:true});
-   if(r2.r==="ok"){r.vidas++;refrescaVidas();voz(r.human?"¡Correcto! Te quedas con la vida.":r.nom+" se queda con la vida.","ok");son.bien();await dice(r.human?[fr("roba_tu")]:[sol(),fr("roba",r.nom)],1500);t=l;continue;}
+   if(r2.r==="ok"){r.vidas++;refrescaVidas();voz(r.human?"¡Correcto! Te quedas con la vida.":r.nom+" se queda con la vida.","ok");son.bien();await dice(r.human?[fr("roba_tu")]:r2.dijo?[fr("roba",r.nom)]:[sol(),fr("roba",r.nom)],1300);t=l;continue;}
    voz("Era "+set.o[it[1]]+".","no");await dice([fr("era"),sol()],1200);if(await golpe(r))return true;await dice([fr(r.human?"pierde_tu":"pierde",r.nom)],700);t=l;continue;}
   voz((res.r==="tiempo"?"Tiempo. ":"No. ")+"Era "+set.o[it[1]]+".","no");await dice([res.r==="tiempo"?fr("tiempo"):null,fr("era"),sol()],1400);
   if(await golpe(t))return t===r;
@@ -384,19 +433,19 @@ async function dueloTres(G,l,r){
 async function dueloAdivina(G,l,r){
  let parte=r,van=0;
  for(;;){
-  const A=B.A[saca("a",B.A.map((_,i)=>i))];let t=parte,gana=null,dijo="",vista=false;const arK={k:"ar"+A.id,t:A.a+"."};
+  const A=B.A[saca("a",B.A.map((_,i)=>i))];let t=parte,gana=null,dijo="",vista=false,lo=false;const arK={k:"ar"+A.id,t:A.a+"."};
   modo("p");$("form").hidden=$("diez").hidden=$("opc").hidden=$("preg").hidden=true;$("pistas").hidden=false;$("letras").innerHTML="";$("pistas").innerHTML=`<li>Categoría: ${esc(A.c.toLowerCase())}</li>`;$("qTurno").textContent=parte.human?"Partes tú":"Parte "+parte.nom;$("qTipo").textContent=NTIPO.adivina;pintaTiempo(5,5);voz("");
   await dice([van++?fr("otra_adivina"):null,fr("cat_"+A.c.toLowerCase()),fr(parte.human?"primera_tu":"primera",parte.nom)].filter((x,i)=>i<2||van===1),1000);
   for(let k=0;k<A.p.length&&!gana;k++){
    const res=await unaPista(t,A,k,5);
-   if(res.r==="ok"){gana=t;vista=t.human&&alta();}else if(res.r==="quema"){gana=t===l?r:l;vista=true;}
-   else{if(t.human&&res.dijo)dijo=res.dijo;voz(t.human?(res.dijo?"«"+res.dijo+"» no es.":"Sin respuesta."):t.nom+" no acierta.","no");await pausa(t.human?900:800);}
+   if(res.r==="ok"){gana=t;vista=t.human&&alta();lo=!t.human&&res.dijo;}else if(res.r==="quema"){gana=t===l?r:l;vista=true;}
+   else{if(t.human&&res.dijo)dijo=res.dijo;voz(t.human?(res.dijo?"«"+res.dijo+"» no es.":"Sin respuesta."):t.nom+" no acierta.","no");if(t.human&&res.dijo&&azar(.5))await dice([fr("noes")],700);else await pausa(t.human?900:res.dijo?200:700);}
    t=t===l?r:l;}
   const yo=l.human?l:r.human?r:null;
-  if(yo){S.resp++;if(gana===yo)S.buenas++;else S.malas.push({q:"Adivina ("+A.c.toLowerCase()+"): "+A.p.slice(-3).join(". ")+".",a:A.a,dijo,r:"mal"});}
+  if(yo){S.resp++;if(gana===yo)S.buenas++;else S.racha=0,S.malas.push({q:"Adivina ("+A.c.toLowerCase()+"): "+A.p.slice(-3).join(". ")+".",a:A.a,dijo,r:"mal"});}
   parte=parte===l?r:l;
   if(!gana){voz("Nadie acertó. Era "+A.a+". Vamos con otra.");await dice([fr("nadie"),fr("era"),arK],2200);continue;}
-  voz((gana.human?"¡Correcto! Es ":"Punto para "+gana.nom+". Es ")+A.a+".",gana.human?"ok":"no");son.bien();await dice(gana.human?[fr("bien_tu")]:vista?[]:[arK,fr("bien",gana.nom)],1700);
+  voz((gana.human?"¡Correcto! Es ":"Punto para "+gana.nom+". Es ")+A.a+".",gana.human?"ok":"no");son.bien();await dice(gana.human?[elogio()]:vista?[]:lo?[fr("bien",gana.nom)]:[arK,fr("bien",gana.nom)],1500);if(!gana.human)await quiza(.4,()=>habla(gana,cr("celebra")));
   const p=gana===l?r:l,tenia=p.vidas>0;
   if(await golpe(p))return p===r;
   if(tenia&&gana===r){r.vidas++;refrescaVidas();}
@@ -427,11 +476,14 @@ function sorteo(mio,G){let b=mio?M.tipos:G.tipos;if(!b||!b.length)b=mezcla(JUEGO
 const SOBRE={inmune:["Inmune","va directo al último duelo"],cambio:["Cambio","elige a quien juega en su lugar"],bloqueo:["Bloqueo","se salva y el líder debe elegir a otro"],nada:["Confía en ti","no pasa nada, se juega el duelo"]};
 const DSOBRE='<svg class="sobre" viewBox="0 0 150 90" aria-hidden="true"><path d="M4 26 75 4l71 22v60H4z" fill="#087B76"/><path d="M20 14h110v44H20z" fill="#fff"/><path d="M34 26h82M34 38h56" stroke="#052B2E" stroke-width="5"/><path d="M4 26l71 40 71-40v60H4z" fill="#0E9F98" stroke="#052B2E" stroke-width="3" stroke-linejoin="round"/></svg>';
 
+/* lo que se dice al empezar un duelo: presentacion, a veces una pregunta del conductor, y las reglas */
+function presenta(l,r,tipo,ult){const x=l.human?r:l,c=azar(.7)?fr("cong",x.nom):null;for(const n of[r,l])if(!n.human)SON.trae("bien.0."+n.nom);SON.trae("r_piensa_t.0");
+ return[[null,ult?fr("ultimo"):l.human?fr("rival",r.nom):null],...(!l.human?[[x,cr("reto")]]:c?[[null,c],[x,fr("r_cona",null,c.i)]]:[]),[null,fr("com_"+tipo)]];}
 async function programa(inicio){
  nueva();const yoLider=inicio==="lider"||(inicio==="azar"&&az(11)===0);
  M.part++;barajaTemas();guardar();
  const g=mezcla(GENTE.map((x,i)=>i)).slice(0,10),yo={id:99,nom:"Tú",human:true,lugar:"tú",vidas:0,f:MIA};
- const ia=g.map(i=>({id:i,nom:GENTE[i][0],lugar:GENTE[i][1],vidas:0,f:facha(i),niv:nivelar()}));
+ const ia=g.map(i=>({id:i,nom:GENTE[i][0],lugar:GENTE[i][1],vidas:0,f:facha(i),tono:VOCES[i][0],genio:VOCES[i][1],niv:nivelar()}));
  const G={pozo:0,duelos:0,mios:0,lider:null,puestos:null};
  let rivales;if(yoLider){G.lider=yo;rivales=ia;}else{G.lider=ia.pop();rivales=mezcla([...ia,yo]);}
  G.puestos=rivales.slice();G.lider.vidas=3;
@@ -473,7 +525,7 @@ async function programa(inicio){
   if(l.human||r.human){
    if(r.human&&!l.human){escenaRonda(G);await aviso("Te toca a ti",esc(l.nom)+" tiene "+l.vidas+(l.vidas===1?" vida":" vidas")+". Si ganas, pasas a ser líder y heredas "+plata(G.pozo)+".","Voy",null,[fr("te_eligen",l.nom)]);salta=false;}
    escenaDuelo(l,r);
-   await aviso(NTIPO[tipo],(ult?"Es el último duelo y se juega sin ayuda. ":"")+como(tipo)+(r.human?" La primera es para ti.":" La primera es para "+esc(r.nom)+".")+(l.human&&l.vidas>0&&tipo!=="entre3"&&tipo!=="adivina"?(mic()?" Decir «paso» te cuesta una vida.":" Si no la sabes, toca «Paso» y gastas una vida."):""),"Listo",null,[ult?fr("ultimo"):l.human?fr("rival",r.nom):null,fr("com_"+tipo)]);SON.musica("duelo");
+   await aviso(NTIPO[tipo],(ult?"Es el último duelo y se juega sin ayuda. ":"")+como(tipo)+(r.human?" La primera es para ti.":" La primera es para "+esc(r.nom)+".")+(l.human&&l.vidas>0&&tipo!=="entre3"&&tipo!=="adivina"?(mic()?" Decir «paso» te cuesta una vida.":" Si no la sabes, toca «Paso» y gastas una vida."):""),"Listo",null,null,presenta(l,r,tipo,ult));globo();SON.musica("duelo");
    ganaL=tipo==="entre3"?await dueloTres(G,l,r):tipo==="adivina"?await dueloAdivina(G,l,r):await dueloTexto(G,l,r,tipo);
    inp.blur();SON.musica("sala");
   }else ganaL=Math.random()<Math.max(.08,Math.min(.94,.55+Math.min(l.vidas,3)*.07+(niv(l)[0]-niv(r)[0])*.9));
@@ -509,8 +561,8 @@ async function finalDiez(seg,tema){
  let act=0;const pinta=()=>{act=cola[0];const q=qs[act];$("qTurno").textContent="Llevas "+est.filter(x=>x==="v").length+" de 10";$("preg").textContent=q.q;pintaLetras(q);campo(true,"Escribe tu respuesta");$("bPaso").hidden=false;enfoca();SON.narra([q.kq]);
   $("diez").innerHTML=est.map((x,i)=>`<i class="${i===act&&x!=="v"?"a":x}"></i>`).join("");};
  voz("");turnoSolo();pinta();
- await espera(ok=>{let ant=99,juez=false;
-  let queda=seg,stop=null;const anda=()=>{stop=reloj(queda,x=>{queda=x;pintaTiempo(x,seg);if(x<=10&&Math.ceil(x)<ant&&x>0){ant=Math.ceil(x);son.tic();}if(x<=0)agotado();});};const agotado=agota(()=>ok());anda();
+ await espera(ok=>{let ant=99,juez=false;const dado=new Set();
+  let queda=seg,stop=null;const anda=()=>{stop=reloj(queda,x=>{queda=x;pintaTiempo(x,seg);for(const [m,k] of[[60,"minuto"],[30,"treinta"],[10,"diezf"]])if(x<=m&&x>m-2&&!dado.has(k)&&!SON.habla()){dado.add(k);SON.narra([fr(k)]);}if(x<=10&&Math.ceil(x)<ant&&x>0){ant=Math.ceil(x);son.tic();}if(x<=0)agotado();});};const agotado=agota(()=>ok());anda();
   const bien=()=>{est[act]="v";cola.shift();son.bien();voz("¡Sí! "+qs[act].a+".","ok");if(!cola.length)return ok();pinta();};
   const prueba=en=>{const t=inp.value.trim();if(t)ult[act]=t;if(acierta(t,qs[act].ok,en&&!qs[act].x))bien();else if(en&&t){voz("«"+t+"» no es.","no");son.mal();sacude();inp.value="";eco("");}};
   const e1=()=>{eco(inp.value);prueba(false);},e2=e=>{e.preventDefault();prueba(true);inp.focus({preventScroll:true});},e3=()=>{est[act]="p";cola.push(cola.shift());voz(cola.length>1?"Vuelve al final.":"Es la última que queda.");pinta();};
@@ -540,17 +592,17 @@ async function practica(tipo,tema){
  if(tipo==="adivina"){for(let i=0;i<3;i++){const A=B.A[saca("a",B.A.map((_,x)=>x))];let ok=false,d="";tot++;$("rotulo").textContent="Adivina "+(i+1)+" de 3";let q=false;const arK={k:"ar"+A.id,t:A.a+"."};
    for(let k=0;k<A.p.length&&!ok&&!q;k++){const r=await unaPista(yo,A,k,5);if(r.r==="ok")ok=true;else if(r.r==="quema")q=true;else{if(r.dijo)d=r.dijo;voz(r.dijo?"«"+r.dijo+"» no es.":"Sin respuesta.","no");await pausa(600);}}
    S.resp++;if(ok){n++;S.buenas++;son.bien();}else S.malas.push({q:"Adivina ("+A.c.toLowerCase()+"): "+A.p.slice(-3).join(". ")+".",a:A.a,dijo:d,r:"mal"});
-   voz((ok?"¡Correcto! Es ":"Era ")+A.a+".",ok?"ok":"no");await dice(ok?[fr("bien_tu")]:q?[]:[fr("era"),arK],1700);}
+   voz((ok?"¡Correcto! Es ":"Era ")+A.a+".",ok?"ok":"no");await dice(ok?[elogio()]:q?[fr("animo")]:[fr("era"),arK],1700);if(i<2)await dice([fr("otra_adivina")],0);}
   return finPractica(n,tot);}
  if(tipo==="entre3"){const set=B.E[saca("e",B.E.map((_,i)=>i))],it=mezcla(set.i).slice(0,10);
-  for(const x of it){tot++;$("rotulo").textContent="Pregunta "+tot+" de "+it.length;const r=await tres(yo,set,x,5,{solo:true});if(r.r==="ok"){n++;son.bien();voz("¡Correcto!","ok");}else{son.mal();voz((r.r==="tiempo"?"Tiempo. ":"No. ")+"Era "+set.o[x[1]]+".","no");}await dice(r.r==="ok"?[fr("bien_tu")]:[fr("era"),eoK(set,x[1])],900);}
+  for(const x of it){tot++;$("rotulo").textContent="Pregunta "+tot+" de "+it.length;const r=await tres(yo,set,x,5,{solo:true});if(r.r==="ok"){n++;son.bien();voz("¡Correcto!","ok");}else{son.mal();voz((r.r==="tiempo"?"Tiempo. ":"No. ")+"Era "+set.o[x[1]]+".","no");}await dice(r.r==="ok"?[elogio(r)]:[fr("era"),eoK(set,x[1])],900);}
   return finPractica(n,tot);}
  const cuantas=malas?malas.length:tipo==="normal"&&!tema?TEMAS.length:10,deck=tipo==="normal"&&!tema?mezcla(TEMAS):null;
  for(let i=0;i<cuantas;i++){tot++;$("rotulo").textContent="Pregunta "+(i+1)+" de "+cuantas;
   const q=malas?deP(malas[i]):tipo==="desord"?pregDes(i):pregNormal(i/2,deck?deck[i]:tema);
-  const r=await preguntar(yo,q,30,{rotulo:q.p?q.p.t:NTIPO.desord,pista:true,paso:true,solo:true});
+  const r=await preguntar(yo,q,30,{rotulo:q.p?q.p.t:NTIPO.desord,pista:true,paso:true,solo:true,intro:i===0?fr("parte_pr"):i===cuantas-1?fr("ultima_pr"):i===Math.floor(cuantas/2)?fr("mitad_pr"):q.p&&!tema&&azar(.55)?fr("tema_"+q.p.t):azar(.6)?fr("sigue"):null});
   const ok=r.r==="ok";revela(q,ok);if(ok){n++;son.bien();if(malas){M.malas=M.malas.filter(x=>x!==q.q);guardar();}}else son.mal();
-  voz(ok?"¡Correcto! Es "+q.a+".":(r.r==="paso"?"":"Tiempo. ")+"Era "+q.a+".",ok?"ok":"no");await dice(ok?[fr("bien_tu")]:r.r==="mal"?[]:[r.r==="tiempo"?fr("tiempo"):null,fr("era"),q.ka],ok?1100:2000);}
+  voz(ok?"¡Correcto! Es "+q.a+".":(r.r==="paso"?"":"Tiempo. ")+"Era "+q.a+".",ok?"ok":"no");await dice(ok?[elogio(r,30)]:r.r==="mal"?[azar(.5)?fr("animo"):null]:[r.r==="tiempo"?fr("tiempo"):null,fr("era"),q.ka,azar(.45)?fr("animo"):null],ok?1100:2000);}
  finPractica(n,tot);}
 
 /* ---------- final de partida ---------- */
@@ -569,7 +621,7 @@ function fin(G,como,o){
  else if(como==="retiro")pintaFin(plata(pr),"Te retiraste antes de la final con la mitad del pozo.",d);
  else if(como==="final")pintaFin(o.n+" de 10",`No alcanzó para duplicar el pozo de ${plata(G.pozo)}. Te llevas el premio de participación de ${plata(pr)}.`,d);
  else pintaFin(plata(pr),"¡Ganaste! Botaste a los rivales, respondiste las diez y duplicaste el pozo.",d);}
-function finPractica(n,t){practicando=true;pintaFin(n+" de "+t,n===t?"Todas buenas. Prueba con un programa completo.":"Abajo están las respuestas. Las de completar la palabra quedan guardadas para repasarlas.",medio());}
+function finPractica(n,t){practicando=true;pintaFin(n+" de "+t,n===t?"Todas buenas. Prueba con un programa completo.":"Abajo están las respuestas. Las de completar la palabra quedan guardadas para repasarlas.",medio(),fr(n===t?"pr_todas":n/t>=.7?"pr_bien":n/t>=.4?"pr_medio":"pr_mal"));}
 
 /* ---------- ajustes: cada control lleva data-aj y se repite donde haga falta ---------- */
 let sobre=false; // ajustes abiertos encima del juego

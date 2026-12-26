@@ -1,6 +1,6 @@
 # Piso Falso
 
-Juego de preguntas en español: duelos contra diez rivales, reloj, vidas, sobres, huellas y un juego final, sobre un piso que se abre. Las preguntas, la música, el conductor y los dibujos son propios.
+Juego de preguntas en español: duelos contra diez rivales, reloj, vidas, sobres, baldosas y un juego final, sobre un piso que se abre. Las preguntas, la música, el conductor y los dibujos son propios.
 
 ## Cómo abrirlo
 
@@ -41,7 +41,7 @@ En el inicio o en Ajustes, en «Cómo respondes», elige «Con micrófono». Usa
    - `p1.txt` a `p4.txt` y `p6.txt`: preguntas sueltas, una por línea, con la forma `dificultad;pregunta;respuesta|variante;pista`.
    - `tablas.txt`: una plantilla y muchas palabras (diminutivos, plurales, verbos, capitales, oficios y más).
    - `cuentas.py`: preguntas de cálculo.
-   - `e3.txt`, `ad.txt` y `des.txt`: Entre tres, Adivina y letras desordenadas.
+   - `e3.txt`, `ad.txt` y `des.txt`: Una de tres, Pista a pista y Letras revueltas.
    - Agrega lo nuevo al final de `p6.txt`. Así no cambia el orden y cada jugador conserva qué preguntas ya le salieron.
 2. Corre `python3 fuentes/banco/build.py`, que además avisa de repetidas y respuestas que se delatan. Si cambias palabras cortas, corre también `gemelas.py`, que busca otras palabras con las mismas letras (necesita el paquete `wspanish`).
 3. Corre `python3 fuentes/render.py` para volver a grabar la voz. Necesita `node`, `ffmpeg` y `pico2wave` (paquete `libttspico-utils`).

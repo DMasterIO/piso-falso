@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Piso Falso</title>
-<meta name="claude:search" content="Juego de preguntas en español con duelos sobre un piso que se abre. Incluye partidas completas contra diez rivales simulados, reloj de 30 segundos, vidas, sobres, huellas con dinero y juego final. También tiene práctica rápida por tema, un repaso de las falladas, un conductor con voz, música y un modo tele para verlo en pantalla grande y responder hablando al micrófono.">
+<meta name="claude:search" content="Juego de preguntas en español con duelos sobre un piso que se abre. Incluye partidas completas contra diez rivales simulados, reloj de 30 segundos, vidas, sobres, baldosas con dinero y juego final. También tiene práctica rápida por tema, un repaso de las falladas, un conductor con voz, música y un modo tele para verlo en pantalla grande y responder hablando al micrófono.">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -327,7 +327,7 @@ button.riv:disabled{cursor:default;opacity:.5}
 <section class="pant" id="practicar" hidden>
  <div class="cab"><h1>Practicar</h1></div>
  <div class="bloque">
-  <fieldset class="seg" data-aj="ptipo" data-op="normal:Completar la palabra|desord:Letras desordenadas|entre3:Entre tres|adivina:Adivina|final:Juego final|malas:Mis falladas"><legend>Juego</legend></fieldset>
+  <fieldset class="seg" data-aj="ptipo" data-op="normal:Palabra a medias|desord:Letras revueltas|entre3:Una de tres|adivina:Pista a pista|final:Juego final|malas:Mis falladas"><legend>Juego</legend></fieldset>
   <p class="nota" id="pQue"></p>
   <fieldset class="temas" id="temas"><legend>Tema</legend><div id="listaTemas"></div></fieldset>
   <button class="bt grande coral" id="jPrac" type="button">Practicar</button>
@@ -371,8 +371,8 @@ button.riv:disabled{cursor:default;opacity:.5}
    <li>Si al líder se le acaba el tiempo y tiene vidas, cuenta como «paso».</li>
    <li>Un rival que tiene una vida robada la pierde en vez de caer.</li>
    <li>Si gana el rival, pasa a ser líder. Hereda el pozo y conserva solo las vidas que robó.</li>
-   <li>Al ganar un duelo, el líder abre una de las dos huellas de ese rival. Hay montos de $50.000 a $700.000, multiplica por dos, divide por dos, pierde todo y vida extra.</li>
-   <li><b>Sobres:</b> inmune (va directo al último duelo), cambio (elige a quien lo reemplaza), bloqueo (el líder busca a otro) y confía en ti (no pasa nada). Hay uno de cada tipo especial y siete sin efecto.*</li>
+   <li>Al ganar un duelo, el líder abre una de las dos baldosas de ese rival. Hay montos de $50.000 a $700.000, multiplica por dos, divide por dos, pierde todo y vida extra.</li>
+   <li><b>Sobres:</b> escudo (va directo al último duelo), relevo (elige a quien lo reemplaza), candado (el líder busca a otro) y en blanco (no pasa nada). Hay un escudo, un relevo, un candado y siete en blanco.*</li>
    <li><b>Juego final:</b> diez preguntas en dos minutos, más 5 segundos por cada vida guardada. Con las diez se duplica el pozo. Si no, hay un premio de participación de $500.000.*</li>
    <li>Si lo activas, puedes retirarte antes del juego final con la mitad del pozo.*</li>
   </ul>
@@ -381,11 +381,11 @@ button.riv:disabled{cursor:default;opacity:.5}
  <div class="bloque txt">
   <h2>Los juegos</h2>
   <ul>
-   <li><b>Completar la palabra:</b> ves algunas letras de la respuesta, cerca de una de cada tres.*</li>
-   <li><b>Letras desordenadas:</b> 30 segundos para ordenar una palabra.</li>
-   <li><b>Entre tres:</b> tres opciones fijas y 5 segundos por respuesta.</li>
-   <li><b>Adivina:</b> se turnan las pistas, con 5 segundos y un solo intento por pista. Si escribes, tienes 4 segundos más.*</li>
-   <li><b>Sin ayuda:</b> el conductor no da pistas. El último duelo se juega así.</li>
+   <li><b>Palabra a medias:</b> ves algunas letras de la respuesta, cerca de una de cada tres.*</li>
+   <li><b>Letras revueltas:</b> 30 segundos para ordenar una palabra.</li>
+   <li><b>Una de tres:</b> tres opciones fijas y 5 segundos por respuesta.</li>
+   <li><b>Pista a pista:</b> se turnan las pistas, con 5 segundos y un solo intento por pista. Si escribes, tienes 4 segundos más.*</li>
+   <li><b>A secas:</b> como Palabra a medias, pero el conductor no da pistas. El último duelo se juega así.</li>
   </ul>
  </div>
  <div class="bloque txt">
@@ -394,7 +394,7 @@ button.riv:disabled{cursor:default;opacity:.5}
    <li>El reloj parte cuando el conductor termina de leer la pregunta. En el juego final corre mientras lee.</li>
    <li>El conductor da su pista cuando quedan 15 segundos.*</li>
    <li>Los quince temas se van turnando, y ninguno vuelve hasta que salieron todos. Con los juegos pasa lo mismo.</li>
-   <li>Con el micrófono vale cualquier frase que contenga la respuesta, y en Adivina puedes decir más de una palabra mientras haya tiempo.*</li>
+   <li>Con el micrófono vale cualquier frase que contenga la respuesta, y en Pista a pista puedes decir más de una palabra mientras haya tiempo.*</li>
    <li>Si respondes hablando sin micrófono, tú marcas si acertaste. Si dices que no, cuenta como fallo, porque ya viste la respuesta.*</li>
    <li>Tú eliges el nivel de los rivales y cuánto conversan.*</li>
   </ul>
@@ -425,12 +425,12 @@ button.riv:disabled{cursor:default;opacity:.5}
   <p class="nota">Cambia cuánto aciertan. En «Variado» cada uno tiene el suyo y lo ves al elegir rival.</p>
   <fieldset class="seg" data-aj="letras" data-op="0.2:Pocas|0.33:Normal|0.5:Muchas"><legend>Letras a la vista</legend></fieldset>
   <label class="check"><input type="checkbox" data-aj="pista" id="c_pista"><span><b>Pista del conductor</b>Aparece cuando quedan 15 segundos.</span></label>
-  <fieldset class="seg" data-aj="extra" data-op="0:5 s|4:9 s|8:13 s"><legend>Tiempo por pista en Adivina, si escribes</legend></fieldset>
+  <fieldset class="seg" data-aj="extra" data-op="0:5 s|4:9 s|8:13 s"><legend>Tiempo en Pista a pista, si escribes</legend></fieldset>
   <fieldset class="seg" data-aj="final" data-op="120:2 min|150:2 min y medio|180:3 min"><legend>Tiempo del juego final</legend></fieldset>
   <fieldset class="seg" data-aj="lectura" data-op="0:Nada|2:2 s|4:4 s|6:6 s"><legend>Tiempo para leer, si el conductor no habla</legend></fieldset>
  </div>
  <div class="bloque" id="s_prog"><h2>Partida</h2>
-  <label class="check"><input type="checkbox" data-aj="sobres" id="c_sobres"><span><b>Sobres de los concursantes</b>Inmune, cambio y bloqueo. Rige desde la próxima partida.</span></label>
+  <label class="check"><input type="checkbox" data-aj="sobres" id="c_sobres"><span><b>Sobres de los concursantes</b>Escudo, relevo y candado. Rige desde la próxima partida.</span></label>
   <label class="check"><input type="checkbox" data-aj="retiro" id="c_retiro"><span><b>Poder retirarse antes de la final</b>Te llevas la mitad del pozo.</span></label>
  </div>
  <div class="bloque" id="s_pantalla"><h2>Pantalla</h2>
@@ -439,7 +439,7 @@ button.riv:disabled{cursor:default;opacity:.5}
   <ol><li>Conecta el teléfono y la tele al mismo wifi.</li><li>Baja el panel de ajustes rápidos y toca Smart View (Samsung) o Transmitir (otras marcas).</li><li>Elige tu tele y gira el teléfono de lado.</li></ol>
   <h3>Desde el computador</h3>
   <ol><li>Conéctalo con un cable HDMI, o abre esta página en Chrome.</li><li>En Chrome, entra al menú de tres puntos, «Transmitir, guardar y compartir», y luego Transmitir.</li><li>Elige tu tele. Con esa opción el sonido sale por ella.</li></ol>
-  <p class="nota">Teclas útiles: espacio para «¡La tengo!», P para paso, S o N para marcar, y 1, 2 o 3 en Entre tres.</p>
+  <p class="nota">Teclas útiles: espacio para «¡La tengo!», P para paso, S o N para marcar, y 1, 2 o 3 en Una de tres.</p>
  </div>
  <div class="bloque" id="s_datos"><h2>Datos</h2>
   <p id="dVistas"></p>
@@ -450,11 +450,11 @@ button.riv:disabled{cursor:default;opacity:.5}
 </section>
 </main>
 <div id="velo" hidden></div>
-<script>window.VER="?v=d57fc551"</script>
-<script src="preguntas.js?v=d57fc551"></script>
-<script src="guion.js?v=d57fc551"></script>
-<script src="sonido.js?v=d57fc551"></script>
-<script src="oido.js?v=d57fc551"></script>
-<script src="juego.js?v=d57fc551"></script>
+<script>window.VER="?v=022cbbc7"</script>
+<script src="preguntas.js?v=022cbbc7"></script>
+<script src="guion.js?v=022cbbc7"></script>
+<script src="sonido.js?v=022cbbc7"></script>
+<script src="oido.js?v=022cbbc7"></script>
+<script src="juego.js?v=022cbbc7"></script>
 </body>
 </html>
